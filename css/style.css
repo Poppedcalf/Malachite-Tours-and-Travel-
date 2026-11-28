@@ -1041,3 +1041,5 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .occ>div{padding:0 18px 18px}
 .occ p{font-size:.96rem;color:rgba(26,26,26,.85)}
 .occ .lnk{margin-top:10px}
+.pt .plg{height:84px}
+.pt .plg img{max-width:88%;height:auto;max-height:100%}

@@ -152,3 +152,7 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Uganda: Murchison Falls National Park and Kidepo Valley National Park added.
 - Descriptions of the new places are general facts (UNESCO status, Kilimanjaro 5,895 m, etc.); confirm with Malachite what they arrange at each.
 - Other Countries section: the "See other countries" pop-up button is replaced by three clickable country names (Namibia, Zambia, Rwanda); each opens its description and an "Ask about ..." WhatsApp link. The homepage still uses the pop-up; keep the wording in both places the same (_src/partials/othercountries.html).
+
+## Partner logos (Credentials page)
+- Added: BeWildered Safaris (images/partners/bewildered-safaris.jpg), Zambezi Cruise & Safaris (zambezi-cruise-safaris.svg, checked: no scripts or external links), Shearwater Victoria Falls (shearwater-victoria-falls.png). Raster logos resized to 480 px wide.
+- Still to come: Brontë The Garden Hotel, Hyatt Regency Harare The Meikles, Victoria Falls Safari Lodge, Camp Mana by Sunpath Safaris, African Sun Hotels and Resorts. Each slot is ready: replace the comment inside <span class="plg"> with an <img> (see the three above).
