@@ -181,3 +181,8 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Houseboat package labelled Zimbabwe
 - Lake Kariba Houseboat Charters now carries the "Zimbabwe" label like the other Zimbabwe packages (was "Lake Kariba houseboats"). The separate "Lake Kariba houseboats" filter tab is gone; the charters show under the Zimbabwe tab, and in the planner's journey list under Zimbabwe.
+
+## New photos: boardroom and Kariba houseboat
+- Boardroom photo (images/boardroom-table-640/1200/1920.jpg): homepage "Malachite MICE" section and the "Meetings" tile on the MICE page (both replaced the Harare night skyline, which stays in the gallery).
+- Houseboat on Lake Kariba in daylight (images/kariba-houseboat-day.jpg, 678 px wide, the size supplied): the Lake Kariba Houseboat Charters card on the Packages page. The homepage featured card keeps the sunset houseboat photo, because its tall frame would cut the sides off this wide boat; the MICE "Incentives" tile keeps it too. A larger copy of this photo would look sharper on big screens.
+- Fixed: the "Lake Kariba houseboats" links on Destinations (Zimbabwe section) and About still pointed at the removed houseboat filter tab; they now go straight to the houseboat card (packages.html#pk-hb).
