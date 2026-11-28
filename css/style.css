@@ -20,6 +20,9 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);-webkit-text-size-adjust:100%}
 body{margin:0;font:400 1.0625rem/1.7 var(--sans);color:var(--ink);background:var(--warm);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* Discourage casual copying: page text cannot be selected. Form fields, phone numbers, email addresses and blocks marked .sel (contact details) stay selectable. */
+body{-webkit-user-select:none;user-select:none}
+input,textarea,select,[contenteditable],a[href^="tel:"]:not(.btn),a[href^="mailto:"]:not(.btn),.sel{-webkit-user-select:text;user-select:text}
 [hidden]{display:none!important}
 img{max-width:100%;height:auto;display:block}
 p{margin:0;text-wrap:pretty}

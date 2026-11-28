@@ -205,3 +205,8 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 ## Filming page: credits
 - Mike Corey block now reads: "Credit to Mike Corey of the YouTube channel Fearless & Far, shared with his permission."
 - New line under it: "Organised by Gumpo Mbelwa Mhandeni."
+
+## Text selection turned off (discourages casual copying)
+- css/style.css: body text cannot be selected (user-select: none). Still selectable: form fields (input, textarea, select), phone links (tel:), email links (mailto:, apart from buttons) and anything with class "sel".
+- class="sel" added to the footer Contact list (offices, phones, email, Facebook) and to the no-JavaScript contact note on the Packages page. Add class="sel" to any future block that visitors should be able to copy.
+- Only discourages casual copying: text can still be read from the page source, by screen readers and by search engines. 404.html loads the live site's stylesheet, so it picks this up once deployed.
