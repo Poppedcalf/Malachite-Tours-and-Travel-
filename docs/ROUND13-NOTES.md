@@ -135,3 +135,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Office order
 - Offices are now listed "Kariba, Harare and Victoria Falls" everywhere (Malachite's choice, 28 November 2026), still after "based in Zimbabwe". The Kariba office is also listed first in the structured data.
+
+## Hero credentials strip
+- "Supports" now reads "Vulture Rehabilitation and Wildlife Protection" (was "Tashinga Initiative and Zambezi Elephant Fund"). Tashinga and the Zambezi Elephant Fund are still listed on the Credentials page.
