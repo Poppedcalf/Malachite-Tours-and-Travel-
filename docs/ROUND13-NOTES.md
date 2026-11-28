@@ -132,3 +132,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Closing block on every page
 - Logo larger (96-128 px high, was 60-80 px); "Your Journey Starts with a Conversation." smaller (31-48 px) and balanced on two lines at every screen width.
+
+## Office order
+- Offices are now listed "Kariba, Harare and Victoria Falls" everywhere (Malachite's choice, 28 November 2026), still after "based in Zimbabwe". The Kariba office is also listed first in the structured data.
