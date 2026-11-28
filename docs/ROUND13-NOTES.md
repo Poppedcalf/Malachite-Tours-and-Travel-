@@ -128,3 +128,4 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## How Planning Your Trip Works
 - Heading renamed on the homepage and Plan Your Trip page; homepage step 7 (Return) removed, leaving six steps (one row on wide screens, 3 + 3 on medium screens).
+- Steps shown as a simple timeline: gold numbered circles joined by a line, six equal columns on wide screens (3 + 3 on medium), a vertical line on phones.
