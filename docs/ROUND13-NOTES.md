@@ -139,3 +139,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 ## Hero credentials strip
 - "Supports" now reads "Vulture Rehabilitation and Wildlife Protection" (was "Tashinga Initiative and Zambezi Elephant Fund"). Tashinga and the Zambezi Elephant Fund are still listed on the Credentials page.
 - Credentials, Organisations We Support: The Tashinga Initiative and the Zambezi Elephant Fund removed (no other mentions left on the site).
+
+## Destinations: Zimbabwe highlights
+- "Heritage and Culture" split into "History and Heritage" (Great Zimbabwe, Matobo rock art, Khami Ruins, museums and monuments in Harare and Bulawayo) and "Culture" (BaTonga of Binga, vaDoma of Kanyemba, Shona and Ndebele culture, mbira, dance, villages, craft markets), worded from the History and Culture packs and the homepage Culture text. Links to destinations.html#heritage still work; #culture added.
