@@ -89,3 +89,5 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Our Work: phones show two of Mike Corey's videos plus "More videos on Fearless & Far"; computers show all four.
 - Removed "Productions We Facilitate" (repeated Why Zimbabwe and Perfect For).
 - New "Your production contact" block at the end: Cephas Shonhiwa, CEO and Founder, with the company WhatsApp and email (confirm the person and any direct number/email).
+- Video order (Malachite's choice, most relevant first): mlymniKDUEc, mwLM4OLuJw0, wN6qPJm1hmg, lD3t5WAJwhQ. Phones show the first two.
+- "Why Film in Zimbabwe?" and the eight reason headings are bold.
