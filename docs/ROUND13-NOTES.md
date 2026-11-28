@@ -81,3 +81,11 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - "Film With Malachite" text merged into "Let Malachite Handle It for You" (lead rewritten with the director's wording; services now include location scouting, local crew, drone operators, security and on-ground logistics) instead of adding another section.
 - Shortened for the web: each reason cut to one line. The vaDoma "two-toed" / ectrodactyly description was left out, as a respectful choice that fits the director's own "filming with respect" principle; add it back if the director wants it.
 - Page search description now leads with "Zimbabwe, Africa's best kept filming secret".
+
+## Filming page arrangement (28 November 2026)
+- Hero: proof line "We helped with The Grand Tour: One for the Road and support YouTube creators such as Fearless & Far" (links to Our Work).
+- In-page menu under the hero (sticky): Why Zimbabwe, Our Work, Services, Permits, Contact.
+- Why Zimbabwe: three photos added (Victoria Falls, wildlife, Great Zimbabwe; a swipeable row on phones).
+- Our Work: phones show two of Mike Corey's videos plus "More videos on Fearless & Far"; computers show all four.
+- Removed "Productions We Facilitate" (repeated Why Zimbabwe and Perfect For).
+- New "Your production contact" block at the end: Cephas Shonhiwa, CEO and Founder, with the company WhatsApp and email (confirm the person and any direct number/email).

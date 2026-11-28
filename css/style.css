@@ -929,3 +929,24 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .pfr b{font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 .pfr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pfr li{padding:7px 14px;border:1px solid rgba(0,75,73,.3);border-radius:30px;font-size:.88rem;color:var(--mal)}
+
+/* ---------- Round 14: filming page arrangement ---------- */
+.phero .fproof{margin-top:14px;font-size:.95rem;max-width:56ch}
+.phero .fproof a{color:#F3DA85;text-decoration:none;border-bottom:1px solid rgba(243,218,133,.5);padding-left:22px;position:relative;display:inline-block}
+.phero .fproof a::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.wph{margin-top:28px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
+.wph::-webkit-scrollbar{display:none}
+.wph figure{margin:0;flex:0 0 78%;scroll-snap-align:start;position:relative}
+.wph img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--for)}
+.wph figcaption{position:absolute;left:0;bottom:0;padding:8px 12px;font-size:.85rem;font-weight:500;color:#fff;background:linear-gradient(0deg,rgba(0,32,31,.75),transparent);width:100%}
+@media(min-width:700px){.wph{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:28px 0 0;padding:0}.wph figure{flex:none}}
+.pvmore{display:none;margin-top:18px}
+@media(max-width:759px){#film-work .pv:nth-child(n+3){display:none}.pvmore{display:block}}
+.fct{display:grid;gap:22px;align-items:start;padding:clamp(24px,4vw,40px);background:var(--sand);border-top:4px solid var(--gold);max-width:62rem}
+@media(min-width:700px){.fct{grid-template-columns:88px 1fr;gap:28px}}
+.fct .tav{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--mal);color:#fff;font:600 1.8rem var(--serif);letter-spacing:.04em}
+.fct .gtk{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.fct h2{font-size:clamp(1.9rem,3.2vw,2.6rem);color:var(--mal);margin-top:4px}
+.fct .fct-r{margin-top:2px;font-weight:500;color:rgba(26,26,26,.7)}
+.fct p+p{margin-top:12px}
+.fct .acts{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
