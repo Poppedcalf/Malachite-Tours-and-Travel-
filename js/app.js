@@ -60,7 +60,8 @@ const priceOf=id=>{const pr=typeof PRICE!=='undefined'&&PRICE[id];return pr&&pr.
 const catName=c=>c==='Kariba Houseboats'?'Lake Kariba houseboats':c==='Educational Tours'?'Educational tours':c;
 const hasJourneys=!!$('#tabs');let cur='All';
 if(hasJourneys){
- const cats=['All',...new Set(PK.map(p=>p.cat))];
+ const CAT_ORDER=['Zimbabwe','Kariba Houseboats','South Africa','Botswana','Tanzania','Kenya','Uganda','Educational Tours'],ci=c=>{const i=CAT_ORDER.indexOf(c);return i<0?99:i};
+ const cats=['All',...[...new Set(PK.map(p=>p.cat))].sort((a,b)=>ci(a)-ci(b))];   /* tabs stay in geographic order whatever the package order */
  const tabs=()=>{$('#tabs').innerHTML=cats.map(c=>`<button class="tab" data-c="${c}" aria-pressed="${c===cur}">${c==='All'?'All packages':catName(c)}</button>`).join('')};
  const xs=[{id:'all',t:'Any experience'},...EXPERIENCES];let curX='all';
  /* the experience filter row was removed from the page (Round 12); an experience chosen on the homepage (?exp=) still narrows the list, with a 'Show all packages' button to clear it */
@@ -312,4 +313,7 @@ if(rvf){
  rvf.addEventListener('click',e=>{if(!e.target.closest('[data-rvcopy]'))return;const t=$('#rvT').value.trim();
   if(t&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{})});
 }
+/* ---------- photo tiles: the description is hidden behind "Read more" so it does not cover the picture ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)return;e.preventDefault();const t=b.closest('.mt');if(!t)return;
+ const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?(b.dataset.less||'Show less'):(b.dataset.more||'Read more')});
 })();

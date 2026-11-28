@@ -965,3 +965,25 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 @media(min-width:760px){.chap .band h2{white-space:normal}}
 /* filming sub-headings all at the same size */
 .gtc h3,.crt h3{font-size:clamp(1.6rem,2.6vw,2rem)}
+
+/* ---------- Round 15: photo tiles with "Read more" (description hidden so it does not cover the picture) ---------- */
+.js .mt:not(.open) .mtd{display:none}
+.mtb{position:relative;z-index:3;display:inline-block;margin-top:8px;padding:3px 0;background:none;border:0;border-bottom:1px solid rgba(243,218,133,.7);font:600 .86rem var(--sans);letter-spacing:.02em;color:#F3DA85;cursor:pointer;pointer-events:auto}
+.mtb::after{content:" +"}.mt.open .mtb::after{content:" \2212"}
+.mtb:hover,.mtb:focus-visible{color:#fff;border-bottom-color:#fff}
+.mtb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* whole tile stays clickable (stretched link); the Read more button sits above it */
+.xt.mt .xtl{position:absolute;inset:0;z-index:1}
+.xt.mt .xtl:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.xt.mt .xtb{z-index:2;pointer-events:none}
+.xt.mt .xtb small{margin-top:8px}
+.xlong .xt.mt{min-height:400px}
+.js .xt.mt:not(.open)::after{background:linear-gradient(180deg,rgba(0,32,31,0) 50%,rgba(0,32,31,.85))}
+.js .dc.mt:not(.open)::after{background:linear-gradient(0deg,rgba(0,32,31,.88),rgba(0,32,31,.3) 34%,rgba(0,32,31,0) 60%)}
+.dca{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:12px}
+.dca .mtb{margin-top:0}
+.dcb .dca .lnk{margin-top:0}
+.js .xp.mt:not(.open)::after{background:linear-gradient(0deg,rgba(0,32,31,.9) 0,rgba(0,32,31,.45) 26%,rgba(0,32,31,0) 52%)}
+.xpa{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:12px}
+.xpa .mtb{margin-top:0}
+.xp.mt .xpb ul{margin:12px 0 4px}
