@@ -93,3 +93,10 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - "Why Film in Zimbabwe?" and the eight reason headings are bold.
 - "Two Cultures Filmmakers Love" and the BaTonga and vaDoma card headings are bold. "Fearless & Far" has its own larger line under Mike Corey's name.
 - Correction: the separate "Fearless & Far" line was removed; instead the channel name inside the sentence is a little larger and bolder.
+
+## Hero video looking softer than the original (28 November 2026)
+- Cause on the page: a heavy dark tint over the whole video (for text legibility) and a blur behind the credentials strip. The tint is now light and only behind the header and headline; the strip has no blur. "Experience" has a soft text shadow for legibility.
+- Computers keep playing the untouched original hero.mp4 (re-encoding at equal quality made it bigger, 34-43 MB, so there is no gain in re-encoding or self-hosting it under Cloudflare's 25 MB limit).
+- Phones: new near-lossless crop videos/hero-phone-hq.mp4 (crf 18, about 19 MB, SSIM 0.991 against the original crop; the previous 8.6 MB version was 0.981). Old hero-phone.mp4 removed.
+- Remaining difference on phones is the zoom: a tall phone screen shows the middle 608 px of the 1920 px wide video. Only a 4K export of the edit would make phones as crisp as playing the whole video.
+- The Drive "high resolution" file is 1280x720 at 60 fps with a CapCut watermark and ending: lower resolution than the site's clean 1080p file, so it is not used.
