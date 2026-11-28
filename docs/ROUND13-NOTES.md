@@ -145,3 +145,10 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Destinations: South Africa highlights
 - "Kruger and Mpumalanga" is now "Mpumalanga"; "Limpopo" added last (northern Kruger, the Waterberg, Mapungubwe UNESCO World Heritage Site, baobabs, big-game reserves). Limpopo wording is general: confirm with Malachite what they arrange there.
+
+## Destinations: more highlights; Other Countries as clickable names (28 November 2026)
+- Tanzania: Ngorongoro Crater and Mount Kilimanjaro added as separate highlights (between Serengeti and Zanzibar).
+- Kenya: "Diani and Mombasa" split into Diani Beach and Mombasa (Fort Jesus, old town).
+- Uganda: Murchison Falls National Park and Kidepo Valley National Park added.
+- Descriptions of the new places are general facts (UNESCO status, Kilimanjaro 5,895 m, etc.); confirm with Malachite what they arrange at each.
+- Other Countries section: the "See other countries" pop-up button is replaced by three clickable country names (Namibia, Zambia, Rwanda); each opens its description and an "Ask about ..." WhatsApp link. The homepage still uses the pop-up; keep the wording in both places the same (_src/partials/othercountries.html).

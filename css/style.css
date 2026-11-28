@@ -1027,3 +1027,17 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .fin .herologo{height:clamp(96px,10vw,128px);margin:0 0 18px -22px}
 .fin h2{font-size:clamp(1.95rem,3.4vw,3rem);max-width:20ch;line-height:1.08;text-wrap:balance}
 .fin h2+p{margin-top:14px}
+
+/* ---------- Round 15: Destinations "Other Countries": click a country name to see its information ---------- */
+.ocg{margin-top:26px;display:grid;gap:12px;align-items:start}
+@media(min-width:760px){.ocg{grid-template-columns:repeat(3,1fr)}}
+.occ{background:#fff;border:1px solid rgba(0,75,73,.16);border-top:3px solid var(--gold)}
+.occ summary{list-style:none;cursor:pointer;position:relative;padding:16px 48px 16px 18px;font:600 1.45rem/1.2 var(--serif);color:var(--mal)}
+.occ summary::-webkit-details-marker{display:none}
+.occ summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:500 1.5rem var(--sans);color:var(--gold2)}
+.occ[open] summary::after{content:"\2212"}
+.occ summary:hover{background:rgba(0,75,73,.04)}
+.occ summary:focus-visible{outline:2px solid var(--mal);outline-offset:2px}
+.occ>div{padding:0 18px 18px}
+.occ p{font-size:.96rem;color:rgba(26,26,26,.85)}
+.occ .lnk{margin-top:10px}

@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="images/falls-aerial-gorge-1200.jpg" imagesrcset="images/falls-aerial-gorge-640.jpg 640w, images/falls-aerial-gorge-1200.jpg 1200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=86b42bdd">
+<link rel="stylesheet" href="css/style.css?v=ec11b916">
 <script src="js/boot.js?v=a866d4f2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://malachite-travel-and-tours.pages.dev/"},{"@type":"ListItem","position":2,"name":"Safari Destinations: Zimbabwe, Southern & East Africa","item":"https://malachite-travel-and-tours.pages.dev/destinations"}]}</script>
 </head>
@@ -110,7 +110,7 @@
     <div class="ed rev">
       <div class="rv prose">
         <h3 class="ch3">Highlights</h3>
-        <ul class="facts"><li><b>Serengeti National Park</b>The annual wildebeest and zebra migration, moving without borders.</li><li><b>Zanzibar</b>White-sand beaches and spice farms on the Indian Ocean.</li></ul>
+        <ul class="facts"><li><b>Serengeti National Park</b>The annual wildebeest and zebra migration, moving without borders.</li><li><b>Ngorongoro Crater</b>A vast volcanic caldera and UNESCO World Heritage Site, home to lions, elephants, buffalo and the endangered black rhino.</li><li><b>Mount Kilimanjaro</b>Africa&#8217;s highest mountain at 5,895 m, with guided climbs to the summit or walks on its lower slopes.</li><li><b>Zanzibar</b>White-sand beaches and spice farms on the Indian Ocean.</li></ul>
       </div>
       <figure class="rv" style="--d:.1s"><img src="images/zanzibar-beach-jetty-1200.jpg" srcset="images/zanzibar-beach-jetty-640.jpg 640w, images/zanzibar-beach-jetty-1200.jpg 1200w, images/zanzibar-beach-jetty-1920.jpg 1920w" sizes="(min-width:900px) 45vw, 100vw" alt="Turquoise water and a white-sand beach with a thatched pier" width="1920" height="1439" loading="lazy" decoding="async" onerror="imgFail(this)"><figcaption>A beach in Zanzibar</figcaption></figure>
     </div>
@@ -124,7 +124,7 @@
     <div class="ed">
       <div class="rv prose">
         <h3 class="ch3">Highlights</h3>
-        <ul class="facts"><li><b>Maasai Mara</b>The Great Wildebeest Migration and the thriving Maasai culture.</li><li><b>Diani and Mombasa</b>Clear water and white sand on the coast, with the chance to swim with dolphins.</li></ul>
+        <ul class="facts"><li><b>Maasai Mara</b>The Great Wildebeest Migration and the thriving Maasai culture.</li><li><b>Diani Beach</b>White sand and clear water on the south coast, with the chance to swim with dolphins.</li><li><b>Mombasa</b>Kenya&#8217;s historic coastal city: Fort Jesus, a UNESCO World Heritage Site, the old town and its beaches.</li></ul>
       </div>
       <figure class="rv" style="--d:.1s"><img src="images/kenya-beach-resort-1200.jpg" srcset="images/kenya-beach-resort-640.jpg 640w, images/kenya-beach-resort-1200.jpg 1200w, images/kenya-beach-resort-1920.jpg 1920w" sizes="(min-width:900px) 45vw, 100vw" alt="Thatched beach umbrellas and palm trees beside a lawn running down to the sea" width="1920" height="897" loading="lazy" decoding="async" onerror="imgFail(this)"><figcaption>Palms and thatched umbrellas by the sea</figcaption></figure>
     </div>
@@ -138,7 +138,7 @@
     <div class="ed rev">
       <div class="rv prose">
         <h3 class="ch3">Highlights</h3>
-        <ul class="facts"><li><b>Gorilla and Chimpanzee Tracking</b>Uganda&#8217;s forests and their endangered primates.</li><li><b>Lake Bunyonyi</b>A tranquil lake with an archipelago of 29 islands.</li></ul>
+        <ul class="facts"><li><b>Gorilla and Chimpanzee Tracking</b>Uganda&#8217;s forests and their endangered primates.</li><li><b>Murchison Falls National Park</b>Where the Nile forces its way through a narrow gorge, with boat trips to the foot of the falls and game drives on the savanna.</li><li><b>Kidepo Valley National Park</b>Remote and wild in the far north-east, with open savanna, lions, cheetahs and large buffalo herds.</li><li><b>Lake Bunyonyi</b>A tranquil lake with an archipelago of 29 islands.</li></ul>
       </div>
       <figure class="rv" style="--d:.1s"><img src="images/gorilla-forest-1200.jpg" srcset="images/gorilla-forest-640.jpg 640w, images/gorilla-forest-1200.jpg 1200w, images/gorilla-forest-1920.jpg 1920w" sizes="(min-width:900px) 45vw, 100vw" alt="A gorilla feeding among forest leaves" width="1920" height="1280" loading="lazy" decoding="async" onerror="imgFail(this)"><figcaption>A gorilla in the forest</figcaption></figure>
     </div>
@@ -148,22 +148,14 @@
 
 <section class="sec ocs" id="other-countries"><div class="wrap">
   <div class="rv shead"><h2>Other Countries</h2><div class="rule"></div><p class="lead muted">Malachite also arranges tailor-made trips to Namibia, Zambia, Rwanda and beyond.</p></div>
-  <p class="acts rv" style="margin-top:22px"><button class="btn dark" type="button" data-dlg="oc">See other countries</button><a class="btn ghost" href="packages.html">View all packages</a><a class="btn ghost" href="plan.html">Plan Your Trip</a></p>
+  <!-- OTHER COUNTRIES: click a country name to see its information. Same wording as the homepage pop-up (_src/partials/othercountries.html); change both together. -->
+  <div class="ocg rv">
+    <details class="occ"><summary>Namibia</summary><div><p>The red dunes of Sossusvlei, the wildlife of Etosha National Park and the wild Skeleton Coast.</p><a class="lnk dk" data-wadest="Namibia" href="https://wa.me/263775515400" target="_blank" rel="noopener">Ask about Namibia</a></div></details>
+    <details class="occ"><summary>Zambia</summary><div><p>Livingstone and the Zambian side of Victoria Falls, the Lower Zambezi and South Luangwa.</p><a class="lnk dk" data-wadest="Zambia" href="https://wa.me/263775515400" target="_blank" rel="noopener">Ask about Zambia</a></div></details>
+    <details class="occ"><summary>Rwanda</summary><div><p>Mountain gorilla trekking in Volcanoes National Park, and the green hills around Kigali.</p><a class="lnk dk" data-wadest="Rwanda" href="https://wa.me/263775515400" target="_blank" rel="noopener">Ask about Rwanda</a></div></details>
+  </div>
+  <p class="acts rv" style="margin-top:26px"><a class="btn ghost" href="packages.html">View all packages</a><a class="btn ghost" href="plan.html">Plan Your Trip</a></p>
 </div></section>
-
-<!-- OTHER COUNTRIES: Malachite also arranges trips beyond its six main destinations. Add a country by copying one <li>.
-     These are tailor-made on request; no fixed packages or prices are published for them. -->
-<dialog id="oc" class="ocd" aria-labelledby="ocT"><div class="mh"><div><h3 id="ocT">Other Countries</h3><p>Tailor-made trips on request</p></div><button class="x" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
-<div class="mb">
-  <p>Malachite also arranges travel beyond our six main destinations. Tell us where you would like to go and we will plan it with you.</p>
-  <ul class="ocl">
-    <li><b>Namibia</b><span>The red dunes of Sossusvlei, the wildlife of Etosha National Park and the wild Skeleton Coast.</span><a class="lnk dk" data-wadest="Namibia" href="https://wa.me/263775515400" target="_blank" rel="noopener">Ask about Namibia</a></li>
-    <li><b>Zambia</b><span>Livingstone and the Zambian side of Victoria Falls, the Lower Zambezi and South Luangwa.</span><a class="lnk dk" data-wadest="Zambia" href="https://wa.me/263775515400" target="_blank" rel="noopener">Ask about Zambia</a></li>
-    <li><b>Rwanda</b><span>Mountain gorilla trekking in Volcanoes National Park, and the green hills around Kigali.</span><a class="lnk dk" data-wadest="Rwanda" href="https://wa.me/263775515400" target="_blank" rel="noopener">Ask about Rwanda</a></li>
-  </ul>
-</div>
-<div class="mf"><p>Looking for somewhere else? Ask us.</p><a class="btn gold" data-wa="general" href="https://wa.me/263775515400" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp us</a></div></dialog>
-
 
 <section class="sec fin" id="contact" data-nobar><img class="bg" src="images/safari-track.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()"><div class="wrap">
   <img class="herologo" src="images/malachite-logo-white-480.png" data-v="l" alt="Malachite Travel &amp; Tours" width="480" height="240" loading="lazy" onerror="logoFail(this)"><span class="lwm" hidden style="color:#fff"><b>Malachite</b><small>Travel &amp; Tours</small></span>
