@@ -138,3 +138,4 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Hero credentials strip
 - "Supports" now reads "Vulture Rehabilitation and Wildlife Protection" (was "Tashinga Initiative and Zambezi Elephant Fund"). Tashinga and the Zambezi Elephant Fund are still listed on the Credentials page.
+- Credentials, Organisations We Support: The Tashinga Initiative and the Zambezi Elephant Fund removed (no other mentions left on the site).
