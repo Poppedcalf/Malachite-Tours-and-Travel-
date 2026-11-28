@@ -169,3 +169,9 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Homepage featured cards: Trans Borders, Tanzania, Uganda and Kenya bullets brought in line with the new texts.
 - Spelling fixed: "Cecil John Rods Grave" written as "Cecil John Rhodes' grave".
 - To check: Uganda keeps "5 nights / 6 days" and its old itinerary stops (gorillas/chimps, Lake Bunyonyi) while the new text adds Kibale, Queen Elizabeth, the Rwenzoris and Murchison Falls; Cape Town keeps Stellenbosch wine tasting in its itinerary though the new text does not mention it; Mpumalanga keeps the safari-vehicle photo.
+
+## Kenya photo and package order (28 November 2026)
+- New photo from Malachite: wildebeest crossing a river in the Great Migration (images/migration-river-crossing-640/1200.jpg). Used for Kenya: the package card, the homepage featured card and the Kenya section on Destinations (caption "The Great Migration: wildebeest crossing the river"). The beach photo it replaces stays in the gallery.
+- Packages now listed by country: Zimbabwe first (Trans Borders, Lake Kariba Houseboat Charters, Lower Zambezi, Grand Zimbabwe Tour, Today in History, Marvel, Parks Trinity, Sentimental Trips, Educational Tours), then South Africa (Cape Town, Mpumalanga, Limpopo, Durban, Gauteng), then Botswana, Tanzania, Kenya, Uganda.
+- Educational Tours is now a Zimbabwe package (its own filter tab is gone; it shows under the Zimbabwe tab). Houseboat charters sit with the Zimbabwe packages instead of a separate section at the bottom; the "Lake Kariba houseboats" tab still filters them.
+- Homepage featured cards follow the same order: Kenya now comes before Uganda.

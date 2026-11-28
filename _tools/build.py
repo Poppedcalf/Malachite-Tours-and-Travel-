@@ -210,7 +210,7 @@ def pk_card(p):
     """Same markup as card() in js/app.js (prices stay hidden: every package is quoted on request)."""
     cn = cat_name(p['cat']); ch = p['cat'] == 'Kariba Houseboats'
     pic = photo(p['img'], p['alt'], '(min-width:1040px) 33vw, (min-width:700px) 50vw, 100vw') if p.get('img') else f'<span>{cn}</span>'
-    return (f'<article class="pc{" charter" if ch else ""}" id="pk-{p["id"]}"><div class="pc-img{"" if p.get("img") else " nophoto"}">{pic}<span class="badge">{p["dur"]}</span></div>'
+    return (f'<article class="pc" id="pk-{p["id"]}"><div class="pc-img{"" if p.get("img") else " nophoto"}">{pic}<span class="badge">{p["dur"]}</span></div>'
             f'<div class="pc-b"><p class="cat">{cn}</p><h3>{p["title"]}</h3><ol class="route" aria-label="Route">' + ''.join(f'<li>{r}</li>' for r in p['route']) +
             f'</ol><p class="pc-d">{p["desc"]}</p><ul class="chips" aria-label="Main experiences">' + ''.join(f'<li>{h}</li>' for h in p['hl']) + '</ul>'
             '<div class="pc-price"><b>Price on request</b><small>Send your dates and group size and we will quote.</small></div>'
@@ -224,7 +224,7 @@ def prerender(body, out):
     extra_ld = ''
     if '<div class="pcg" id="pks"></div>' in body:
         pk = load_pk()
-        land = [p for p in pk if p['cat'] != 'Kariba Houseboats']; boats = [p for p in pk if p['cat'] == 'Kariba Houseboats']
+        land = pk; boats = []   # one list in PK order (houseboat charters sit with the Zimbabwe packages)
         body = body.replace('<div class="pcg" id="pks"></div>', '<div class="pcg" id="pks">' + ''.join(pk_card(p) for p in land) + '</div>')
         body = body.replace('<div class="pcg pch" id="pkh"></div>', '<div class="pcg pch" id="pkh">' + ''.join(pk_card(p) for p in boats) + '</div>')
         if boats: body = body.replace('<div class="charters" id="charters" hidden>', '<div class="charters" id="charters">')
