@@ -178,3 +178,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Packages page: "Something Different in Mind?"
 - Added a "Plan Your Trip" button (links to the planner) under the list in this section.
+
+## Houseboat package labelled Zimbabwe
+- Lake Kariba Houseboat Charters now carries the "Zimbabwe" label like the other Zimbabwe packages (was "Lake Kariba houseboats"). The separate "Lake Kariba houseboats" filter tab is gone; the charters show under the Zimbabwe tab, and in the planner's journey list under Zimbabwe.
