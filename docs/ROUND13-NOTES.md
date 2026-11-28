@@ -92,3 +92,4 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Video order (Malachite's choice, most relevant first): mlymniKDUEc, mwLM4OLuJw0, wN6qPJm1hmg, lD3t5WAJwhQ. Phones show the first two.
 - "Why Film in Zimbabwe?" and the eight reason headings are bold.
 - "Two Cultures Filmmakers Love" and the BaTonga and vaDoma card headings are bold. "Fearless & Far" has its own larger line under Mike Corey's name.
+- Correction: the separate "Fearless & Far" line was removed; instead the channel name inside the sentence is a little larger and bolder.
