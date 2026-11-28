@@ -125,3 +125,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - "MICE, Filming and Educational Tours" section removed (Educational Tours stays on the Packages page and in the footer).
 - New section "Malachite MICE" (sand background): "Where Business Meets Africa's Beauty", the boss's MICE text, Meetings/Incentives/Conferences/Events tags, "Plan Your Event" (mice.html) and WhatsApp. Photo: Harare at night.
 - New section "Filming in Zimbabwe" (green background): "Africa's Best Kept Filming Secret", the director's line, the Grand Tour / Fearless & Far proof line, "Explore Filming in Zimbabwe" (filming.html) and "Discuss a Production". Photo: aerial view of the falls gorge.
+
+## How Planning Your Trip Works
+- Heading renamed on the homepage and Plan Your Trip page; homepage step 7 (Return) removed, leaving six steps (one row on wide screens, 3 + 3 on medium screens).
