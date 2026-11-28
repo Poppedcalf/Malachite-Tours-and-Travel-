@@ -212,7 +212,7 @@ def pk_card(p):
     pic = photo(p['img'], p['alt'], '(min-width:1040px) 33vw, (min-width:700px) 50vw, 100vw') if p.get('img') else f'<span>{cn}</span>'
     return (f'<article class="pc" id="pk-{p["id"]}"><div class="pc-img{"" if p.get("img") else " nophoto"}">{pic}<span class="badge">{p["dur"]}</span></div>'
             f'<div class="pc-b"><p class="cat">{cn}</p><h3>{p["title"]}</h3><ol class="route" aria-label="Route">' + ''.join(f'<li>{r}</li>' for r in p['route']) +
-            f'</ol><p class="pc-d">{p["desc"]}</p><ul class="chips" aria-label="Main experiences">' + ''.join(f'<li>{h}</li>' for h in p['hl']) + '</ul>'
+            f'</ol><p class="pc-d">{p["desc"]}</p><ul class="chips" aria-label="Activities">' + ''.join(f'<li>{h}</li>' for h in (p.get('act') or p['hl'])) + '</ul>'
             '<div class="pc-price"><b>Price on request</b><small>Send your dates and group size and we will quote.</small></div>'
             f'<div class="acts"><button class="btn ghost" data-open="{p["id"]}" aria-label="View itinerary: {p["title"]}">Itinerary</button><button class="btn gold" data-plan="{p["id"]}" aria-label="Request a quote: {p["title"]}">Request a Quote</button></div></div></article>')
 
