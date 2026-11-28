@@ -105,3 +105,8 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Tailor-made return and memory journeys in Zimbabwe for former residents, families and the diaspora (id "sj", category Zimbabwe, also under "Culture, history and heritage"). Duration and price on request; quotable in the planner.
 - Itinerary outline describes how the trip is planned (Your Story, Planning the Route, On the Road, Add a Classic); no invented dates, routes or prices. Photo: the balancing rocks.
 - Replace with Malachite's own wording, typical duration and places when supplied.
+
+## Official destination slogans and matching heading sizes (28 November 2026)
+- Country taglines (homepage destination tiles and Destinations page headings) replaced with the official tourism slogans:
+  Zimbabwe "A World of Wonders." (Zimbabwe Tourism Authority); South Africa "South Africa Awaits. Come Find Your Joy!" (South African Tourism campaign, March 2025; the older national line is "Inspiring New Ways"); Botswana "Our Pride, Your Destination." (Brand Botswana); Tanzania "Tanzania, Unforgettable." (Tanzania Tourist Board); Kenya "Magical Kenya." (Kenya Tourism Board); Uganda "The Pearl of Africa." (Uganda Tourism Board, "Explore Uganda, The Pearl of Africa"). Tourism boards change campaigns: check South Africa's in particular from time to time.
+- Heading sizes: homepage hero headline now the same size as the section headings (64 px computer, 37 px phone); the closing "Your Journey Starts with a Conversation." (was 74 px) and the destination slogans (was 61 px) now use the same size; Filming sub-headings all 32 px.

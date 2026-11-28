@@ -955,3 +955,13 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .cul2 b{font-weight:700}
 .crt .chn{font-size:1.2em;font-weight:600;padding:0}
 .hero h1.h1s span{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+
+/* ---------- Round 15: matching heading sizes ---------- */
+/* homepage hero headline = section headings (the same words appear in both) */
+.hero h1.h1s{font-size:clamp(2.3rem,5.4vw,4rem)}
+/* closing block and destination slogans use the standard section heading size */
+.fin h2{font-size:clamp(2.3rem,5.4vw,4rem)}
+.chap .band h2{font-size:clamp(2.3rem,5.4vw,4rem)}
+@media(min-width:760px){.chap .band h2{white-space:normal}}
+/* filming sub-headings all at the same size */
+.gtc h3,.crt h3{font-size:clamp(1.6rem,2.6vw,2rem)}
