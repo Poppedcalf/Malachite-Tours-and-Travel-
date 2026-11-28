@@ -952,3 +952,8 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .fct .acts{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px}
 #film-why .wfh{font-weight:700}
 .why8 b{font-weight:700}
+.cul2 b{font-weight:700}
+.crt .crch{margin-top:2px;font:700 clamp(1.5rem,2.4vw,1.9rem)/1.15 var(--serif)}
+.crt .crch a{color:var(--gold2);text-decoration:none;border-bottom:2px solid rgba(242,140,40,.6)}
+.crt .crch a:hover{border-bottom-color:var(--mal)}
+.crt .crch+p{margin-top:8px}
