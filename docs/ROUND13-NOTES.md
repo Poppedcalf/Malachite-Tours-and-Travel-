@@ -194,3 +194,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Uganda itinerary: stops added for Queen Elizabeth (hippo cruise), the Rwenzori Mountains, Murchison Falls and culture, from the Director's text; gorilla and chimp tracking now names Bwindi and Kibale. Lake Bunyonyi kept. Duration still 5 nights / 6 days: to confirm with Malachite now the route is longer.
 - Kenya itinerary: Diani Beach and Mombasa (Swahili culture of Old Town) are separate stops.
 - Checked against the document: all descriptions and activity lists are on the site. Only differences: titles kept as "Mpumalanga" (document: "Mpumalanga Tour") and "Cape Town" (document: "Capetown"); Lower Zambezi reads "float slowly" and "one wild Zimbabwe" (document: "float slow", "one wild."); Trans Borders has no description in the document, so its existing one stays.
+
+## Mala Trans Borders Pack: description from the Director
+- New card description and itinerary introduction: "The Ultimate Southern Africa Escape. Imagine standing in the mist of the mighty Victoria Falls..." (word for word). The practical line about transfers, park fees and border crossings, which was in the old card text, stays in the itinerary pop-up.
