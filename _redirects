@@ -1,3 +1,16 @@
 # Cloudflare Pages redirects (ignored by GitHub Pages). The old Trips page moved to Packages.
 /trips.html  /packages  301
 /trips       /packages  301
+
+# Internal project files are not part of the public site. Until the Cloudflare Pages build
+# command is switched to `bash build-site.sh` (which leaves them out entirely), send any
+# request for them to the home page instead of serving them.
+/docs/*                      /  302
+/_backup/*                   /  302
+/_src/*                      /  302
+/_tools/*                    /  302
+/_templates/*                /  302
+/README.md                   /  302
+/CHANGED-FILES.txt           /  302
+/ROUND8-UPLOAD-MANIFEST.txt  /  302
+/build-site.sh               /  302

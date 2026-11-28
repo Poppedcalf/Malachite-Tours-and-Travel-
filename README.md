@@ -24,3 +24,8 @@ Output directory: `dist`. The 31 MB `videos/hero.mp4` stays in the repository (t
 **Do not edit the hero video block** (the `<video>` element and its script) in `_src/pages/index.html` or `js/app.js` without a separate task. Only the hero's three text strings were re-worded in the refinement round.
 
 Read `docs/SEARCH-AND-GROWTH-PLAN.md` and `docs/ROUND11-SEO-PERFORMANCE.md` first (search, speed and next steps), then `docs/ROUND10-NOTES.md` and `docs/ROUND9-NOTES.md` (latest content rounds). Round 8 (`docs/ROUND8-REDESIGN.md`) was not adopted.
+
+## Deployment hygiene (28 November 2026)
+- Production is the `Multi-page` branch (Cloudflare Pages, plus the GitHub Pages copy that hosts the desktop hero video). `main` is older; do not deploy it.
+- Internal files (`docs/`, `_backup/`, `_src/`, `_tools/`, `_templates/`, Markdown and text manifests) were being published with the site. `build-site.sh` builds `dist/` from the public site files only. To use it, change the Cloudflare Pages build command to `bash build-site.sh` (output directory `dist`).
+- Until then, `_redirects` sends requests for those paths to the home page on Cloudflare Pages. GitHub Pages ignores `_redirects`, so the GitHub Pages copy still exposes them while the repository is public; making the repository private (and moving the hero video) needs the owner's and Malachite's decision.
