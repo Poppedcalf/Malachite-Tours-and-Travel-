@@ -194,6 +194,7 @@ html:not(.js) .hv{opacity:1}
 .tgi{position:relative;aspect-ratio:4/3;overflow:hidden;margin:0}.tgi img{width:100%;height:100%;object-fit:cover}
 .tgi figcaption{position:absolute;left:0;bottom:0;background:var(--warm);padding:8px 16px;font-size:.84rem}
 .tl2{list-style:none;margin:30px 0 0;padding:0}.tl2 li{padding:22px 0;border-bottom:1px solid rgba(242,140,40,.55)}.tl2 li:first-child{border-top:1px solid rgba(242,140,40,.55)}
+.tcta{margin:30px 0 0}
 .tl2 b{font:600 1.6rem var(--serif);color:var(--mal);display:block}.tl2 p{font-size:.98rem;margin:4px 0 12px}
 .acts2{display:flex;flex-wrap:wrap;gap:6px 26px}.lnk.dk{color:var(--mal)}.lnk.dk:hover{border-color:var(--mal)}
 @media(min-width:900px){.tg{grid-template-columns:5fr 6fr;gap:96px}}

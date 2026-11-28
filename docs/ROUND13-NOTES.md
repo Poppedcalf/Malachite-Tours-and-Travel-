@@ -175,3 +175,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Packages now listed by country: Zimbabwe first (Trans Borders, Lake Kariba Houseboat Charters, Lower Zambezi, Grand Zimbabwe Tour, Today in History, Marvel, Parks Trinity, Sentimental Trips, Educational Tours), then South Africa (Cape Town, Mpumalanga, Limpopo, Durban, Gauteng), then Botswana, Tanzania, Kenya, Uganda.
 - Educational Tours is now a Zimbabwe package (its own filter tab is gone; it shows under the Zimbabwe tab). Houseboat charters sit with the Zimbabwe packages instead of a separate section at the bottom; the "Lake Kariba houseboats" tab still filters them.
 - Homepage featured cards follow the same order: Kenya now comes before Uganda.
+
+## Packages page: "Something Different in Mind?"
+- Added a "Plan Your Trip" button (links to the planner) under the list in this section.
