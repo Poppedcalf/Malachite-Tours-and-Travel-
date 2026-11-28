@@ -203,5 +203,5 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - A package opened from a link elsewhere (packages.html#pk-...) opens in full. Without JavaScript the full text shows and there is no link. The itinerary pop-up is unchanged.
 
 ## Filming page: credits
-- Mike Corey block now reads: "Credited to Mike Corey of the YouTube channel Fearless & Far, shared with his permission."
+- Mike Corey block now reads: "Credit to Mike Corey of the YouTube channel Fearless & Far, shared with his permission."
 - New line under it: "Organised by Gumpo Mbelwa Mhandeni."
