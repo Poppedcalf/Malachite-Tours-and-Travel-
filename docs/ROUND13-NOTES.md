@@ -100,3 +100,8 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Phones: new near-lossless crop videos/hero-phone-hq.mp4 (crf 18, about 19 MB, SSIM 0.991 against the original crop; the previous 8.6 MB version was 0.981). Old hero-phone.mp4 removed.
 - Remaining difference on phones is the zoom: a tall phone screen shows the middle 608 px of the 1920 px wide video. Only a 4K export of the edit would make phones as crisp as playing the whole video.
 - The Drive "high resolution" file is 1280x720 at 60 fps with a CapCut watermark and ending: lower resolution than the site's clean 1080p file, so it is not used.
+
+## New package: Sentimental Trips (28 November 2026)
+- Tailor-made return and memory journeys in Zimbabwe for former residents, families and the diaspora (id "sj", category Zimbabwe, also under "Culture, history and heritage"). Duration and price on request; quotable in the planner.
+- Itinerary outline describes how the trip is planned (Your Story, Planning the Route, On the Road, Add a Classic); no invented dates, routes or prices. Photo: the balancing rocks.
+- Replace with Malachite's own wording, typical duration and places when supplied.
