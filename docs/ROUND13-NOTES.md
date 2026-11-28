@@ -119,3 +119,9 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Lower Zambezi Expedition: game drives
 - Game drives added to the package description, highlights (first chip), itinerary introduction and the homepage card ("Game drives, walking and canoe safaris in Mana Pools"). The itinerary stops already mentioned game drives in Mana Pools and Matusadona.
+
+## Homepage: Read more only where it helps; MICE and Filming sections (28 November 2026)
+- "Read more" kept on Choose Your African Experience and the destination tiles (long descriptions). Removed from the featured packages (highlights visible again, lighter shading) and from the former MICE/Filming tiles.
+- "MICE, Filming and Educational Tours" section removed (Educational Tours stays on the Packages page and in the footer).
+- New section "Malachite MICE" (sand background): "Where Business Meets Africa's Beauty", the boss's MICE text, Meetings/Incentives/Conferences/Events tags, "Plan Your Event" (mice.html) and WhatsApp. Photo: Harare at night.
+- New section "Filming in Zimbabwe" (green background): "Africa's Best Kept Filming Secret", the director's line, the Grand Tour / Fearless & Far proof line, "Explore Filming in Zimbabwe" (filming.html) and "Discuss a Production". Photo: aerial view of the falls gorge.
