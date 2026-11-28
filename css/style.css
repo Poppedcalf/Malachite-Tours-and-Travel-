@@ -905,3 +905,6 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .crt .gtk{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 .crt h3{font-size:clamp(1.6rem,2.6vw,2.1rem);color:var(--mal);margin-top:4px}
 .crt p:last-child{margin-top:6px;color:rgba(26,26,26,.8)}
+.crt h3 a,.pv figcaption b a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(242,140,40,.7)}
+.crt h3 a:hover,.pv figcaption b a:hover{border-bottom-color:var(--mal)}
+.crt .crl{margin-top:10px}
