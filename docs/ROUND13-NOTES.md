@@ -155,4 +155,4 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Partner logos (Credentials page)
 - Added: BeWildered Safaris (images/partners/bewildered-safaris.jpg), Zambezi Cruise & Safaris (zambezi-cruise-safaris.svg, checked: no scripts or external links), Shearwater Victoria Falls (shearwater-victoria-falls.png). Raster logos resized to 480 px wide.
-- Still to come: Brontë The Garden Hotel, Hyatt Regency Harare The Meikles, Victoria Falls Safari Lodge, Camp Mana by Sunpath Safaris, African Sun Hotels and Resorts. Each slot is ready: replace the comment inside <span class="plg"> with an <img> (see the three above).
+- Added later the same day: Brontë The Garden Hotel, Hyatt Regency (for Hyatt Regency Harare The Meikles), Victoria Falls Safari Lodge, Camp Mana by Sunpath Safaris, African Sun. White borders trimmed so each logo fills its box; all eight partners now have logos (images/partners/).
