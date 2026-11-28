@@ -142,3 +142,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Destinations: Zimbabwe highlights
 - "Heritage and Culture" split into "History and Heritage" (Great Zimbabwe, Matobo rock art, Khami Ruins, museums and monuments in Harare and Bulawayo) and "Culture" (BaTonga of Binga, vaDoma of Kanyemba, Shona and Ndebele culture, mbira, dance, villages, craft markets), worded from the History and Culture packs and the homepage Culture text. Links to destinations.html#heritage still work; #culture added.
+
+## Destinations: South Africa highlights
+- "Kruger and Mpumalanga" is now "Mpumalanga"; "Limpopo" added last (northern Kruger, the Waterberg, Mapungubwe UNESCO World Heritage Site, baobabs, big-game reserves). Limpopo wording is general: confirm with Malachite what they arrange there.
