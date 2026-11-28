@@ -68,15 +68,16 @@ if(hasJourneys){
  const xtabs=()=>{if($('#xtabs'))$('#xtabs').innerHTML=xs.map(x=>`<button class="tab" data-x="${x.id}" aria-pressed="${x.id===curX}">${x.t}</button>`).join('')};
  const card=p=>{const pr=priceOf(p.id),cn=catName(p.cat),ch=p.cat==='Kariba Houseboats';
   return `<article class="pc" id="pk-${p.id}"><div class="pc-img${p.img?'':' nophoto'}">${p.img?img(p.img,p.alt,'(min-width:1040px) 33vw, (min-width:700px) 50vw, 100vw'):`<span>${cn}</span>`}<span class="badge">${p.dur}</span></div>`+
-  `<div class="pc-b"><p class="cat">${cn}</p><h3>${p.title}</h3><ol class="route" aria-label="Route">${p.route.map(r=>`<li>${r}</li>`).join('')}</ol><p class="pc-d">${p.desc}</p><ul class="chips" aria-label="Activities">${(p.act||p.hl).map(h=>`<li>${h}</li>`).join('')}</ul>`+
+  `<div class="pc-b"><p class="cat">${cn}</p><h3>${p.title}</h3><ol class="route" aria-label="Route">${p.route.map(r=>`<li>${r}</li>`).join('')}</ol><div class="pcx" id="pcx-${p.id}"><p class="pc-d">${p.desc}</p><ul class="chips" aria-label="Activities">${(p.act||p.hl).map(h=>`<li>${h}</li>`).join('')}</ul></div><button type="button" class="lnk dk pcm" aria-expanded="false" aria-controls="pcx-${p.id}" hidden>Read more</button>`+
   `<div class="pc-price">${pr?`From <b>${money(pr.amt)}</b> ${pr.basis}`:`<b>Price on request</b><small>Send your dates and group size and we will quote.</small>`}</div>`+
   `<div class="acts"><button class="btn ghost" data-open="${p.id}" aria-label="View itinerary: ${p.title}">Itinerary</button><button class="btn gold" data-plan="${p.id}" aria-label="Request a quote: ${p.title}">Request a Quote</button></div></div></article>`};
  const inX=p=>curX==='all'||(xs.find(x=>x.id===curX).ids||[]).includes(p.id);
  const rows=()=>{const L=PK.filter(p=>(cur==='All'||p.cat===cur)&&inX(p)),A=L,H=[];   /* all packages in one list, in the order of PK (houseboats sit with Zimbabwe) */
   $('#pks').innerHTML=A.map(card).join('');$('#pkhT').hidden=!A.length;$('#pks').hidden=!A.length;
-  $('#pkh').innerHTML=H.map(card).join('');$('#charters').hidden=!H.length;$('#pkNone').hidden=!!L.length;
+  $('#pkh').innerHTML=H.map(card).join('');pcFit();$('#charters').hidden=!H.length;$('#pkNone').hidden=!!L.length;
   const c=$('#pkcount');if(c){const xt=curX==='all'?'':' for '+xs.find(x=>x.id===curX).t.toLowerCase();c.textContent=!L.length?'':cur==='All'?(H.length?'Showing packages and Lake Kariba houseboat charters':'Showing packages')+xt+'.':(cur==='Kariba Houseboats'?'Showing Lake Kariba houseboat charters':'Showing packages in '+catName(cur))+xt+'.';if(curX!=='all'){const a=document.createElement('button');a.type='button';a.className='lnk dk pkall';a.textContent='Show all packages';c.append(' ',a)}}};
  const show=()=>{tabs();xtabs();rows()};
+ let pcT;addEventListener('resize',()=>{clearTimeout(pcT);pcT=setTimeout(pcFit,150)});if(document.fonts)document.fonts.ready.then(pcFit);
  $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cur=b.dataset.c;curX='all';show();$('#tabs [aria-pressed=true]').focus()}};
  $('#pkcount').addEventListener('click',e=>{if(e.target.closest('.pkall')){curX='all';cur='All';show();$('#tabs [aria-pressed=true]').focus()}});
  if($('#xtabs'))$('#xtabs').onclick=e=>{const b=e.target.closest('[data-x]');if(b){curX=b.dataset.x;show();$('#xtabs [aria-pressed=true]').focus()}};
@@ -85,7 +86,7 @@ if(hasJourneys){
  show();
  window.__setFilter=c=>{cur=c;show()};
  const hid=location.hash.match(/^#pk-([a-z]+)$/);   // deep link to one package, e.g. packages.html#pk-lz
- if(hid){const el=document.getElementById('pk-'+hid[1]);if(el){el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'center'}),60)}}
+ if(hid){const el=document.getElementById('pk-'+hid[1]);if(el){el.classList.add('hl');const mb=el.querySelector('.pcm');if(mb&&!mb.hidden)pcOpen(el,true);setTimeout(()=>el.scrollIntoView({block:'center'}),60)}}
 }
 /* filter links (any page): apply on the Packages page, otherwise go there */
 document.addEventListener('click',e=>{const f=e.target.closest('[data-filter]');if(!f)return;
@@ -313,6 +314,11 @@ if(rvf){
  rvf.addEventListener('click',e=>{if(!e.target.closest('[data-rvcopy]'))return;const t=$('#rvT').value.trim();
   if(t&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{})});
 }
+/* ---------- package cards: long descriptions and activity lists open with "Read more" ---------- */
+function pcFit(){document.querySelectorAll('.pc').forEach(c=>{const b=c.querySelector('.pcm');if(!b||c.classList.contains('open'))return;const d=c.querySelector('.pc-d');b.hidden=!(d.scrollHeight>d.clientHeight+2||c.querySelectorAll('.chips li').length>5)})}
+function pcOpen(c,o){const b=c.querySelector('.pcm');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read more'}
+document.addEventListener('click',e=>{const b=e.target.closest('.pcm');if(!b)return;const c=b.closest('.pc'),o=!c.classList.contains('open');pcOpen(c,o);if(!o&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})});
+
 /* ---------- photo tiles: the description is hidden behind "Read more" so it does not cover the picture ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)return;e.preventDefault();const t=b.closest('.mt');if(!t)return;
  const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?(b.dataset.less||'Show less'):(b.dataset.more||'Read more')});

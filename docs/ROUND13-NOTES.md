@@ -197,3 +197,7 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Mala Trans Borders Pack: description from the Director
 - New card description and itinerary introduction: "The Ultimate Southern Africa Escape. Imagine standing in the mist of the mighty Victoria Falls..." (word for word). The practical line about transfers, park fees and border crossings, which was in the old card text, stays in the itinerary pop-up.
+
+## "Read more" on package cards
+- Package cards show the first 4 lines of the description and the first 5 activities, with a "Read more +" link that opens the full text and every activity on the card ("Show less" closes it). The link only appears on cards with more to show, and is re-checked when the screen width changes.
+- A package opened from a link elsewhere (packages.html#pk-...) opens in full. Without JavaScript the full text shows and there is no link. The itinerary pop-up is unchanged.
