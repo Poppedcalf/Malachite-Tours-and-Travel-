@@ -97,7 +97,7 @@ const md=$('#md');let openId='lz';
 if(md){
  document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const p=PK.find(x=>x.id===b.dataset.open);openId=p.id;
   $('#mT').textContent=p.title;$('#mS').textContent=p.dur+' | '+p.route.join(', ');$('#mI').textContent=p.intro;
-  $('#mH').innerHTML=p.hl.map(h=>`<li>${h}</li>`).join('');const steps=p.days?p.days.map((d,i)=>[`Day ${i+1}`,d]):(p.stops||[]);$('#mD').innerHTML=steps.map(x=>`<li><b>${x[0]}</b><br>${x[1]}</li>`).join('');md.showModal();$('.mb').scrollTop=0});
+  $('#mH').innerHTML=(p.act||p.hl).map(h=>`<li>${h}</li>`).join('');   /* full activity list where Malachite supplied one */const steps=p.days?p.days.map((d,i)=>[`Day ${i+1}`,d]):(p.stops||[]);$('#mD').innerHTML=steps.map(x=>`<li><b>${x[0]}</b><br>${x[1]}</li>`).join('');md.showModal();$('.mb').scrollTop=0});
  $('#mX').onclick=()=>md.close();md.addEventListener('click',e=>{if(e.target===md)md.close()});
  $('#mP').onclick=()=>{md.close();plan(openId)};
 }

@@ -1043,3 +1043,7 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .occ .lnk{margin-top:10px}
 .pt .plg{height:84px}
 .pt .plg img{max-width:88%;height:auto;max-height:100%}
+
+/* itinerary pop-up: label above the activity list */
+.mhl{margin-top:16px;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.mhl+.chips{margin-top:8px}

@@ -159,3 +159,13 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Testimonials page order (reverted)
 - Back to reviews first: Guest Experiences (Video Reviews, then Written Reviews), then the "Share Your Experience" form at the bottom. Hero button is "Share Your Experience" again (jumps to the form).
+
+## Packages document from Malachite (28 November 2026)
+- Source: "PACKAGES" document (PDF). Descriptions are Malachite's wording with light punctuation fixes; used as the card description and the itinerary introduction.
+- New "act" field per package (js/data.js): the full activity list from the document, shown in the itinerary pop-up under "Highlights and Activities". Cards keep a short "hl" list.
+- Updated: Mala Trans Borders Pack (activities only; no new description supplied), Today in History and Ancient Voices, Mala Marvel: Zimbabwe's Culture Pack, Lower Zambezi Expedition, Cape Town, Botswana, Kenya (route Maasai Mara, Diani Beach, Mombasa), Uganda (route Bwindi, Kibale, Queen Elizabeth, Murchison Falls), Tanzania (Ngorongoro Crater added to route and itinerary).
+- Renamed: "Mala Zimbabwe Full Circle: From Water to Wonder" is now "Mala Grand Zimbabwe Tour" (route Kariba, Mana Pools, Harare, Nyanga, Great Zimbabwe, Bulawayo, Hwange, Victoria Falls). "Mpumalanga and Kruger" is now "Mpumalanga" (Panorama Route text; the Kruger stop moved out of its itinerary; removed from the Safari experience filter).
+- New package: Limpopo (South Africa; Kruger, Big Five, baobabs, Mapungubwe, Amarula, Venda and Pedi culture). Duration and price on request; in the planner; under Safari and Culture filters.
+- Homepage featured cards: Trans Borders, Tanzania, Uganda and Kenya bullets brought in line with the new texts.
+- Spelling fixed: "Cecil John Rods Grave" written as "Cecil John Rhodes' grave".
+- To check: Uganda keeps "5 nights / 6 days" and its old itinerary stops (gorillas/chimps, Lake Bunyonyi) while the new text adds Kibale, Queen Elizabeth, the Rwenzoris and Murchison Falls; Cape Town keeps Stellenbosch wine tasting in its itinerary though the new text does not mention it; Mpumalanga keeps the safari-vehicle photo.
