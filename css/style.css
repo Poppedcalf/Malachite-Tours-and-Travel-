@@ -908,3 +908,24 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .crt h3 a,.pv figcaption b a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(242,140,40,.7)}
 .crt h3 a:hover,.pv figcaption b a:hover{border-bottom-color:var(--mal)}
 .crt .crl{margin-top:10px}
+
+/* ---------- Round 14: filming "Why Zimbabwe" section ---------- */
+#film-why .lead{max-width:48rem}
+.why8{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;counter-reset:w}
+@media(min-width:640px){.why8{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.why8{grid-template-columns:repeat(4,1fr)}}
+.why8 li{counter-increment:w;padding:18px 18px 18px;background:var(--sand);border-top:3px solid var(--gold)}
+.why8 li::before{content:counter(w,decimal-leading-zero);display:block;font:600 .8rem var(--sans);letter-spacing:.12em;color:var(--gold2)}
+.why8 b{display:block;margin-top:4px;font:600 1.2rem/1.2 var(--serif);color:var(--mal)}
+.why8 span{display:block;margin-top:6px;font-size:.92rem;line-height:1.5;color:rgba(26,26,26,.82)}
+.cul2{margin-top:16px;display:grid;gap:12px}
+@media(min-width:760px){.cul2{grid-template-columns:1fr 1fr}}
+.cul2>div{padding:20px 22px;background:var(--deep);color:#fff;border-left:4px solid var(--gold)}
+.cul2 b{display:block;font:600 1.3rem/1.2 var(--serif);color:#fff}
+.cul2 p{margin-top:6px;font-size:.94rem;color:rgba(255,255,255,.88)}
+.resp{margin-top:14px;font-size:.95rem;max-width:52rem;color:rgba(26,26,26,.85)}
+.resp b{color:var(--mal)}
+.pfr{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.pfr b{font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.pfr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pfr li{padding:7px 14px;border:1px solid rgba(0,75,73,.3);border-radius:30px;font-size:.88rem;color:var(--mal)}

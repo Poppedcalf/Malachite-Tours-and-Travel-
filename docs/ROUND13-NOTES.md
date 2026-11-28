@@ -75,3 +75,9 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Phones now play the same footage as the desktop hero (videos/hero.mp4), as videos/hero-phone.mp4: cropped to a tall 608x1080 centre frame (full source resolution, high quality, no sound), about 8.6 MB instead of 30 MB. The old 14-second phone clip (hero-mobile.mp4) was removed. The site still skips the video on data-saver, 2G and reduced-motion settings. Under the 25 MB Cloudflare file limit, so it deploys with the site.
 - Filming: The Grand Tour item now names the episode, "The Grand Tour: One for the Road". Mike Corey's photo (supplied by Malachite) is shown beside his name, credited "Photo: Mike Corey".
 - Not used: the official Grand Tour poster and the presenters' photo (Amazon's promotional images; using them would suggest an endorsement), and the photo with the skull (graphic, not suitable).
+
+## Filming: "Why Zimbabwe" section (director's text)
+- First section after the hero: "Zimbabwe: Africa's Best Kept Filming Secret" with the director's intro; "Why Film in Zimbabwe?" as eight short numbered cards (one line each); "Two Cultures Filmmakers Love" (BaTonga women of Binga, vaDoma people of Kanyemba) with the "Filming with respect" line; "Perfect for" tags (documentaries, adventure, feature films, commercials, music videos, historical films, reality shows).
+- "Film With Malachite" text merged into "Let Malachite Handle It for You" (lead rewritten with the director's wording; services now include location scouting, local crew, drone operators, security and on-ground logistics) instead of adding another section.
+- Shortened for the web: each reason cut to one line. The vaDoma "two-toed" / ectrodactyly description was left out, as a respectful choice that fits the director's own "filming with respect" principle; add it back if the director wants it.
+- Page search description now leads with "Zimbabwe, Africa's best kept filming secret".
