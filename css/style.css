@@ -913,6 +913,7 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 .crt h3 a,.pv figcaption b a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(242,140,40,.7)}
 .crt h3 a:hover,.pv figcaption b a:hover{border-bottom-color:var(--mal)}
 .crt .crl{margin-top:10px}
+.crt .corg{margin-top:8px;font-size:.95rem;color:rgba(26,26,26,.8)}.crt .corg b{color:var(--mal);font-weight:600}
 
 /* ---------- Round 14: filming "Why Zimbabwe" section ---------- */
 #film-why .lead{max-width:48rem}

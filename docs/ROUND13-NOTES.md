@@ -201,3 +201,7 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 ## "Read more" on package cards
 - Package cards show the first 4 lines of the description and the first 5 activities, with a "Read more +" link that opens the full text and every activity on the card ("Show less" closes it). The link only appears on cards with more to show, and is re-checked when the screen width changes.
 - A package opened from a link elsewhere (packages.html#pk-...) opens in full. Without JavaScript the full text shows and there is no link. The itinerary pop-up is unchanged.
+
+## Filming page: credits
+- Mike Corey block now reads: "Credited to Mike Corey of the YouTube channel Fearless & Far, shared with his permission."
+- New line under it: "Organised by Gumpo Mbelwa Mhandeni."
