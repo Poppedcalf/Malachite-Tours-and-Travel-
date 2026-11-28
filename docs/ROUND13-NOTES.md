@@ -116,3 +116,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Homepage featured packages: Trans Borders, Houseboat Charters, Lower Zambezi, Tanzania, Uganda, Kenya (Cape Town and History moved to the Packages page only).
 - Packages page filter tabs keep a fixed geographic order (CAT_ORDER in js/app.js), whatever the package order.
 - Photo tiles show the title and tagline only; the description opens with "Read more" (homepage experiences, MICE/Filming/Educational tiles, destination tiles) or "See highlights" (featured packages). The whole tile stays clickable. Without JavaScript all text is shown.
+
+## Lower Zambezi Expedition: game drives
+- Game drives added to the package description, highlights (first chip), itinerary introduction and the homepage card ("Game drives, walking and canoe safaris in Mana Pools"). The itinerary stops already mentioned game drives in Mana Pools and Matusadona.
