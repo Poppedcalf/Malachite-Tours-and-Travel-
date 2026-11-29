@@ -37,36 +37,57 @@ const askMsg=t=>`Hello Malachite Travel & Tours, I found you on your website [Re
 function contactLinks(){
  const q0=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like help planning a trip.`;
  $$('[data-wa="general"]').forEach(a=>a.href=wa(q0));
- const gq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like a group or corporate proposal.\n\nEvent type:\nDates:\nGroup size:\nLocation:\n\nPlease advise on scope and pricing.`;
+ const gq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to ask about a group trip.\n\nDates:\nGroup size:\nDestination or package:\n\nPlease advise on what is possible.`;
  $$('[data-wa="group"]').forEach(a=>a.href=wa(gq));
  $$('[data-em="group"]').forEach(a=>a.href=mail('Group proposal request ['+ref+']',gq));
  const sq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to ask how I can support The Smiling Children of Mala.\n\nI would like to help with (money, materials or not sure yet):\nMy name:\n\nPlease tell me how support is arranged and used.`;
  $$('[data-wa="support"]').forEach(a=>a.href=wa(sq));
  $$('[data-em="support"]').forEach(a=>a.href=mail('Supporting The Smiling Children of Mala ['+ref+']',sq));
+ const mq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to plan a meeting, incentive trip, conference or event.\n\nType of event:\nDates:\nNumber of people:\nPreferred destination:\n\nPlease advise on what is possible.`;
+ $$('[data-wa="mice"]').forEach(a=>a.href=wa(mq));
+ $$('[data-em="mice"]').forEach(a=>a.href=mail('MICE enquiry ['+ref+']',mq));
+ const fq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to discuss support for a film or video production.\n\nType of production:\nLocations in mind:\nDates:\nCrew size:\n\nPlease advise on what is possible.`;
+ $$('[data-wa="film"]').forEach(a=>a.href=wa(fq));
+ $$('[data-em="film"]').forEach(a=>a.href=mail('Filming enquiry ['+ref+']',fq));
+ const dq=d=>`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like help planning a trip to ${d}.\n\nPreferred dates or month:\nGroup size:\nInterests or special requests:\n\nPlease let me know what is possible.`;
+ $$('[data-wadest]').forEach(a=>a.href=wa(dq(a.dataset.wadest)));
  $$('[data-ask]').forEach(a=>{const t=TAILOR.find(x=>x.id===a.dataset.ask);if(t)a.href=a.dataset.ch==='wa'?wa(askMsg(t)):mail(`Inquiry [${ref}]: ${t.t}`,askMsg(t))});
 }
 contactLinks();
 
 /* ---------- packages page: filterable card grid. Published prices (PRICE in data.js) are shown per adult; everything else is "Request a Quote" ---------- */
 const priceOf=id=>{const pr=typeof PRICE!=='undefined'&&PRICE[id];return pr&&pr.status==='published'&&CONFIG.showPublishedPrices?pr:null};
-const catName=c=>c==='Kariba Houseboats'?'Lake Kariba':c;
+const catName=c=>c==='Kariba Houseboats'?'Lake Kariba houseboats':c==='Educational Tours'?'Educational tours':c;
 const hasJourneys=!!$('#tabs');let cur='All';
 if(hasJourneys){
- const cats=['All',...new Set(PK.map(p=>p.cat))];
+ const CAT_ORDER=['Zimbabwe','Kariba Houseboats','South Africa','Botswana','Tanzania','Kenya','Uganda','Educational Tours'],ci=c=>{const i=CAT_ORDER.indexOf(c);return i<0?99:i};
+ const cats=['All',...[...new Set(PK.map(p=>p.cat))].sort((a,b)=>ci(a)-ci(b))];   /* tabs stay in geographic order whatever the package order */
  const tabs=()=>{$('#tabs').innerHTML=cats.map(c=>`<button class="tab" data-c="${c}" aria-pressed="${c===cur}">${c==='All'?'All packages':catName(c)}</button>`).join('')};
- const card=p=>{const pr=priceOf(p.id),cn=catName(p.cat);
+ const xs=[{id:'all',t:'Any experience'},...EXPERIENCES];let curX='all';
+ /* the experience filter row was removed from the page (Round 12); an experience chosen on the homepage (?exp=) still narrows the list, with a 'Show all packages' button to clear it */
+ const xtabs=()=>{if($('#xtabs'))$('#xtabs').innerHTML=xs.map(x=>`<button class="tab" data-x="${x.id}" aria-pressed="${x.id===curX}">${x.t}</button>`).join('')};
+ const card=p=>{const pr=priceOf(p.id),cn=catName(p.cat),ch=p.cat==='Kariba Houseboats';
   return `<article class="pc" id="pk-${p.id}"><div class="pc-img${p.img?'':' nophoto'}">${p.img?img(p.img,p.alt,'(min-width:1040px) 33vw, (min-width:700px) 50vw, 100vw'):`<span>${cn}</span>`}<span class="badge">${p.dur}</span></div>`+
-  `<div class="pc-b"><p class="cat">${cn}</p><h3>${p.title}</h3><ol class="route" aria-label="Route">${p.route.map(r=>`<li>${r}</li>`).join('')}</ol><p class="pc-d">${p.desc}</p><ul class="chips">${p.hl.map(h=>`<li>${h}</li>`).join('')}</ul>`+
-  `<div class="pc-price">${pr?`From <b>${money(pr.amt)}</b> ${pr.basis}<small>Published starting rate. Your final price is confirmed by Malachite.</small>`:`<b style="font-size:1.4rem">Price on request</b><small>Send your dates and group size and we will quote.</small>`}</div>`+
-  `<div class="acts"><button class="btn ghost" data-open="${p.id}">Itinerary</button><button class="btn ${pr?'dark':'gold'}" data-plan="${p.id}">${pr?'Plan This Trip':'Request a Quote'}</button></div></div></article>`};
- const rows=()=>{const L=PK.filter(p=>cur==='All'||p.cat===cur);$('#pks').innerHTML=L.map(card).join('');const c=$('#pkcount');if(c)c.textContent=`Showing ${plural(L.length,'package','packages')}${cur==='All'?'':' in '+catName(cur)}.`};
- const show=()=>{tabs();rows()};
- $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cur=b.dataset.c;show()}};
+  `<div class="pc-b"><p class="cat">${cn}</p><h3>${p.title}</h3><ol class="route" aria-label="Route">${p.route.map(r=>`<li>${r}</li>`).join('')}</ol><div class="pcx" id="pcx-${p.id}"><p class="pc-d">${p.desc}</p><ul class="chips" aria-label="Activities">${(p.act||p.hl).map(h=>`<li>${h}</li>`).join('')}</ul></div><button type="button" class="lnk dk pcm" aria-expanded="false" aria-controls="pcx-${p.id}" hidden>Read more</button>`+
+  `<div class="pc-price">${pr?`From <b>${money(pr.amt)}</b> ${pr.basis}`:`<b>Price on request</b><small>Send your dates and group size and we will quote.</small>`}</div>`+
+  `<div class="acts"><button class="btn ghost" data-open="${p.id}" aria-label="View itinerary: ${p.title}">Itinerary</button><button class="btn gold" data-plan="${p.id}" aria-label="Request a quote: ${p.title}">Request a Quote</button></div></div></article>`};
+ const inX=p=>curX==='all'||(xs.find(x=>x.id===curX).ids||[]).includes(p.id);
+ const rows=()=>{const L=PK.filter(p=>(cur==='All'||p.cat===cur)&&inX(p)),A=L,H=[];   /* all packages in one list, in the order of PK (houseboats sit with Zimbabwe) */
+  $('#pks').innerHTML=A.map(card).join('');$('#pkhT').hidden=!A.length;$('#pks').hidden=!A.length;
+  $('#pkh').innerHTML=H.map(card).join('');pcFit();
+  const pcs=$$('#pks .pc');pcs.forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--d',(i%3)*.08+'s')});watchRv(pcs);$('#charters').hidden=!H.length;$('#pkNone').hidden=!!L.length;
+  const c=$('#pkcount');if(c){const xt=curX==='all'?'':' for '+xs.find(x=>x.id===curX).t.toLowerCase();c.textContent=!L.length?'':cur==='All'?(H.length?'Showing packages and Lake Kariba houseboat charters':'Showing packages')+xt+'.':(cur==='Kariba Houseboats'?'Showing Lake Kariba houseboat charters':'Showing packages in '+catName(cur))+xt+'.';if(curX!=='all'){const a=document.createElement('button');a.type='button';a.className='lnk dk pkall';a.textContent='Show all packages';c.append(' ',a)}}};
+ const show=()=>{tabs();xtabs();rows()};
+ let pcT;addEventListener('resize',()=>{clearTimeout(pcT);pcT=setTimeout(pcFit,150)});if(document.fonts)document.fonts.ready.then(pcFit);
+ $('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cur=b.dataset.c;curX='all';show();$('#tabs [aria-pressed=true]').focus()}};
+ $('#pkcount').addEventListener('click',e=>{if(e.target.closest('.pkall')){curX='all';cur='All';show();$('#tabs [aria-pressed=true]').focus()}});
+ if($('#xtabs'))$('#xtabs').onclick=e=>{const b=e.target.closest('[data-x]');if(b){curX=b.dataset.x;show();$('#xtabs [aria-pressed=true]').focus()}};
+ if(xs.some(x=>x.id===params.get('exp')))curX=params.get('exp');
  if(params.get('filter')&&cats.includes(params.get('filter')))cur=params.get('filter');
  show();
  window.__setFilter=c=>{cur=c;show()};
  const hid=location.hash.match(/^#pk-([a-z]+)$/);   // deep link to one package, e.g. packages.html#pk-lz
- if(hid){const el=document.getElementById('pk-'+hid[1]);if(el){el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'center'}),60)}}
+ if(hid){const el=document.getElementById('pk-'+hid[1]);if(el){el.classList.add('hl');const mb=el.querySelector('.pcm');if(mb&&!mb.hidden)pcOpen(el,true);setTimeout(()=>el.scrollIntoView({block:'center'}),60)}}
 }
 /* filter links (any page): apply on the Packages page, otherwise go there */
 document.addEventListener('click',e=>{const f=e.target.closest('[data-filter]');if(!f)return;
@@ -78,7 +99,7 @@ const md=$('#md');let openId='lz';
 if(md){
  document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const p=PK.find(x=>x.id===b.dataset.open);openId=p.id;
   $('#mT').textContent=p.title;$('#mS').textContent=p.dur+' | '+p.route.join(', ');$('#mI').textContent=p.intro;
-  $('#mH').innerHTML=p.hl.map(h=>`<li>${h}</li>`).join('');const steps=p.days?p.days.map((d,i)=>[`Day ${i+1}`,d]):(p.stops||[]);$('#mD').innerHTML=steps.map(x=>`<li><b>${x[0]}</b><br>${x[1]}</li>`).join('');md.showModal();$('.mb').scrollTop=0});
+  $('#mH').innerHTML=(p.act||p.hl).map(h=>`<li>${h}</li>`).join('');   /* full activity list where Malachite supplied one */const steps=p.days?p.days.map((d,i)=>[`Day ${i+1}`,d]):(p.stops||[]);$('#mD').innerHTML=steps.map(x=>`<li><b>${x[0]}</b><br>${x[1]}</li>`).join('');md.showModal();$('.mb').scrollTop=0});
  $('#mX').onclick=()=>md.close();md.addEventListener('click',e=>{if(e.target===md)md.close()});
  $('#mP').onclick=()=>{md.close();plan(openId)};
 }
@@ -103,7 +124,7 @@ if($('#tailorList')){
 }
 if($('#faqList')){
  $('#faqList').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
- const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(f=>({'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}))});document.head.appendChild(ld);
+ if(!document.querySelector('script[data-faq]')){const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(f=>({'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}))});document.head.appendChild(ld)}
 }
 
 /* ---------- plan a journey: go to the planner (this page or plan.html) ---------- */
@@ -163,8 +184,10 @@ if(hasPlanner){
    :[pr?'I understand the starting rate on the website is not a confirmed quote. Please send me a proposal with pricing and availability for my dates. Thank you.':'I understand that no price has been quoted on the website. Please send me a proposal with pricing and availability. Thank you.'];
   return head.concat(tail).join('\n');
  }
+ let lastMsg='';
+ function steps(s){const f=n=>$(`#steps [data-s="${n}"]`);const i=s.info;f(1).classList.toggle('done',!!s.p);f(2).classList.toggle('done',!!s.p&&!!s.stay);f(3).classList.toggle('done',!s.err.length);f(4).classList.toggle('done',s.ex.length>0||s.dn.length>0);f(5).classList.toggle('done',!!(i.dates||i.name||i.contact||i.notes||i.budget));if(s.dn.length)$('#donBox').open=true}
  function update(){
-  const s=read();$('#err').textContent=s.err.join(' ');
+  const s=read();steps(s);$('#err').textContent=s.err.join(' ');
   contactLinks();
   const ok=!!s.p&&!s.err.length&&!!s.stay;$('#sumFull').hidden=!ok;$('#sumEmpty').hidden=ok;
   $('#emptyMsg').textContent=s.p?'Check your traveller details to see your summary.':(noPrice?'Choose a journey to see your trip summary.':'Choose a journey to see an illustrative estimate for your group.');
@@ -181,9 +204,10 @@ if(hasPlanner){
   let m,q=null;
   if(noPrice){m=msgOf(s,null)}
   else{q=quote(s);$('#bk').innerHTML=q.lines.map(l=>`<div><span>${l.k}<small>${l.txt}</small></span><b>${money(l.amt)}</b></div>`).join('');$('#pp').textContent=money(q.perAdult);$('#tot').textContent=money(q.total);$('#disc').textContent=CONFIG.disclaimer;m=msgOf(s,q)}
-  $('#wa').href=wa(m);$('#em').href=mail('Itinerary request ['+ref+']: '+s.p.title,m);
+  $('#wa').href=wa(m);$('#em').href=mail('Itinerary request ['+ref+']: '+s.p.title,m);lastMsg=m;
  }
  touch=()=>{if(sent)newRef();update()};
+ $('#cp').onclick=async()=>{const st=$('#cpS');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(lastMsg);else{const t=document.createElement('textarea');t.value=lastMsg;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-999px';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw 0}st.textContent='Summary copied. Paste it into WhatsApp, an email or a message to Malachite.';sent=true;const cb=$('#cp');cb.classList.add('ok');cb.innerHTML='<svg class="ic"><use href="#i-check"/></svg><span>Copied</span>';clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.classList.remove('ok');cb.innerHTML='<svg class="ic"><use href="#i-copy"/></svg><span>Copy summary</span>'},2600)}catch(_){st.textContent='Copying is not available here. Please use the WhatsApp or email buttons instead.'}};
  function clamp(el){const r=CONFIG.limits[FIELD[el.id]];let v=Math.round(Number(el.value));if(!Number.isFinite(v)||el.value.trim()==='')v=r[0];v=Math.min(r[1],Math.max(r[0],v));const ch=String(v)!==el.value.trim();el.value=v;return ch}
  const form=$('#q');
  form.addEventListener('input',touch);
@@ -211,18 +235,45 @@ if(qi){
 const tmL=$('#teamList');
 if(tmL&&typeof TEAM!=='undefined'&&TEAM.length){tmL.hidden=false;tmL.innerHTML=TEAM.map(m=>`<li>${m.img?img(m.img,m.alt||m.name,'(min-width:900px) 25vw, 50vw'):''}<b>${m.name}</b><small>${m.role}</small>${m.bio?`<p>${m.bio}</p>`:''}</li>`).join('')}
 
-/* ---------- floating WhatsApp button hides over the planner, quick-enquiry and closing sections; scroll reveal ---------- */
-const bar=$('#wafab'),vis=new Set();
+/* ---------- floating WhatsApp button: steps aside whenever a section would sit underneath it ----------
+   Hidden while any contact section, the planner, the footer (or, on wide screens, the strip at the bottom of the homepage hero)
+   overlaps the band of the screen where the button lives. Elsewhere it stays visible while scrolling. */
+const bar=$('#wafab');
+if(bar){
+ const zones=[...$$('[data-nobar]'),...$$('footer')],hero=$('section.hero'),wide=matchMedia('(min-width:800px)'),zone=96;
+ const hits=el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>innerHeight-zone};
+ let tk=0;
+ const upd=()=>{tk=0;bar.classList.toggle('off',zones.some(hits)||(wide.matches&&!!hero&&hits(hero)))};
+ const req=()=>{if(!tk)tk=requestAnimationFrame(upd)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);upd();
+}
+/* ---------- scroll reveal ---------- */
+$$('footer .fg>div').forEach(x=>x.classList.add('rv'));
+{const g=new Map();$$('.rv').forEach(x=>{const p=x.parentElement;g.has(p)?g.get(p).push(x):g.set(p,[x])});   /* siblings with no delay of their own appear one after another */
+ g.forEach(l=>{if(l.length>1&&!l.some(x=>x.style.getPropertyValue('--d')))l.forEach((x,i)=>x.style.setProperty('--d',(i%4)*.1+'s'))})}
+watchRv($$('.rv'));
 if('IntersectionObserver'in window){
- if(bar){const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));bar.classList.toggle('off',vis.size>0)});$$('[data-nobar]').forEach(x=>o.observe(x))}
- const r=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');r.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(x=>r.observe(x));
  /* destinations: highlight the chapter in view */
  const sn=$$('.subnav a');
  if(sn.length){const m=new Map(sn.map(a=>[a.getAttribute('href').slice(1),a]));
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sn.forEach(a=>a.classList.remove('on'));const a=m.get(e.target.id);if(a)a.classList.add('on')}}),{rootMargin:'-40% 0px -55% 0px'});
   m.forEach((a,id)=>{const el=document.getElementById(id);if(el)so.observe(el)})
   addEventListener('scroll',()=>{if(scrollY<240)sn.forEach(a=>a.classList.remove('on'))},{passive:true})}
-}else{$$('.rv').forEach(x=>x.classList.add('in'))}
+}
+
+/* ---------- motion: reading progress bar, hero parallax and fade, slow drift on destination photo bands ---------- */
+{const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,sp=document.createElement('div');
+ sp.className='sprog';sp.setAttribute('aria-hidden','true');document.body.appendChild(sp);
+ const media=calm?[]:[...$$('.hmedia'),...$$('.phero>img')],copy=calm?[]:[...$$('.hero .hcopy'),...$$('.phero .wrap')],bands=calm?[]:$$('.chap .band>img');
+ if(bands.length)document.documentElement.classList.add('pxb');
+ let tk=0;
+ const upd=()=>{tk=0;const y=scrollY,H=innerHeight,max=document.documentElement.scrollHeight-H;
+  const br=bands.map(b=>b.parentElement.getBoundingClientRect());   /* read first, then write */
+  sp.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+  if(y<H*1.3){media.forEach(m=>m.style.translate='0 '+(y*.3).toFixed(1)+'px');copy.forEach(c=>{c.style.opacity=Math.max(0,1-y/(H*.75)).toFixed(3);c.style.translate='0 '+(y*-.12).toFixed(1)+'px'})}
+  bands.forEach((b,i)=>{const r=br[i];if(r.bottom<0||r.top>H)return;const k=(r.top+r.height/2-H/2)/(H/2+r.height/2);b.style.translate='0 '+(k*-r.height*.1).toFixed(1)+'px'})};
+ const req=()=>{if(!tk)tk=requestAnimationFrame(upd)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd()}
 
 /* ---------- travel journal: lists articles from journal/index.json (empty until articles are added) ---------- */
 const jg=$('#jgrid');
@@ -235,6 +286,12 @@ if(jg){
   jg.innerHTML=list.map(a=>`<a class="jcard rv in" href="${a.url}"><div class="im">${a.image?img(a.image,a.alt||'', '(min-width:800px) 33vw, 100vw'):''}</div><span class="cat">${a.category||''}</span><h3>${a.title}</h3><p>${a.summary||''}</p></a>`).join('');
  });
 }
+
+/* ---------- reviews: cards are written into the page by _tools/build.py from TESTIMONIALS in data.js.
+   YouTube video reviews load only when the visitor presses play (faster pages, no YouTube cookies before then). ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-yt]');if(!b)return;const f=document.createElement('iframe');
+ f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.yt)+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'Video review';
+ f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.className='ytf';b.replaceWith(f)});
 
 /* ---------- hero video (homepage): loads only when the device and connection suit it ---------- */
 const v=$('#hv'),vb=$('#hvt'),hero=$('#top');
@@ -250,4 +307,45 @@ if(v){
   if('IntersectionObserver'in window&&hero)new IntersectionObserver(es=>{if(user)return;es[0].isIntersecting?play():v.pause()}).observe(hero);
  }
 }
+/* ---------- simple dialogs: a button with data-dlg="<dialog id>" opens it; [data-close] or a click outside closes it ---------- */
+document.addEventListener('click',e=>{const o=e.target.closest('[data-dlg]');if(o){const d=document.getElementById(o.dataset.dlg);if(d&&d.showModal){d.showModal();d._from=o}return}
+ const c=e.target.closest('dialog [data-close]');if(c){c.closest('dialog').close();return}
+ if(e.target.matches&&e.target.matches('dialog.ocd'))e.target.close()});
+$$('dialog.ocd').forEach(d=>d.addEventListener('close',()=>{if(d._from)d._from.focus()}));
+/* ---------- review form (Testimonials page): builds a WhatsApp or email message; nothing is stored by the website ---------- */
+const rvf=$('#rvForm');
+if(rvf){
+ rvf.addEventListener('click',e=>{const b=e.target.closest('[data-rvsend]');if(!b)return;
+  const r=(rvf.querySelector('input[name=rr]:checked')||{}).value,t=$('#rvT').value.trim(),n=$('#rvN').value.trim(),c=$('#rvC').value.trim(),tr=$('#rvP').value.trim(),ok=$('#rvOk').checked;
+  const miss=[!r&&'a star rating',!t&&'your review',!n&&'your name'].filter(Boolean);
+  $('#rvT').setAttribute('aria-invalid',!t);$('#rvN').setAttribute('aria-invalid',!n);
+  if(miss.length){$('#rvErr').textContent='Please add '+miss.join(', ').replace(/, ([^,]*)$/,' and $1')+'.';return}
+  $('#rvErr').textContent='';
+  const msg=`Hello Malachite Travel & Tours, I would like to share a review of my trip [Ref: ${ref}].\n\nRating: ${r} out of 5\n${tr?'Trip: '+tr+'\n':''}\nMy review:\n${t}\n\nName: ${n}${c?'\nCountry: '+c:''}\n\n${ok?'I agree that Malachite may publish this review on its website, with my name and country, exactly as written.':'Please do not publish this review.'}`;
+  if(b.dataset.rvsend==='wa')window.open(wa(msg),'_blank','noopener');else location.href=mail('My review of Malachite Travel & Tours ['+ref+']',msg);
+  const nx=$('#rvNext');if(nx){nx.hidden=false;setTimeout(()=>nx.focus(),300)}   /* shown to everyone, whatever the rating */
+ });
+ /* "Post on Google" (main option): copy the review so the guest can paste it into Google's review box */
+ rvf.addEventListener('click',e=>{if(!e.target.closest('[data-rvgoogle]'))return;const t=$('#rvT').value.trim();
+  if(t&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});const g=$('#rvGnote');if(g){g.innerHTML=t?'<b>Thank you!</b> Paste your review into the Google window that opened.':'<b>Thank you!</b> Write your review in the Google window that opened.';g.hidden=false}});
+ /* "Also post it on Google / Tripadvisor": copy the guest's own words so they can paste them on the platform */
+ rvf.addEventListener('click',e=>{if(!e.target.closest('[data-rvcopy]'))return;const t=$('#rvT').value.trim();
+  if(t&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{})});
+}
+/* reveal on scroll: adds .in once an element is about to come into view (all at once if the browser has no IntersectionObserver) */
+function watchRv(els){if(!('IntersectionObserver'in window)){els.forEach(x=>x.classList.add('in'));return}
+ const o=watchRv.o||(watchRv.o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  /* in a sideways-scrolling row (homepage packages on phones) the whole row reveals together, so cards swiped in later are not blank */
+  const p=e.target.parentElement,row=p&&p.scrollWidth>p.clientWidth+4?[...p.children].filter(s=>s.classList.contains('rv')):[e.target];
+  row.forEach(s=>{s.classList.add('in');watchRv.o.unobserve(s)})}),{rootMargin:'0px 0px -8% 0px'}));
+ els.forEach(x=>o.observe(x))}
+
+/* ---------- package cards: long descriptions and activity lists open with "Read more" ---------- */
+function pcFit(){document.querySelectorAll('.pc').forEach(c=>{const b=c.querySelector('.pcm');if(!b||c.classList.contains('open'))return;const d=c.querySelector('.pc-d');b.hidden=!(d.scrollHeight>d.clientHeight+2||c.querySelectorAll('.chips li').length>5)})}
+function pcOpen(c,o){const b=c.querySelector('.pcm');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read more'}
+document.addEventListener('click',e=>{const b=e.target.closest('.pcm');if(!b)return;const c=b.closest('.pc'),o=!c.classList.contains('open');pcOpen(c,o);if(!o&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})});
+
+/* ---------- photo tiles: the description is hidden behind "Read more" so it does not cover the picture ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)return;e.preventDefault();const t=b.closest('.mt');if(!t)return;
+ const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?(b.dataset.less||'Show less'):(b.dataset.more||'Read more')});
 })();

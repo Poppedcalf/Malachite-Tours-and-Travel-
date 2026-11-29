@@ -1,0 +1,229 @@
+# Round 13 (27 November 2026): tighter spacing, "Educational Tours"
+
+- Space between sections reduced on every page: section padding 136 px to 84 px on computers (72 px to 48 px on phones). The closing "Your journey starts with a conversation" block is shorter (smaller logo, less padding, contact row closer). Homepage is about 740 px shorter on a computer.
+- "Student and School Tours" is now "Educational Tours": package title, Packages filter ("Educational tours"), homepage section ("MICE, Filming and Educational Tours") and card, footer link and planner. The package description still names primary and secondary schools, colleges and universities.
+
+## Based in Zimbabwe (not Kariba)
+- Offices are now named "Harare, Victoria Falls and Kariba" everywhere (capital first), always after "based in Zimbabwe".
+- The Kariba street address no longer appears on every page (footer and closing contact block now say "Offices in Harare, Victoria Falls and Kariba, Zimbabwe"). It is still given as the Kariba office on Plan Your Trip and About.
+- Google business details (structured data) now describe a Zimbabwe company with three offices instead of a Kariba address.
+- Credentials: "The Zambezi Valley is both our workplace and our neighbourhood" replaced by "Conservation and community organisations we are proud to support."
+- Kariba still appears where it is the place itself: Lake Kariba, houseboat charters, the Kariba Dam, package routes and the Smiling Children of Mala programme in rural Kariba.
+- If Harare and Victoria Falls street addresses are supplied, they can be added on Plan Your Trip and About next to the Kariba one.
+
+## Video reviews (Testimonials page)
+- Three YouTube video reviews added (tmhYQlIthV8, 8T-c5yGx0Co, vyBVQXFTorY). They play on the page when pressed (youtube-nocookie, nothing loads from YouTube until then) and each links to the video on YouTube.
+- Shown on the Testimonials page only ("home":false), with their YouTube titles (confirmed by Malachite): Australia Group, April 2022 (tmhYQlIthV8), Transfer Testimony (8T-c5yGx0Co), Sentimental and Birthday Trip (vyBVQXFTorY).
+- With content on it, the Testimonials page is now open to search engines and listed in the sitemap.
+
+## Tripadvisor reviews
+- Added word for word from Malachite's screenshots: Uttej R (5 of 5, "Perfect Vacation with Malachite", May 2024) and Elmas J (4 of 5, "their activities were of high standard", March 2024). Each card shows the review's own headline, rating, name, month and a "Tripadvisor review" link to the listing.
+- Homepage "What Our Guests Say" now appears (written reviews only). The Testimonials page groups "Written reviews" and "Video reviews".
+- The photo attached to Elmas J's review is not used (it belongs to the guest).
+
+## Filming page: checklist from the director
+- Source: "Filming in Zimbabwe - For International Media" sheet supplied by Malachite's director (November 2026).
+- Added a six-step "Filming in Zimbabwe: your checklist" section (Ministry of Information clearance, ZMC accreditation, location permits, ZIMRA temporary import, CAAZ drone authorisation, visa and crew documents), with "Start at least six weeks before travel" and "do not travel until you have Ministry clearance".
+- Services now include permits and clearances, fixers, guides and location permissions (this answers the open question in ROUND9-NOTES about permits). Contact block headline: "Let Malachite handle it for you".
+- Not published: the sheet's fee figures (about US$200 per person, US$2,500 for documentaries) and the "about 30 working days" processing time, because the sheet notes they change and must be confirmed before quoting. The page says they are confirmed in each quotation. Add them only if the director wants them public.
+- Search title and description updated for "filming in Zimbabwe" and permits. Homepage Filming card text mentions permits and fixers.
+
+## Google reviews
+- Added word for word from Malachite's screenshot: Amanda Fadzai, Roan Seiler, Byron Nyabonda and Uttej Rao (all 5 of 5). francisca musembwa left 5 stars with no text: counted ("5 on Google") but not shown as an empty card.
+- Two lines of Byron Nyabonda's review overlap in the screenshot; read as "...wonderful service Cephas and your team. You made our visit to Kariba memorable..." (check against Google).
+- Google shows only relative dates ("a year ago"), so no month is shown on the Google cards.
+- Homepage shows Amanda Fadzai (Google), Uttej R (Tripadvisor) and Roan Seiler (Google): the first three written reviews in TESTIMONIALS, chosen to mix both sources.
+- Google listing link still to come (REVIEW_LINKS.google); until then the "Google review" tags are not links.
+
+## Filming page rebuilt on the director's sheet
+- Page order now follows the sheet: hero "Filming in Zimbabwe" (for international media: wildlife, food, people and places; one checklist, one team, from clearance to wrap) with an enquiry button; a band "Start six weeks before travel. Do not travel until you have Ministry clearance."; the six-step checklist; "Let Malachite handle it for you" (fixers, guides, permits, transport, accommodation, location permissions, on-ground support) with WhatsApp and email; "Productions we facilitated" with four YouTube videos (wN6qPJm1hmg, lD3t5WAJwhQ, mlymniKDUEc, mwLM4OLuJw0).
+- Removed (not on the sheet): the "Landscapes made for the screen" photo grid and the earlier services list.
+- Production names are not shown yet; add them in filming.html (<b> inside each figcaption) when supplied.
+- Fee figures and processing time from the sheet are still not shown (see above).
+
+## Review form, tighter spacing, title-case headings
+- Testimonials page: "Share Your Experience" form (star rating, review, name, optional country and trip, permission tick box). Sending opens WhatsApp or email with the review written out; nothing is stored by the website. Malachite chooses which to publish (add to TESTIMONIALS with "src":"guest").
+- The page now says it shows "a selection" of reviews, and invites everyone to review on Tripadvisor (and Google, once the link is added) whatever their rating. Showing only chosen reviews is fine when it is not presented as all reviews; asking only happy guests to post on Google ("review gating") is against Google's rules, so the Google/Tripadvisor invitation is shown to everyone.
+- Spacing reduced again on every page: sections 84 px to 68 px top and bottom on computers (48 px to 40 px on phones); inner-page photo headers 62% to 48% of the screen height.
+- Headings use capitals for each main word throughout (h1 to h4, card and list headings, itinerary step titles, tailor-made titles). Guest review headlines (e.g. "their activities were of high standard") and FAQ questions are left as written.
+
+## Review counts removed; production videos taken off the Filming page
+- Homepage reviews line now reads "Reviews from travellers who journeyed with Malachite." (no numbers anywhere).
+- Filming page: the four production videos are no longer shown, played or linked (no permission from the productions yet). Replaced by "Productions We Have Supported": Malachite has supported YouTube creators, filmmakers and international crews, with four photo tiles (Wildlife, Food, People, Places, using Malachite's own photos) and an "Ask for examples of our work" WhatsApp button.
+- The four supplied video IDs are kept here only, for use once permission is given: wN6qPJm1hmg, lD3t5WAJwhQ, mlymniKDUEc, mwLM4OLuJw0.
+- The guest video reviews on the Testimonials page are unchanged.
+
+## Destinations: package lists replaced by links
+- Each country section now ends with a "See Packages in <country>" button that opens the Packages page filtered to that country (packages.html?filter=<country>#journeys). Zimbabwe also has "See Lake Kariba Houseboat Charters".
+- The package rows, itinerary and quote buttons were removed from Destinations (they live on Packages). Destinations page is about 1,600 px shorter on a computer.
+
+## Google review link connected
+- REVIEW_LINKS: googleWrite = https://g.page/r/CSeyFypRfnr-EAI/review (official "Ask for reviews" link), google = https://g.page/r/CSeyFypRfnr-EAI (business profile).
+- Now used for: "Read our Google reviews" and "Travelled with us? Leave a review" buttons (Testimonials), the "Google review" tags on review cards, the homepage "Google" link, the invitation under the review form, and "Also post it on Google" after a guest sends a review.
+- Use the same review link on WhatsApp after trips and as a QR code.
+
+## Testimonials page order
+- Order is now: review form ("Share Your Experience", Google first), then "Guest Experiences" with Video Reviews, then Written Reviews.
+- Hero button changed from "Share Your Experience" (the form is now right below it) to "See Guest Reviews".
+
+## Filming page restructured (28 November 2026)
+Order: hero; [Why Film in Zimbabwe: director's statement to come, template in the page source]; "Our Work on Screen" (The Grand Tour at Lake Kariba, with Jeremy Clarkson, Richard Hammond and James May; four videos by YouTube creator Mike Corey (Fearless & Far, https://www.youtube.com/@fearlessandfar), credited and shared with his permission); "Let Malachite Handle It for You"; "Clearance Checklist" (six steps shown as one-line summaries, each opens for the full details; "start six weeks before travel" kept at the top); "Productions We Facilitate" (present tense; Wildlife, Food, People, Places; "Discuss Your Production").
+- Mike Corey's permission is conditional on credit: every video card says "Video by Mike Corey" and the section says the videos are shared with his permission. Do not remove the credit.
+- No Grand Tour logos or images are used (Amazon's property); the mention is text only.
+
+## Hero video on phones; Filming page images
+- Phones now play the same footage as the desktop hero (videos/hero.mp4), as videos/hero-phone.mp4: cropped to a tall 608x1080 centre frame (full source resolution, high quality, no sound), about 8.6 MB instead of 30 MB. The old 14-second phone clip (hero-mobile.mp4) was removed. The site still skips the video on data-saver, 2G and reduced-motion settings. Under the 25 MB Cloudflare file limit, so it deploys with the site.
+- Filming: The Grand Tour item now names the episode, "The Grand Tour: One for the Road". Mike Corey's photo (supplied by Malachite) is shown beside his name, credited "Photo: Mike Corey".
+- Not used: the official Grand Tour poster and the presenters' photo (Amazon's promotional images; using them would suggest an endorsement), and the photo with the skull (graphic, not suitable).
+
+## Filming: "Why Zimbabwe" section (director's text)
+- First section after the hero: "Zimbabwe: Africa's Best Kept Filming Secret" with the director's intro; "Why Film in Zimbabwe?" as eight short numbered cards (one line each); "Two Cultures Filmmakers Love" (BaTonga women of Binga, vaDoma people of Kanyemba) with the "Filming with respect" line; "Perfect for" tags (documentaries, adventure, feature films, commercials, music videos, historical films, reality shows).
+- "Film With Malachite" text merged into "Let Malachite Handle It for You" (lead rewritten with the director's wording; services now include location scouting, local crew, drone operators, security and on-ground logistics) instead of adding another section.
+- Shortened for the web: each reason cut to one line. The vaDoma "two-toed" / ectrodactyly description was left out, as a respectful choice that fits the director's own "filming with respect" principle; add it back if the director wants it.
+- Page search description now leads with "Zimbabwe, Africa's best kept filming secret".
+
+## Filming page arrangement (28 November 2026)
+- Hero: proof line "We helped with The Grand Tour: One for the Road and support YouTube creators such as Fearless & Far" (links to Our Work).
+- In-page menu under the hero (sticky): Why Zimbabwe, Our Work, Services, Permits, Contact.
+- Why Zimbabwe: three photos added (Victoria Falls, wildlife, Great Zimbabwe; a swipeable row on phones).
+- Our Work: phones show two of Mike Corey's videos plus "More videos on Fearless & Far"; computers show all four.
+- Removed "Productions We Facilitate" (repeated Why Zimbabwe and Perfect For).
+- New "Your production contact" block at the end: Cephas Shonhiwa, CEO and Founder, with the company WhatsApp and email (confirm the person and any direct number/email).
+- Video order (Malachite's choice, most relevant first): mlymniKDUEc, mwLM4OLuJw0, wN6qPJm1hmg, lD3t5WAJwhQ. Phones show the first two.
+- "Why Film in Zimbabwe?" and the eight reason headings are bold.
+- "Two Cultures Filmmakers Love" and the BaTonga and vaDoma card headings are bold. "Fearless & Far" has its own larger line under Mike Corey's name.
+- Correction: the separate "Fearless & Far" line was removed; instead the channel name inside the sentence is a little larger and bolder.
+
+## Hero video looking softer than the original (28 November 2026)
+- Cause on the page: a heavy dark tint over the whole video (for text legibility) and a blur behind the credentials strip. The tint is now light and only behind the header and headline; the strip has no blur. "Experience" has a soft text shadow for legibility.
+- Computers keep playing the untouched original hero.mp4 (re-encoding at equal quality made it bigger, 34-43 MB, so there is no gain in re-encoding or self-hosting it under Cloudflare's 25 MB limit).
+- Phones: new near-lossless crop videos/hero-phone-hq.mp4 (crf 18, about 19 MB, SSIM 0.991 against the original crop; the previous 8.6 MB version was 0.981). Old hero-phone.mp4 removed.
+- Remaining difference on phones is the zoom: a tall phone screen shows the middle 608 px of the 1920 px wide video. Only a 4K export of the edit would make phones as crisp as playing the whole video.
+- The Drive "high resolution" file is 1280x720 at 60 fps with a CapCut watermark and ending: lower resolution than the site's clean 1080p file, so it is not used.
+
+## New package: Sentimental Trips (28 November 2026)
+- Tailor-made return and memory journeys in Zimbabwe for former residents, families and the diaspora (id "sj", category Zimbabwe, also under "Culture, history and heritage"). Duration and price on request; quotable in the planner.
+- Itinerary outline describes how the trip is planned (Your Story, Planning the Route, On the Road, Add a Classic); no invented dates, routes or prices. Photo: the balancing rocks.
+- Replace with Malachite's own wording, typical duration and places when supplied.
+
+## Official destination slogans and matching heading sizes (28 November 2026)
+- Country taglines (homepage destination tiles and Destinations page headings) replaced with the official tourism slogans:
+  Zimbabwe "A World of Wonders." (Zimbabwe Tourism Authority); South Africa "South Africa Awaits. Come Find Your Joy!" (South African Tourism campaign, March 2025; the older national line is "Inspiring New Ways"); Botswana "Our Pride, Your Destination." (Brand Botswana); Tanzania "Tanzania, Unforgettable." (Tanzania Tourist Board); Kenya "Magical Kenya." (Kenya Tourism Board); Uganda "The Pearl of Africa." (Uganda Tourism Board, "Explore Uganda, The Pearl of Africa"). Tourism boards change campaigns: check South Africa's in particular from time to time.
+- Heading sizes: homepage hero headline now the same size as the section headings (64 px computer, 37 px phone); the closing "Your Journey Starts with a Conversation." (was 74 px) and the destination slogans (was 61 px) now use the same size; Filming sub-headings all 32 px.
+
+## Package order and "Read more" on photo tiles (28 November 2026)
+- Order (most in-demand first, weighted to Malachite's strengths): Trans Borders (Victoria Falls, Chobe, Livingstone), Lake Kariba Houseboat Charters, Lower Zambezi Expedition, Tanzania, Uganda, Kenya, Cape Town, Botswana, Full Circle, Mpumalanga and Kruger, History, Culture, Parks Trinity, Sentimental Trips, Durban, Gauteng, Educational Tours. Set by the order of PK in js/data.js (the houseboat charters keep their own section on the Packages page).
+- Homepage featured packages: Trans Borders, Houseboat Charters, Lower Zambezi, Tanzania, Uganda, Kenya (Cape Town and History moved to the Packages page only).
+- Packages page filter tabs keep a fixed geographic order (CAT_ORDER in js/app.js), whatever the package order.
+- Photo tiles show the title and tagline only; the description opens with "Read more" (homepage experiences, MICE/Filming/Educational tiles, destination tiles) or "See highlights" (featured packages). The whole tile stays clickable. Without JavaScript all text is shown.
+
+## Lower Zambezi Expedition: game drives
+- Game drives added to the package description, highlights (first chip), itinerary introduction and the homepage card ("Game drives, walking and canoe safaris in Mana Pools"). The itinerary stops already mentioned game drives in Mana Pools and Matusadona.
+
+## Homepage: Read more only where it helps; MICE and Filming sections (28 November 2026)
+- "Read more" kept on Choose Your African Experience and the destination tiles (long descriptions). Removed from the featured packages (highlights visible again, lighter shading) and from the former MICE/Filming tiles.
+- "MICE, Filming and Educational Tours" section removed (Educational Tours stays on the Packages page and in the footer).
+- New section "Malachite MICE" (sand background): "Where Business Meets Africa's Beauty", the boss's MICE text, Meetings/Incentives/Conferences/Events tags, "Plan Your Event" (mice.html) and WhatsApp. Photo: Harare at night.
+- New section "Filming in Zimbabwe" (green background): "Africa's Best Kept Filming Secret", the director's line, the Grand Tour / Fearless & Far proof line, "Explore Filming in Zimbabwe" (filming.html) and "Discuss a Production". Photo: aerial view of the falls gorge.
+
+## How Planning Your Trip Works
+- Heading renamed on the homepage and Plan Your Trip page; homepage step 7 (Return) removed, leaving six steps (one row on wide screens, 3 + 3 on medium screens).
+- Steps shown as a simple timeline: gold numbered circles joined by a line, six equal columns on wide screens (3 + 3 on medium), a vertical line on phones.
+
+## Closing block on every page
+- Logo larger (96-128 px high, was 60-80 px); "Your Journey Starts with a Conversation." smaller (31-48 px) and balanced on two lines at every screen width.
+
+## Office order
+- Offices are now listed "Kariba, Harare and Victoria Falls" everywhere (Malachite's choice, 28 November 2026), still after "based in Zimbabwe". The Kariba office is also listed first in the structured data.
+
+## Hero credentials strip
+- "Supports" now reads "Vulture Rehabilitation and Wildlife Protection" (was "Tashinga Initiative and Zambezi Elephant Fund"). Tashinga and the Zambezi Elephant Fund are still listed on the Credentials page.
+- Credentials, Organisations We Support: The Tashinga Initiative and the Zambezi Elephant Fund removed (no other mentions left on the site).
+
+## Destinations: Zimbabwe highlights
+- "Heritage and Culture" split into "History and Heritage" (Great Zimbabwe, Matobo rock art, Khami Ruins, museums and monuments in Harare and Bulawayo) and "Culture" (BaTonga of Binga, vaDoma of Kanyemba, Shona and Ndebele culture, mbira, dance, villages, craft markets), worded from the History and Culture packs and the homepage Culture text. Links to destinations.html#heritage still work; #culture added.
+
+## Destinations: South Africa highlights
+- "Kruger and Mpumalanga" is now "Mpumalanga"; "Limpopo" added last (northern Kruger, the Waterberg, Mapungubwe UNESCO World Heritage Site, baobabs, big-game reserves). Limpopo wording is general: confirm with Malachite what they arrange there.
+
+## Destinations: more highlights; Other Countries as clickable names (28 November 2026)
+- Tanzania: Ngorongoro Crater and Mount Kilimanjaro added as separate highlights (between Serengeti and Zanzibar).
+- Kenya: "Diani and Mombasa" split into Diani Beach and Mombasa (Fort Jesus, old town).
+- Uganda: Murchison Falls National Park and Kidepo Valley National Park added.
+- Descriptions of the new places are general facts (UNESCO status, Kilimanjaro 5,895 m, etc.); confirm with Malachite what they arrange at each.
+- Other Countries section: the "See other countries" pop-up button is replaced by three clickable country names (Namibia, Zambia, Rwanda); each opens its description and an "Ask about ..." WhatsApp link. The homepage still uses the pop-up; keep the wording in both places the same (_src/partials/othercountries.html).
+
+## Partner logos (Credentials page)
+- Added: BeWildered Safaris (images/partners/bewildered-safaris.jpg), Zambezi Cruise & Safaris (zambezi-cruise-safaris.svg, checked: no scripts or external links), Shearwater Victoria Falls (shearwater-victoria-falls.png). Raster logos resized to 480 px wide.
+- Added later the same day: Brontë The Garden Hotel, Hyatt Regency (for Hyatt Regency Harare The Meikles), Victoria Falls Safari Lodge, Camp Mana by Sunpath Safaris, African Sun. White borders trimmed so each logo fills its box; all eight partners now have logos (images/partners/).
+
+## Testimonials page order (reverted)
+- Back to reviews first: Guest Experiences (Video Reviews, then Written Reviews), then the "Share Your Experience" form at the bottom. Hero button is "Share Your Experience" again (jumps to the form).
+
+## Packages document from Malachite (28 November 2026)
+- Source: "PACKAGES" document (PDF). Descriptions are Malachite's wording with light punctuation fixes; used as the card description and the itinerary introduction.
+- New "act" field per package (js/data.js): the full activity list from the document, shown in the itinerary pop-up under "Highlights and Activities". Cards keep a short "hl" list.
+- Updated: Mala Trans Borders Pack (activities only; no new description supplied), Today in History and Ancient Voices, Mala Marvel: Zimbabwe's Culture Pack, Lower Zambezi Expedition, Cape Town, Botswana, Kenya (route Maasai Mara, Diani Beach, Mombasa), Uganda (route Bwindi, Kibale, Queen Elizabeth, Murchison Falls), Tanzania (Ngorongoro Crater added to route and itinerary).
+- Renamed: "Mala Zimbabwe Full Circle: From Water to Wonder" is now "Mala Grand Zimbabwe Tour" (route Kariba, Mana Pools, Harare, Nyanga, Great Zimbabwe, Bulawayo, Hwange, Victoria Falls). "Mpumalanga and Kruger" is now "Mpumalanga" (Panorama Route text; the Kruger stop moved out of its itinerary; removed from the Safari experience filter).
+- New package: Limpopo (South Africa; Kruger, Big Five, baobabs, Mapungubwe, Amarula, Venda and Pedi culture). Duration and price on request; in the planner; under Safari and Culture filters.
+- Homepage featured cards: Trans Borders, Tanzania, Uganda and Kenya bullets brought in line with the new texts.
+- Spelling fixed: "Cecil John Rods Grave" written as "Cecil John Rhodes' grave".
+- To check: Uganda keeps "5 nights / 6 days" and its old itinerary stops (gorillas/chimps, Lake Bunyonyi) while the new text adds Kibale, Queen Elizabeth, the Rwenzoris and Murchison Falls; Cape Town keeps Stellenbosch wine tasting in its itinerary though the new text does not mention it; Mpumalanga keeps the safari-vehicle photo.
+
+## Kenya photo and package order (28 November 2026)
+- New photo from Malachite: wildebeest crossing a river in the Great Migration (images/migration-river-crossing-640/1200.jpg). Used for Kenya: the package card, the homepage featured card and the Kenya section on Destinations (caption "The Great Migration: wildebeest crossing the river"). The beach photo it replaces stays in the gallery.
+- Packages now listed by country: Zimbabwe first (Trans Borders, Lake Kariba Houseboat Charters, Lower Zambezi, Grand Zimbabwe Tour, Today in History, Marvel, Parks Trinity, Sentimental Trips, Educational Tours), then South Africa (Cape Town, Mpumalanga, Limpopo, Durban, Gauteng), then Botswana, Tanzania, Kenya, Uganda.
+- Educational Tours is now a Zimbabwe package (its own filter tab is gone; it shows under the Zimbabwe tab). Houseboat charters sit with the Zimbabwe packages instead of a separate section at the bottom; the "Lake Kariba houseboats" tab still filters them.
+- Homepage featured cards follow the same order: Kenya now comes before Uganda.
+
+## Packages page: "Something Different in Mind?"
+- Added a "Plan Your Trip" button (links to the planner) under the list in this section.
+
+## Houseboat package labelled Zimbabwe
+- Lake Kariba Houseboat Charters now carries the "Zimbabwe" label like the other Zimbabwe packages (was "Lake Kariba houseboats"). The separate "Lake Kariba houseboats" filter tab is gone; the charters show under the Zimbabwe tab, and in the planner's journey list under Zimbabwe.
+
+## New photos: boardroom and Kariba houseboat
+- Boardroom photo (images/boardroom-table-640/1200/1920.jpg): homepage "Malachite MICE" section and the "Meetings" tile on the MICE page (both replaced the Harare night skyline, which stays in the gallery).
+- Houseboat on Lake Kariba in daylight (images/kariba-houseboat-day.jpg, 678 px wide, the size supplied): the Lake Kariba Houseboat Charters card on the Packages page. The homepage featured card keeps the sunset houseboat photo, because its tall frame would cut the sides off this wide boat; the MICE "Incentives" tile keeps it too. A larger copy of this photo would look sharper on big screens.
+- Fixed: the "Lake Kariba houseboats" links on Destinations (Zimbabwe section) and About still pointed at the removed houseboat filter tab; they now go straight to the houseboat card (packages.html#pk-hb).
+
+## Houseboat text and full package information from the Director
+- Lake Kariba Houseboat Charters: the Director's message ("Sleep on a floating hotel, wake up to the wild...") is the card description and itinerary introduction, kept close to word for word. Activities: sunset drinks on deck, fresh braai, starry nights, shoreline game viewing, rhinos and wild dogs, plus the existing Matusadona, walking safaris, island camping and fishing. Itinerary stops "Life on Deck" and "Shoreline Game Viewing" added. Homepage featured card bullets updated to match.
+- Every package card now shows the full activity list from the PACKAGES document (before, cards showed a short selection and the rest only appeared in the itinerary pop-up). E.g. Trans Borders shows all 9 activities, the Grand Zimbabwe Tour all 11.
+- Grand Zimbabwe Tour: back to the Director's wording "it's a feeling you'll never forget".
+- Uganda itinerary: stops added for Queen Elizabeth (hippo cruise), the Rwenzori Mountains, Murchison Falls and culture, from the Director's text; gorilla and chimp tracking now names Bwindi and Kibale. Lake Bunyonyi kept. Duration still 5 nights / 6 days: to confirm with Malachite now the route is longer.
+- Kenya itinerary: Diani Beach and Mombasa (Swahili culture of Old Town) are separate stops.
+- Checked against the document: all descriptions and activity lists are on the site. Only differences: titles kept as "Mpumalanga" (document: "Mpumalanga Tour") and "Cape Town" (document: "Capetown"); Lower Zambezi reads "float slowly" and "one wild Zimbabwe" (document: "float slow", "one wild."); Trans Borders has no description in the document, so its existing one stays.
+
+## Mala Trans Borders Pack: description from the Director
+- New card description and itinerary introduction: "The Ultimate Southern Africa Escape. Imagine standing in the mist of the mighty Victoria Falls..." (word for word). The practical line about transfers, park fees and border crossings, which was in the old card text, stays in the itinerary pop-up.
+
+## "Read more" on package cards
+- Package cards show the first 4 lines of the description and the first 5 activities, with a "Read more +" link that opens the full text and every activity on the card ("Show less" closes it). The link only appears on cards with more to show, and is re-checked when the screen width changes.
+- A package opened from a link elsewhere (packages.html#pk-...) opens in full. Without JavaScript the full text shows and there is no link. The itinerary pop-up is unchanged.
+
+## Filming page: credits
+- Mike Corey block now reads: "Credit to Mike Corey of the YouTube channel Fearless & Far, shared with his permission."
+- New line under it: "Organised by Gumpo Mbelwa Mhandeni."
+
+## Text selection turned off (discourages casual copying)
+- css/style.css: body text cannot be selected (user-select: none). Still selectable: form fields (input, textarea, select), phone links (tel:), email links (mailto:, apart from buttons) and anything with class "sel".
+- class="sel" added to the footer Contact list (offices, phones, email, Facebook) and to the no-JavaScript contact note on the Packages page. Add class="sel" to any future block that visitors should be able to copy.
+- Only discourages casual copying: text can still be read from the page source, by screen readers and by search engines. 404.html loads the live site's stylesheet, so it picks this up once deployed.
+
+## Motion layer (more animation, same structure and content)
+- css/style.css, new "Motion layer" section at the end; js/app.js, scroll reveal and a small motion block. No text, images, colours or layout changed.
+- Added: fade between pages (supporting browsers); thin gold reading-progress bar at the top; inner page header photos ease out of a slow zoom; homepage hero photo/video drifts and the headline fades as you scroll; recognition strip under the hero rises in; gold heading lines draw in; photo tiles settle from a gentle zoom and framed photos open out as they appear; lists (Why Malachite, the 6 planning steps, destination facts, tags, partner logos, tailored options) arrive one item at a time; grid items without a set delay appear one after another; package cards reveal row by row as you scroll and after a filter change; activities fade in when "Read more" opens; itinerary stops slide in when the pop-up opens; phone menu links slide in; gold buttons get a light sweep on hover and the homepage hero button shimmers every few seconds; cards lift slightly under the mouse; destination photo bands drift slowly as you scroll; footer columns fade up.
+- Reveal now starts as an element is about to enter the screen (works for very tall blocks too).
+- Everything switches off when the device asks for reduced motion; without JavaScript all content shows as before.
+
+## Plan Your Trip buttons
+- WhatsApp buttons: fuller WhatsApp green with dark text, larger icon, light sweep and icon wiggle on hover; the main "Send inquiry on WhatsApp" button in the summary is larger and shimmers when the summary appears.
+- Email and Copy sit together under the WhatsApp button (side by side on tablets). Copy summary has an icon and briefly changes to "Copied" with a tick.
+- "Ask about a group trip" (WhatsApp) is now WhatsApp green, like every other WhatsApp button.
+- Fixed: the "WhatsApp us" button in the Call or WhatsApp card was squashed (icon above the text) by the card's link style; "What happens next" in the summary was dark green on the dark panel, so invisible; it is now pale gold.
+
+## Credentials: partner logos link to official websites
+- Kept the logo and the name (some logos do not show the full name, e.g. Hyatt Regency without "Harare The Meikles"; names also help screen readers and search engines). The green partner name is the link to the partner's official website (new tab); clicking the logo or anywhere on the tile works too. On hover the name gets a gold underline and the tile lifts. (A "Visit website" line was tried and removed at Malachite's request.)
+- Websites (found through web search; this environment cannot open outside sites, so worth a quick click-through): Zambezi Cruise & Safaris zambezicruisesafaris.com; Shearwater shearwatervictoriafalls.com; Brontë brontehotel.com; Hyatt Regency Harare The Meikles hyatt.com (hotel page); Victoria Falls Safari Lodge victoria-falls-safari-collection.com (lodge page); Camp Mana campmana.com; African Sun africansunhotels.com.
+- BeWildered Safaris: no official website found, so logo and name only. Send the address to link it.
