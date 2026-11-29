@@ -216,3 +216,14 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Added: fade between pages (supporting browsers); thin gold reading-progress bar at the top; inner page header photos ease out of a slow zoom; homepage hero photo/video drifts and the headline fades as you scroll; recognition strip under the hero rises in; gold heading lines draw in; photo tiles settle from a gentle zoom and framed photos open out as they appear; lists (Why Malachite, the 6 planning steps, destination facts, tags, partner logos, tailored options) arrive one item at a time; grid items without a set delay appear one after another; package cards reveal row by row as you scroll and after a filter change; activities fade in when "Read more" opens; itinerary stops slide in when the pop-up opens; phone menu links slide in; gold buttons get a light sweep on hover and the homepage hero button shimmers every few seconds; cards lift slightly under the mouse; destination photo bands drift slowly as you scroll; footer columns fade up.
 - Reveal now starts as an element is about to enter the screen (works for very tall blocks too).
 - Everything switches off when the device asks for reduced motion; without JavaScript all content shows as before.
+
+## Plan Your Trip buttons
+- WhatsApp buttons: fuller WhatsApp green with dark text, larger icon, light sweep and icon wiggle on hover; the main "Send inquiry on WhatsApp" button in the summary is larger and shimmers when the summary appears.
+- Email and Copy sit together under the WhatsApp button (side by side on tablets). Copy summary has an icon and briefly changes to "Copied" with a tick.
+- "Ask about a group trip" (WhatsApp) is now WhatsApp green, like every other WhatsApp button.
+- Fixed: the "WhatsApp us" button in the Call or WhatsApp card was squashed (icon above the text) by the card's link style; "What happens next" in the summary was dark green on the dark panel, so invisible; it is now pale gold.
+
+## Credentials: partner logos link to official websites
+- Kept the logo and the name (some logos do not show the full name, e.g. Hyatt Regency without "Harare The Meikles"; names also help screen readers and search engines). Each tile now opens the partner's official website in a new tab, with a small "Visit website" cue and a lift on hover.
+- Websites (found through web search; this environment cannot open outside sites, so worth a quick click-through): Zambezi Cruise & Safaris zambezicruisesafaris.com; Shearwater shearwatervictoriafalls.com; Brontë brontehotel.com; Hyatt Regency Harare The Meikles hyatt.com (hotel page); Victoria Falls Safari Lodge victoria-falls-safari-collection.com (lodge page); Camp Mana campmana.com; African Sun africansunhotels.com.
+- BeWildered Safaris: no official website found, so logo and name only. Send the address to link it.

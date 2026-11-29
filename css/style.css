@@ -1137,3 +1137,41 @@ dialog[open] #mD li:nth-child(5){animation-delay:.28s}dialog[open] #mD li:nth-ch
   .btn.gold::after{display:none}
   .sprog{display:none}
 }
+
+/* ---------- Plan Your Trip: buttons ---------- */
+.btn.wa{background:#25D366;color:#06301a;font-weight:600}
+.btn.wa .ic{width:1.35em;height:1.35em}
+.btn.wa:hover{background:#1fc45c}
+@media(hover:hover) and (pointer:fine){.btn.wa:hover{box-shadow:0 10px 24px rgba(37,211,102,.35)}.btn.wa:hover .ic{animation:waw .6s var(--ease)}}
+@keyframes waw{0%,100%{transform:none}30%{transform:rotate(-12deg) scale(1.1)}60%{transform:rotate(8deg) scale(1.1)}}
+.btn.wa{position:relative;overflow:hidden;isolation:isolate}
+.btn.wa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+@media(hover:hover) and (pointer:fine){.btn.wa::after{transition:transform .8s var(--ease)}.btn.wa:hover::after{transform:translateX(120%)}}
+.sum .wa-main{min-height:58px;font-size:1.05rem;margin-top:18px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.sum #sumFull:not([hidden]) .wa-main::after{animation:shine 6s var(--ease) 1s 3}
+.sact{display:grid;gap:10px;margin-top:10px}
+.sact .btn{margin-top:0}
+@media(min-width:600px) and (max-width:959px){.sact{grid-template-columns:1fr 1fr}.sact .btn{padding:.7rem 1rem}}
+.sum .line:hover{background:rgba(255,255,255,.12);border-color:#fff}
+#cp{margin-top:0}
+#cp.ok{background:rgba(37,211,102,.18);border-color:#25D366}
+/* the "What happens next" box sits on the dark summary panel */
+.sum .nxt{border-top-color:rgba(255,255,255,.18);color:rgba(255,255,255,.88)}
+.sum .nxt b{color:#F3DA85}
+/* contact card: the WhatsApp button keeps its button shape */
+.cc a.btn{display:inline-flex;padding:.7rem 1.6rem}
+
+/* ---------- Credentials: partner tiles link to the partners' own websites ---------- */
+.pt li{position:relative}
+.pt .plk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;color:inherit;text-decoration:none}
+.pt .plk:focus-visible{outline:none}
+.pt .plk::after{content:"";position:absolute;inset:0;z-index:1}
+.pt .plk:focus-visible::after{outline:3px solid var(--gold);outline-offset:2px}
+.pt .pgo{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}
+.pt .pgo::after{content:"\2192";display:inline-block;margin-left:.35em;transition:transform .3s var(--ease)}
+@media(hover:hover) and (pointer:fine){
+  .js .pt.rv>li:has(.plk){transition:opacity .7s var(--ease) calc(var(--d,0s) + .15s + var(--i,0) * .09s),transform .7s var(--ease) calc(var(--d,0s) + .15s + var(--i,0) * .09s),translate .35s var(--ease),box-shadow .35s var(--ease)}
+  .pt li:has(.plk):hover{translate:0 -5px;box-shadow:0 18px 36px rgba(0,48,47,.12)}
+  .pt li:has(.plk):hover .pgo::after{transform:translateX(4px)}
+}
+@media(prefers-reduced-motion:reduce){.btn.wa::after{display:none}}
