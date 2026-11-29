@@ -74,7 +74,8 @@ if(hasJourneys){
  const inX=p=>curX==='all'||(xs.find(x=>x.id===curX).ids||[]).includes(p.id);
  const rows=()=>{const L=PK.filter(p=>(cur==='All'||p.cat===cur)&&inX(p)),A=L,H=[];   /* all packages in one list, in the order of PK (houseboats sit with Zimbabwe) */
   $('#pks').innerHTML=A.map(card).join('');$('#pkhT').hidden=!A.length;$('#pks').hidden=!A.length;
-  $('#pkh').innerHTML=H.map(card).join('');pcFit();$('#charters').hidden=!H.length;$('#pkNone').hidden=!!L.length;
+  $('#pkh').innerHTML=H.map(card).join('');pcFit();
+  const pcs=$$('#pks .pc');pcs.forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--d',(i%3)*.08+'s')});watchRv(pcs);$('#charters').hidden=!H.length;$('#pkNone').hidden=!!L.length;
   const c=$('#pkcount');if(c){const xt=curX==='all'?'':' for '+xs.find(x=>x.id===curX).t.toLowerCase();c.textContent=!L.length?'':cur==='All'?(H.length?'Showing packages and Lake Kariba houseboat charters':'Showing packages')+xt+'.':(cur==='Kariba Houseboats'?'Showing Lake Kariba houseboat charters':'Showing packages in '+catName(cur))+xt+'.';if(curX!=='all'){const a=document.createElement('button');a.type='button';a.className='lnk dk pkall';a.textContent='Show all packages';c.append(' ',a)}}};
  const show=()=>{tabs();xtabs();rows()};
  let pcT;addEventListener('resize',()=>{clearTimeout(pcT);pcT=setTimeout(pcFit,150)});if(document.fonts)document.fonts.ready.then(pcFit);
@@ -247,15 +248,32 @@ if(bar){
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);upd();
 }
 /* ---------- scroll reveal ---------- */
+$$('footer .fg>div').forEach(x=>x.classList.add('rv'));
+{const g=new Map();$$('.rv').forEach(x=>{const p=x.parentElement;g.has(p)?g.get(p).push(x):g.set(p,[x])});   /* siblings with no delay of their own appear one after another */
+ g.forEach(l=>{if(l.length>1&&!l.some(x=>x.style.getPropertyValue('--d')))l.forEach((x,i)=>x.style.setProperty('--d',(i%4)*.1+'s'))})}
+watchRv($$('.rv'));
 if('IntersectionObserver'in window){
- const r=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');r.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach(x=>r.observe(x));
  /* destinations: highlight the chapter in view */
  const sn=$$('.subnav a');
  if(sn.length){const m=new Map(sn.map(a=>[a.getAttribute('href').slice(1),a]));
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){sn.forEach(a=>a.classList.remove('on'));const a=m.get(e.target.id);if(a)a.classList.add('on')}}),{rootMargin:'-40% 0px -55% 0px'});
   m.forEach((a,id)=>{const el=document.getElementById(id);if(el)so.observe(el)})
   addEventListener('scroll',()=>{if(scrollY<240)sn.forEach(a=>a.classList.remove('on'))},{passive:true})}
-}else{$$('.rv').forEach(x=>x.classList.add('in'))}
+}
+
+/* ---------- motion: reading progress bar, hero parallax and fade, slow drift on destination photo bands ---------- */
+{const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,sp=document.createElement('div');
+ sp.className='sprog';sp.setAttribute('aria-hidden','true');document.body.appendChild(sp);
+ const media=calm?[]:[...$$('.hmedia'),...$$('.phero>img')],copy=calm?[]:[...$$('.hero .hcopy'),...$$('.phero .wrap')],bands=calm?[]:$$('.chap .band>img');
+ if(bands.length)document.documentElement.classList.add('pxb');
+ let tk=0;
+ const upd=()=>{tk=0;const y=scrollY,H=innerHeight,max=document.documentElement.scrollHeight-H;
+  const br=bands.map(b=>b.parentElement.getBoundingClientRect());   /* read first, then write */
+  sp.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+  if(y<H*1.3){media.forEach(m=>m.style.translate='0 '+(y*.3).toFixed(1)+'px');copy.forEach(c=>{c.style.opacity=Math.max(0,1-y/(H*.75)).toFixed(3);c.style.translate='0 '+(y*-.12).toFixed(1)+'px'})}
+  bands.forEach((b,i)=>{const r=br[i];if(r.bottom<0||r.top>H)return;const k=(r.top+r.height/2-H/2)/(H/2+r.height/2);b.style.translate='0 '+(k*-r.height*.1).toFixed(1)+'px'})};
+ const req=()=>{if(!tk)tk=requestAnimationFrame(upd)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd()}
 
 /* ---------- travel journal: lists articles from journal/index.json (empty until articles are added) ---------- */
 const jg=$('#jgrid');
@@ -314,6 +332,14 @@ if(rvf){
  rvf.addEventListener('click',e=>{if(!e.target.closest('[data-rvcopy]'))return;const t=$('#rvT').value.trim();
   if(t&&navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{})});
 }
+/* reveal on scroll: adds .in once an element is about to come into view (all at once if the browser has no IntersectionObserver) */
+function watchRv(els){if(!('IntersectionObserver'in window)){els.forEach(x=>x.classList.add('in'));return}
+ const o=watchRv.o||(watchRv.o=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  /* in a sideways-scrolling row (homepage packages on phones) the whole row reveals together, so cards swiped in later are not blank */
+  const p=e.target.parentElement,row=p&&p.scrollWidth>p.clientWidth+4?[...p.children].filter(s=>s.classList.contains('rv')):[e.target];
+  row.forEach(s=>{s.classList.add('in');watchRv.o.unobserve(s)})}),{rootMargin:'0px 0px -8% 0px'}));
+ els.forEach(x=>o.observe(x))}
+
 /* ---------- package cards: long descriptions and activity lists open with "Read more" ---------- */
 function pcFit(){document.querySelectorAll('.pc').forEach(c=>{const b=c.querySelector('.pcm');if(!b||c.classList.contains('open'))return;const d=c.querySelector('.pc-d');b.hidden=!(d.scrollHeight>d.clientHeight+2||c.querySelectorAll('.chips li').length>5)})}
 function pcOpen(c,o){const b=c.querySelector('.pcm');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read more'}

@@ -1056,3 +1056,84 @@ a.tsrc:hover{background:rgba(0,75,73,.16)}
 /* itinerary pop-up: label above the activity list */
 .mhl{margin-top:16px;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
 .mhl+.chips{margin-top:8px}
+
+/* =============================================================================
+   Motion layer: extra entrance, scroll and hover animations.
+   Adds movement only (opacity, transform, clip); no layout, text or colour changes.
+   Everything here switches off for visitors who ask their device to reduce motion.
+   ============================================================================= */
+
+/* smooth fade between pages (browsers that support it; others simply load the page) */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* reading progress bar along the top edge (element added by app.js) */
+.sprog{position:fixed;top:0;left:0;right:0;z-index:80;height:3px;background:linear-gradient(90deg,var(--gold),#F3DA85);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* page headers: the photo eases out of a slow zoom, like the homepage hero */
+.phero>img{animation:settle 16s ease-out both}
+
+/* homepage hero: the recognition strip rises in after the headline */
+.cred li{animation:up .9s var(--ease) both}
+.cred li:nth-child(1){animation-delay:.55s}.cred li:nth-child(2){animation-delay:.7s}.cred li:nth-child(3){animation-delay:.85s}
+
+/* the gold line under each heading draws in when its block appears */
+.js .rv .rule{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) calc(var(--d,0s) + .3s)}
+.js .rv.in .rule{transform:none}
+
+/* photo tiles and package photos settle from a gentle zoom as they appear (hover zoom unchanged) */
+.js .rv:is(.dc,.xt,.xp)>img,.js .pc.rv .pc-img img{transition:transform 1.2s var(--ease),scale 1.8s var(--ease) var(--d,0s)}
+.js .rv:not(.in):is(.dc,.xt,.xp)>img,.js .pc.rv:not(.in) .pc-img img{scale:1.14}
+
+/* framed photos open out from the centre */
+.js figure.rv>img{transition:clip-path 1.4s var(--ease) calc(var(--d,0s) + .1s)}
+.js figure.rv:not(.in)>img{clip-path:inset(9% 9% 9% 9%)}
+
+/* lists inside a revealed block arrive one item after another */
+.js .rv:is(.wy,.hs5,.pt)>li,.js .rv :is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0s) + .15s + var(--i,0) * .09s)}
+.js .rv.in:is(.wy,.hs5,.pt)>li,.js .rv.in :is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li{opacity:1;transform:none}
+:is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li:nth-child(2){--i:1}:is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li:nth-child(3){--i:2}
+:is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li:nth-child(4){--i:3}:is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li:nth-child(5){--i:4}
+:is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li:nth-child(6){--i:5}:is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li:nth-child(7){--i:6}
+:is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li:nth-child(n+8){--i:7}
+
+/* package cards reveal as they scroll into view (instead of all at once on load) */
+.js .pc.rv{animation:none}
+.pc.open .chips li:nth-child(n+6){animation:up .45s var(--ease) both}
+
+/* itinerary pop-up: the day-by-day stops slide in one after another */
+dialog[open] #mD li{animation:up .55s var(--ease) both}
+dialog[open] #mD li:nth-child(2){animation-delay:.07s}dialog[open] #mD li:nth-child(3){animation-delay:.14s}dialog[open] #mD li:nth-child(4){animation-delay:.21s}
+dialog[open] #mD li:nth-child(5){animation-delay:.28s}dialog[open] #mD li:nth-child(6){animation-delay:.35s}dialog[open] #mD li:nth-child(n+7){animation-delay:.42s}
+
+/* phone menu: links slide in when it opens */
+#menu.open a{animation:mnin .45s var(--ease) both}
+#menu.open a:nth-child(2){animation-delay:.03s}#menu.open a:nth-child(3){animation-delay:.06s}#menu.open a:nth-child(4){animation-delay:.09s}
+#menu.open a:nth-child(5){animation-delay:.12s}#menu.open a:nth-child(6){animation-delay:.15s}#menu.open a:nth-child(7){animation-delay:.18s}
+#menu.open a:nth-child(8){animation-delay:.21s}#menu.open a:nth-child(9){animation-delay:.24s}#menu.open a:nth-child(n+10){animation-delay:.27s}
+@keyframes mnin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+/* gold buttons: a soft light sweep on hover; the homepage hero button shimmers now and then */
+.btn.gold{position:relative;overflow:hidden;isolation:isolate}
+.btn.gold::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+@media(hover:hover) and (pointer:fine){.btn.gold::after{transition:transform .8s var(--ease)}.btn.gold:hover::after{transform:translateX(120%)}}
+.hcta .btn.gold::after{animation:shine 7s var(--ease) 2.4s infinite}
+@keyframes shine{0%{transform:translateX(-120%)}16%,100%{transform:translateX(120%)}}
+
+/* cards lift slightly under the mouse */
+@media(hover:hover) and (pointer:fine){
+  .js .pc.rv,.js .tcard.rv,.jcard{transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),translate .45s var(--ease),box-shadow .45s var(--ease)}
+  .pc:hover,.tcard:hover,.jcard:hover{translate:0 -6px;box-shadow:0 22px 44px rgba(0,48,47,.13)}
+  .pc.hl:hover{box-shadow:0 0 0 3px var(--gold),0 22px 44px rgba(0,48,47,.13)}
+}
+
+/* destination photo bands drift slowly as the page scrolls (app.js adds .pxb) */
+.pxb .chap .band>img{top:-10%;height:120%}
+
+@media(prefers-reduced-motion:reduce){
+  .js .rv .rule,.js .rv :is(.wy,.hs5,.facts,.htags,.pt,.tl2)>li,.js .rv:is(.wy,.hs5,.pt)>li{opacity:1;transform:none}
+  .js .rv:not(.in):is(.dc,.xt,.xp)>img,.js .pc.rv:not(.in) .pc-img img{scale:none}
+  .js figure.rv:not(.in)>img{clip-path:none}
+  .btn.gold::after{display:none}
+  .sprog{display:none}
+}
