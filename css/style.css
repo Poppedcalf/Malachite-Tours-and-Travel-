@@ -604,7 +604,7 @@ body:not(.noprice) .nopr{display:none}
 .pc-b .chips{margin:14px 0 18px}
 .js .pc:not(.open) .pc-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
 .js .pc:not(.open) .chips li:nth-child(n+6){display:none}
-.pc-b .pcm{align-self:flex-start;margin:-8px 0 16px;padding:3px 0;font-size:.88rem;font-weight:600}
+.pc-b .pcm{margin:8px 0 0;padding:3px 0;font-size:.88rem;font-weight:600}
 .pcm::after{content:" +"}.pc.open .pcm::after{content:" \2212"}
 .pc-price{margin-top:auto;padding:12px 0;border-top:1px solid rgba(242,140,40,.55);font-size:.9rem;color:rgba(26,26,26,.78)}
 .pc-price b{font:600 1.75rem/1 var(--serif);color:var(--mal);margin-right:4px}

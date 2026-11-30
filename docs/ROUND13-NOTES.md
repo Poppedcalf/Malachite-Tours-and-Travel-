@@ -254,3 +254,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## About: Where We Operate
 - Removed ", plus Lake Kariba houseboat charters" from the introduction: "From offices in Kariba, Harare and Victoria Falls, Malachite arranges packages across six countries."
+
+## Packages: "Read more" position
+- On package cards, "Read more +" / "Show less" now sits directly under the description, above the activities (it was below the activities). It still opens the full description and all activities.
