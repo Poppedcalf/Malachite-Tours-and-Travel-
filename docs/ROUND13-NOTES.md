@@ -251,3 +251,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Filming: organiser credit
 - "Organised by Gumpo Mbelwa Mhandeni." is now "Credit to Gumpo Mbelwa Mhandeni, who organised the trip."
+
+## About: Where We Operate
+- Removed ", plus Lake Kariba houseboat charters" from the introduction: "From offices in Kariba, Harare and Victoria Falls, Malachite arranges packages across six countries."
