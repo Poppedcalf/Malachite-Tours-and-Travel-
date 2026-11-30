@@ -245,3 +245,9 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 ## Team updates (30 November 2026)
 - Team circles enlarged from 72 px to 112 px (100 px on phones) for photos and initials alike; Champion's portrait re-cut tighter around the face at 480 px and lightly sharpened, so it is clear at the larger size.
 - Cephas Shonhiwa: "Team Leader" added under "CEO and Founder".
+
+## Packages: "Something Different in Mind?" simplified (30 November 2026)
+- Now just the heading, its one paragraph and two buttons: "Make an Enquiry" (to the planner on Plan Your Trip, plan.html#planner) and "Ask on WhatsApp". The photo and the list of four tailored options (Photographic Safaris, Gorilla and Chimpanzee Tracking, Zanzibar, Tailored to the Traveller) were removed. The TAILOR list in js/data.js is no longer shown anywhere.
+
+## Filming: organiser credit
+- "Organised by Gumpo Mbelwa Mhandeni." is now "Credit to Gumpo Mbelwa Mhandeni, who organised the trip."
