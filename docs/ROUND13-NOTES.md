@@ -263,3 +263,6 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - File: videos/review-mike-corey.mp4 (compressed from 25.4 MB to 5.7 MB, same 480x848 size, 38 s, with sound); cover image images/review-mike-corey-poster.jpg. It loads only when played.
 - New TESTIMONIALS fields (js/data.js): "vertical": true gives a tall video frame and a featured card; "label" sets the link text under the card.
 - Not on the homepage ("home": false).
+
+## Team: Champion's portrait removed
+- The portrait supplied with Champion's profile card was AI-generated, not Champion, so it was removed (image file deleted). His card shows his initials again; his new bio stays. Only real photographs of each person should be used.
