@@ -1174,3 +1174,25 @@ dialog[open] #mD li:nth-child(5){animation-delay:.28s}dialog[open] #mD li:nth-ch
   .pt li:has(.plk):hover{translate:0 -5px;box-shadow:0 18px 36px rgba(0,48,47,.12)}
 }
 @media(prefers-reduced-motion:reduce){.btn.wa::after{display:none}}
+
+/* =============================================================================
+   Heading scale (30 November 2026): one size for each kind of heading, on every page.
+   Built around the sizes already tuned: the homepage hero title (page titles) and the
+   closing "Your Journey Starts with a Conversation" headline (section headings).
+   ============================================================================= */
+:root{--fs-h1:clamp(2.5rem,4.45vw,4rem);--fs-h2:clamp(2rem,3.35vw,3rem);--fs-h3:clamp(1.65rem,2.25vw,2rem);--fs-h4:clamp(1.5rem,1.95vw,1.75rem);--fs-h5:1.3rem}
+/* 1. page titles: the homepage hero and every page header (64 px desktop, 40 px phone) */
+.hero h1,.hero h1.h1s,.phero h1{font-size:var(--fs-h1)}
+/* 2. section headings, the destination slogans and the closing block (48 / 32) */
+h2,.fin h2,.chap .band h2,.pkh,#smiling-children h2{font-size:var(--fs-h2)}
+#smiling-children h2{white-space:normal}
+/* 3. sub-headings inside a section, the person featured on Filming, and photo-tile titles (32 / 26) */
+.hwh h3,.tsh,.gtc h3,.crt h3,.fct h2,.ch3,.dcb h3,.xpb h3,.xtb b,.srt b{font-size:var(--fs-h3)}
+/* 4. card and panel titles (28 / 24) */
+h3,.pc-b h3,.gt h3,.sum h3,.jcard h3,.tl2 b,.tm li b,.cc b,.wy b,.sup b{font-size:var(--fs-h4)}
+/* 5. titles of items in a list (21 px) */
+.facts b,.hs5 b,.nxt b{font-size:var(--fs-h5)}
+/* team: larger portrait circles (photos and initials alike), so faces are clear */
+.tm4 .tav{width:112px;height:112px;font-size:2.2rem}
+@media(max-width:600px){.tm4 .tav{width:100px;height:100px}}
+.tm4 img.tav{box-shadow:0 0 0 3px var(--warm),0 0 0 5px var(--gold)}
