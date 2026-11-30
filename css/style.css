@@ -760,6 +760,7 @@ fieldset[id^=s]{scroll-margin-top:calc(var(--hdr) + 16px)}
 .tm4{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .tm4 li{padding-top:20px;border-top:2px solid var(--gold)}
 .tm4 .tav{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--mal);color:#fff;font:600 1.5rem var(--serif);letter-spacing:.04em}
+.tm4 img.tav{display:block;object-fit:cover;object-position:50% 35%;box-shadow:0 0 0 3px var(--warm),0 0 0 4px var(--gold)}
 .tm4 li b{margin-top:16px}
 .tm4 .tq{font:italic 500 1.1rem var(--serif);color:var(--mal)}
 .ed figure>img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--for)}

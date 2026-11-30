@@ -227,3 +227,8 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Kept the logo and the name (some logos do not show the full name, e.g. Hyatt Regency without "Harare The Meikles"; names also help screen readers and search engines). The green partner name is the link to the partner's official website (new tab); clicking the logo or anywhere on the tile works too. On hover the name gets a gold underline and the tile lifts. (A "Visit website" line was tried and removed at Malachite's request.)
 - Websites (found through web search; this environment cannot open outside sites, so worth a quick click-through): Zambezi Cruise & Safaris zambezicruisesafaris.com; Shearwater shearwatervictoriafalls.com; Brontë brontehotel.com; Hyatt Regency Harare The Meikles hyatt.com (hotel page); Victoria Falls Safari Lodge victoria-falls-safari-collection.com (lodge page); Camp Mana campmana.com; African Sun africansunhotels.com.
 - BeWildered Safaris: no official website found, so logo and name only. Send the address to link it.
+
+## Team: Champion Sadiere (30 November 2026)
+- Portrait added (images/team-champion-sadiere.jpg, 320 px square, cut from the profile card Malachite supplied) in place of his initials, with a thin gold ring.
+- New bio from the same card: "With over 20 years of experience guiding across Southern and East Africa..." and "Professional, attentive and welcoming...". Role stays Head Guide. His old tagline ("Our expert on the ground.") and short text were replaced by the new bio.
+- The other three team members still show initials until their photos and info arrive.
