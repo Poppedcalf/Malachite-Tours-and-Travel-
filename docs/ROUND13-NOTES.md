@@ -257,3 +257,9 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Packages: "Read more" position
 - On package cards, "Read more +" / "Show less" now sits directly under the description, above the activities (it was below the activities). It still opens the full description and all activities.
+
+## Testimonials: Mike Corey video (30 November 2026)
+- Mike Corey's video testimonial (Fearless & Far) is the first, featured card in Video Reviews on the Testimonials page: a tall card on desktop beside the three YouTube reviews, first in the list on phones. Caption: "Mike Corey, YouTube creator, Fearless & Far" with a link to his channel.
+- File: videos/review-mike-corey.mp4 (compressed from 25.4 MB to 5.7 MB, same 480x848 size, 38 s, with sound); cover image images/review-mike-corey-poster.jpg. It loads only when played.
+- New TESTIMONIALS fields (js/data.js): "vertical": true gives a tall video frame and a featured card; "label" sets the link text under the card.
+- Not on the homepage ("home": false).

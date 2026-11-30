@@ -176,16 +176,16 @@ def review_card(r, links):
                f'<img src="https://i.ytimg.com/vi/{y}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" onerror="this.remove()"><span class="ytp" aria-hidden="true"></span></button></div>')
     elif r.get('video'):
         pst = f' poster="{_esc(r["poster"])}"' if r.get('poster') else ''
-        vid = f'<div class="tvid"><video controls preload="none" playsinline{pst} src="{_esc(r["video"])}" aria-label="Video review from {_esc(r.get("name") or "a guest")}"></video></div>'
+        vid = f'<div class="tvid{" tv916" if r.get("vertical") else ""}"><video controls preload="none" playsinline{pst} src="{_esc(r["video"])}" aria-label="Video review from {_esc(r.get("name") or "a guest")}"></video></div>'
     quote = f'<blockquote><p>{_esc(r["q"])}</p></blockquote>' if r.get('q') else ''
     if r.get('q') and r.get('title') and r.get('name'):   # the review's own headline, as written
         quote = f'<p class="ttl">{_esc(r["title"])}</p>' + quote
     meta = ' &middot; '.join(_esc(x) for x in (r.get('trip'), r.get('date')) if x)
     link = r.get('url') or links.get(src) or ''
-    label = SRC_NAME.get(src, 'Guest message')
-    tag = f'<a class="tsrc {src}" href="{_esc(link)}" target="_blank" rel="noopener">{label}</a>' if link else f'<span class="tsrc {src}">{label}</span>'
+    label = r.get('label') or SRC_NAME.get(src, 'Guest message')
+    tag = f'<a class="tsrc {src}" href="{_esc(link)}" target="_blank" rel="noopener">{_esc(label)}</a>' if link else f'<span class="tsrc {src}">{_esc(label)}</span>'
     who = f'<b>{_esc(r["name"])}</b>' if r.get('name') else (f'<b>{_esc(r["title"])}</b>' if r.get('title') else ('<b>Guest video review</b>' if vid else ''))
-    return (f'<figure class="tcard rv{" tvc" if vid else ""}">{vid}{stars}{quote}<figcaption>{who}'
+    return (f'<figure class="tcard rv{" tvc" if vid else ""}{" tfeat" if r.get("vertical") else ""}">{vid}{stars}{quote}<figcaption>{who}'
             f'{f"<span>{meta}</span>" if meta else ""}{tag}</figcaption></figure>')
 
 def review_links_html(links):
