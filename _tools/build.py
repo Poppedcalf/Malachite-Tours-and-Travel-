@@ -24,6 +24,36 @@ NAV = [('home','index.html','Home'),('destinations','destinations.html','Destina
        ('social','social-responsibility.html','Social Responsibility'),('testimonials','testimonials.html','Testimonials'),
        ('about','about.html','About Us')]
 # Credentials and Journal stay in the footer
+# Drop-down menus under some main-menu items (desktop menu only; the phone menu stays a simple list and the pages have their own jump bars).
+# Each menu is a list of columns: (column heading or None, [(href, label, package filter or None), ...]).
+NAV_MENUS = {
+    'destinations': [(None, [('destinations.html#zimbabwe', 'Zimbabwe', None), ('destinations.html#south-africa', 'South Africa', None),
+                             ('destinations.html#botswana', 'Botswana', None), ('destinations.html#tanzania', 'Tanzania', None),
+                             ('destinations.html#kenya', 'Kenya', None), ('destinations.html#uganda', 'Uganda', None),
+                             ('destinations.html#other-countries', 'Other Countries', None)])],
+    'packages': [('By country', [('packages.html?filter=Zimbabwe#journeys', 'Zimbabwe', 'Zimbabwe'),
+                                 ('packages.html?filter=South%20Africa#journeys', 'South Africa', 'South Africa'),
+                                 ('packages.html?filter=Botswana#journeys', 'Botswana', 'Botswana'),
+                                 ('packages.html?filter=Tanzania#journeys', 'Tanzania', 'Tanzania'),
+                                 ('packages.html?filter=Kenya#journeys', 'Kenya', 'Kenya'),
+                                 ('packages.html?filter=Uganda#journeys', 'Uganda', 'Uganda')]),
+                 ('Special trips', [('packages.html#pk-hb', 'Lake Kariba Houseboats', None), ('packages.html#pk-st', 'Educational Tours', None),
+                                    ('packages.html#pk-sj', 'Sentimental Trips', None), ('packages.html#tailor', 'Tailor-Made Trips', None)])],
+    'filming': [(None, [('filming.html#film-why', 'Why Film in Zimbabwe', None), ('filming.html#film-work', 'Our Work on Screen', None),
+                        ('filming.html#film-contact', 'Our Services', None), ('filming.html#film-checklist', 'Clearance Checklist', None),
+                        ('filming.html#film-enquire', 'Production Contact', None)])],
+    'about': [(None, [('about.html#who', 'Who We Are', None), ('about.html#different', 'What Makes Us Different', None),
+                      ('about.html#offer', 'What We Do', None), ('about.html#about-team', 'Meet the Team', None),
+                      ('credentials.html', 'Credentials &amp; Partnerships', None)])],
+}
+
+def menu_html(cols):
+    out = []
+    for head, links in cols:
+        h = f'<p class="ndh">{head}</p>' if head else ''
+        lis = ''.join(f'<li><a href="{u}"' + (f' data-filter="{f}"' if f else '') + f'>{l}</a></li>' for u, l, f in links)
+        out.append(f'<div class="ndc">{h}<ul>{lis}</ul></div>')
+    return '<div class="ndd"><div class="ndb">' + ''.join(out) + '</div></div>'
 
 # ---------- photo registry (sizes available per photo) ----------
 def build_registry():
@@ -66,7 +96,10 @@ def nav_html(active, mobile=False):
     items = []
     for key, href, label in NAV:
         cur = ' aria-current="page"' if key == active else ''
-        items.append(f'<a href="{href}"{cur}>{label}</a>')
+        link = f'<a href="{href}"{cur}>{label}</a>'
+        if not mobile and key in NAV_MENUS:
+            link = f'<div class="nd">{link}{menu_html(NAV_MENUS[key])}</div>'
+        items.append(link)
     cur = ' aria-current="page"' if active == 'plan' else ''
     if mobile:
         items.append(f'<a href="plan.html"{cur}>Plan Your Trip</a>')

@@ -31,6 +31,13 @@ mb.onclick=()=>menu(!mn.classList.contains('open'));
 mn.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 addEventListener('resize',()=>{if(innerWidth>=1180&&mn.classList.contains('open'))menu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open')){menu(false);mb.focus()}});
+/* main-menu drop-downs (desktop): open on hover and keyboard focus (CSS); Esc closes one, and choosing an item closes it */
+$$('.nd').forEach(d=>{
+ d.addEventListener('keydown',e=>{if(e.key==='Escape'){d.classList.add('ndx');d.querySelector('a').focus()}});
+ d.querySelectorAll('.ndd a').forEach(a=>a.addEventListener('click',()=>{d.classList.add('ndx');a.blur()}));
+ d.addEventListener('mouseleave',()=>d.classList.remove('ndx'));
+ d.addEventListener('focusout',e=>{if(e.relatedTarget&&!d.contains(e.relatedTarget))d.classList.remove('ndx')});   /* moving to another link resets it; a plain blur after a click keeps it closed */
+ d.addEventListener('focusin',e=>{if(!d.contains(e.relatedTarget))d.classList.remove('ndx')})});
 
 /* ---------- contact links (every page): WhatsApp and email buttons carry the quote reference ---------- */
 const askMsg=t=>`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to ask about ${t.topic}.\n\nPreferred dates or month:\nGroup size:\nInterests or special requests:\n\nPlease let me know what is possible. I understand that no rate is confirmed until you send me a proposal.`;

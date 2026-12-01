@@ -1255,3 +1255,21 @@ h3,.pc-b h3,.gt h3,.sum h3,.jcard h3,.tl2 b,.tm li b,.cc b,.wy b,.sup b{font-siz
 .tcard:target{box-shadow:0 0 0 3px var(--gold)}
 /* pages with an "On this page" bar: the sticky trip summary sits below the bar */
 @media(min-width:960px){body:has(.subnav) .sum{top:140px}}
+
+/* ---------- main-menu drop-downs (desktop, 1 December 2026) ---------- */
+nav.main{align-items:center}
+.nd{position:relative;display:flex;align-items:center}
+.nd>a::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 3px 7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.75;transition:transform .3s var(--ease)}
+.ndd{position:absolute;top:100%;left:50%;z-index:5;padding-top:14px;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s linear .22s}
+.ndb{display:flex;gap:6px;padding:10px 8px 12px;background:var(--warm);color:var(--ink);border-top:3px solid var(--gold);border-radius:0 0 var(--r) var(--r);box-shadow:0 22px 48px rgba(0,32,31,.2);white-space:nowrap;letter-spacing:0}
+.ndc{min-width:186px}
+.ndc+.ndc{padding-left:6px;border-left:1px solid rgba(0,75,73,.12)}
+.ndh{margin:6px 14px 6px;font:600 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.ndc ul{list-style:none;margin:0;padding:0}
+nav.main .ndb a{display:block;padding:8px 14px;background:none;color:var(--ink);font-size:.93rem;font-weight:500;border-radius:var(--r);transition:background-color .2s,color .2s}
+nav.main .ndb a:hover,nav.main .ndb a:focus-visible{background:rgba(242,140,40,.14);color:var(--mal)}
+.nd:hover .ndd,.nd:focus-within .ndd{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.nd:hover>a,.nd:focus-within>a{background-size:100% 2px}
+.nd:hover>a::after,.nd:focus-within>a::after{transform:translateY(3px) rotate(225deg)}
+.nd.ndx .ndd{opacity:0;visibility:hidden;transform:translate(-50%,8px)}
+.nd.ndx>a::after{transform:rotate(45deg)}

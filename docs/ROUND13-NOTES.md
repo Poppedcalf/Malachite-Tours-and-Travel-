@@ -321,3 +321,13 @@ New photos from Malachite (comparison set of 10) and better use of existing ones
 - Filming, Jeremy Clarkson's line: moved out of the green Grand Tour panel into its own space beside it (desktop) or just below it (tablet and phone), in large green italic type with a gold opening quote mark, a gold rule and "JEREMY CLARKSON / The Grand Tour: One for the Road" underneath.
 - Filming, Two Cultures Filmmakers Love: both cards are text only again (the BaTonga photo was removed so the two cards stay balanced). Malachite will supply one photo for each (BaTonga women of Binga, vaDoma people of Kanyemba); the comment in _src/pages/filming.html shows how to add both. The BaTonga photo is kept in _library/photos.
 - Homepage Our Team: Cephas Shonhiwa's "CEO and Founder" is back to orange, the same style as "Head of Marketing", "Head Guide" and "Head of Admin and Finance"; "Team Leader" is green italic, the same style (and spacing) as "The voice of Malachite." and "The backbone of your journey.".
+
+## Main-menu drop-downs (desktop, 1 December 2026)
+- Hovering (or tabbing to) a main-menu item with a small arrow opens a list of what is on that page:
+  - Destinations: Zimbabwe, South Africa, Botswana, Tanzania, Kenya, Uganda, Other Countries (each jumps to its section).
+  - Packages: "By country" (opens the Packages page filtered to that country; on the Packages page itself it filters in place) and "Special trips" (Lake Kariba Houseboats, Educational Tours, Sentimental Trips, Tailor-Made Trips).
+  - Filming: Why Film in Zimbabwe, Our Work on Screen, Our Services, Clearance Checklist, Production Contact.
+  - About Us: Who We Are, What Makes Us Different, What We Do, Meet the Team, Credentials & Partnerships (Credentials was only in the footer before).
+- Not on MICE, Social Responsibility or Testimonials (short pages whose sections are visible straight away).
+- Clicking the main item still opens the page. Esc closes an open list; choosing an item closes it. The phone and tablet menu stays a simple list (those pages have their own jump bars). The menus are set in NAV_MENUS in _tools/build.py.
+- Checked: fits on one row from 1180 px wide (where the full menu starts) upwards; keyboard use; every link lands on its section below the header and jump bar.
