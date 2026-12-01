@@ -347,6 +347,55 @@ function watchRv(els){if(!('IntersectionObserver'in window)){els.forEach(x=>x.cl
   row.forEach(s=>{s.classList.add('in');watchRv.o.unobserve(s)})}),{rootMargin:'0px 0px -8% 0px'}));
  els.forEach(x=>o.observe(x))}
 
+/* ---------- destinations map: choose a country (on the map or in the list) to zoom in and see its highlights and packages ---------- */
+const dmap=$('#dmap');
+if(dmap&&typeof DEST!=='undefined'){
+ const svg=dmap.querySelector('.dm-svg'),panel=$('#dmPanel'),list=panel.querySelector('.dm-list'),selBox=panel.querySelector('.dm-sel'),back=dmap.querySelector('.dm-back');
+ const full=svg.dataset.vb.split(',').map(Number);let vb=full.slice(),sel=null,anim=0;
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const count=c=>PK.filter(p=>p.cat===c).length,pk=n=>n===1?'1 package':n+' packages';
+ panel.querySelectorAll('[data-dmc]').forEach(s=>s.textContent=pk(count(s.dataset.dmc)));
+ const places=[...svg.querySelectorAll('.dm-pl')],names=[...svg.querySelectorAll('.dm-n')];
+ /* markers and labels keep the same size on screen whatever the zoom and the screen width */
+ function sizes(){const W=svg.getBoundingClientRect().width,s=W/vb[2];if(!s)return;const nf=Math.max(8.5,Math.min(12,W*.0185)),pf=W<480?12:13;   /* names a little smaller on phones */
+  places.forEach(g=>{const c=g.firstElementChild,t=g.lastElementChild,o=10/s,lp=g.dataset.lp;c.setAttribute('r',(4.6/s).toFixed(2));c.setAttribute('stroke-width',(1.6/s).toFixed(2));
+   t.setAttribute('font-size',(pf/s).toFixed(2));t.setAttribute('stroke-width',(2.6/s).toFixed(2));
+   t.setAttribute('text-anchor',lp==='l'?'end':lp==='r'?'start':'middle');t.setAttribute('x',lp==='l'?-o:lp==='r'?o:0);t.setAttribute('y',lp==='t'?-o:lp==='b'?o+9/s:4.5/s)});
+  names.forEach(t=>{t.setAttribute('font-size',((t.classList.contains('dm-nr')?.88:1)*nf/s).toFixed(2));t.setAttribute('stroke-width',(2.6/s).toFixed(2))})}
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ function zoomTo(to){cancelAnimationFrame(anim);const from=vb.slice(),t0=performance.now(),D=calm?0:750;
+  const step=now=>{const k=D?Math.min(1,(now-t0)/D):1,e=ease(k);vb=from.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));sizes();if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step)}
+ function boxFor(id){const p=svg.querySelector(`.dm-c[data-c="${id}"]`);let [x,y,w,h]=p.dataset.bb.split(',').map(Number);
+  const pad=.42;x-=w*pad;y-=h*pad;w*=1+2*pad;h*=1+2*pad;const ar=full[2]/full[3],mw=full[2]/4.2;   /* keep the map's shape; never zoom in more than about 4x */
+  if(w/h<ar){const nw=h*ar;x-=(nw-w)/2;w=nw}else{const nh=w/ar;y-=(nh-h)/2;h=nh}
+  if(w<mw){const k=mw/w;x-=(w*k-w)/2;y-=(h*k-h)/2;w*=k;h*=k}
+  x=Math.max(full[0],Math.min(x,full[0]+full[2]-w));y=Math.max(full[1],Math.min(y,full[1]+full[3]-h));return [x,y,w,h]}
+ function render(id){const d=DEST.find(x=>x.id===id),i=DEST.indexOf(d),nx=DEST[(i+1)%DEST.length],n=count(d.cat),name=d.cat;
+  selBox.innerHTML=`<figure class="dm-ph">${img(d.img,d.alt,'(min-width:960px) 34vw, 100vw')}</figure>`+
+   `<p class="dm-eye">${name}<span>${pk(n)}</span></p><h3>${d.slogan}</h3><p class="dm-lead">${d.lead}</p>`+
+   `<ul class="dm-hl">${d.hl.map(h=>`<li>${h}</li>`).join('')}</ul>`+
+   `<div class="acts"><a class="btn gold" href="#${d.id}">Explore ${name}</a><a class="btn ghost" href="packages.html?filter=${encodeURIComponent(d.cat)}#journeys">See ${pk(n)}</a></div>`+
+   `<div class="dm-nav"><button type="button" data-dmall>&larr; All countries</button><button type="button" data-dm="${nx.id}">Next: ${nx.cat} &rarr;</button></div>`}
+ function select(id,fromMap){if(id===sel)return;sel=id;dmap.dataset.sel=id||'';
+  panel.querySelectorAll('.dm-list [data-dm]').forEach(a=>a.setAttribute('aria-current',a.dataset.dm===id?'true':'false'));
+  if(id){render(id);list.hidden=true;selBox.hidden=false;back.hidden=false;zoomTo(boxFor(id))}
+  else{selBox.hidden=true;list.hidden=false;back.hidden=true;zoomTo(full)}
+  places.forEach((g,k)=>g.style.setProperty('--i',k))}
+ dmap.addEventListener('click',e=>{
+  const all=e.target.closest('[data-dmall]');if(all){select(null);const f=list.querySelector('a');if(f&&!e.target.closest('.dm-box'))f.focus();return}
+  const b=e.target.closest('[data-dm]');if(b){e.preventDefault();select(b.dataset.dm);const h=selBox.querySelector('h3');if(h&&!e.target.closest('svg')){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}return}
+  const c=e.target.closest('.dm-c');if(c){select(c.dataset.c,true);return}
+  if(e.target.closest('.dm-sea,.dm-land,.dm-req,.dm-lakes'))select(null)});
+ svg.addEventListener('mouseover',e=>{const c=e.target.closest('.dm-c');dmap.dataset.hov=c?c.dataset.c:''});
+ svg.addEventListener('mouseleave',()=>{dmap.dataset.hov=''});
+ list.addEventListener('mouseover',e=>{const a=e.target.closest('[data-dm]');dmap.dataset.hov=a?a.dataset.dm:''});
+ list.addEventListener('mouseleave',()=>{dmap.dataset.hov=''});
+ dmap.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)select(null)});
+ addEventListener('resize',sizes);sizes();
+ if(location.hash==='#map')dmap.scrollIntoView();
+}
+
 /* ---------- package cards: long descriptions and activity lists open with "Read more" ---------- */
 function pcFit(){document.querySelectorAll('.pc').forEach(c=>{const b=c.querySelector('.pcm');if(!b||c.classList.contains('open'))return;const d=c.querySelector('.pc-d');b.hidden=!(d.scrollHeight>d.clientHeight+2||c.querySelectorAll('.chips li').length>5)})}
 function pcOpen(c,o){const b=c.querySelector('.pcm');c.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Show less':'Read more'}

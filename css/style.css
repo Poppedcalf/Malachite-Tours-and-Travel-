@@ -1287,3 +1287,68 @@ header.top.sm nav.main .ndb a:hover,header.top.sm nav.main .ndb a:focus-visible{
 .phero .mice4 span+span::before{content:"";display:inline-block;width:1px;height:1em;margin:0 16px;vertical-align:-2px;background:rgba(243,218,133,.65)}
 .phero .mice4+p{margin-top:16px}
 @media(max-width:520px){.phero .mice4{font-size:.68rem;letter-spacing:.12em}.phero .mice4 span+span::before{margin:0 9px}}
+
+/* ---------- Destinations: interactive map (1 December 2026) ---------- */
+.dmap-sec{background:var(--warm)}
+.dmap{margin-top:36px;display:grid;gap:26px}
+@media(min-width:960px){.dmap{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:44px;align-items:center}}
+.dm-box{position:relative;border:1px solid rgba(0,75,73,.12);background:#E4ECEA;overflow:hidden;border-radius:var(--r)}
+.dm-svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.dm-sea{fill:#E4ECEA}
+.dm-land path{fill:#EFE8DA;stroke:#FCFBF7;stroke-width:1;vector-effect:non-scaling-stroke}
+.dm-req path{fill:#CFE2DB;stroke:#FCFBF7;stroke-width:1;vector-effect:non-scaling-stroke}
+.dm-lakes path{fill:#BFD7DE;fill-rule:evenodd;stroke:#BFD7DE;stroke-width:.6;vector-effect:non-scaling-stroke;transition:opacity .5s}
+.dm-lakes .s{opacity:0}
+.dmap[data-sel]:not([data-sel=""]) .dm-lakes .s{opacity:1}
+.dm-c{fill:var(--mal);stroke:#FCFBF7;stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .3s,opacity .4s}
+.dm-c:hover{fill:#0B6A65}
+.dmap[data-hov="zimbabwe"] .dm-c[data-c="zimbabwe"],.dmap[data-hov="south-africa"] .dm-c[data-c="south-africa"],.dmap[data-hov="botswana"] .dm-c[data-c="botswana"],.dmap[data-hov="tanzania"] .dm-c[data-c="tanzania"],.dmap[data-hov="kenya"] .dm-c[data-c="kenya"],.dmap[data-hov="uganda"] .dm-c[data-c="uganda"]{fill:#0B6A65}
+.dmap.dmap[data-sel="zimbabwe"] .dm-n[data-c="zimbabwe"],.dmap.dmap[data-sel="south-africa"] .dm-n[data-c="south-africa"],.dmap.dmap[data-sel="botswana"] .dm-n[data-c="botswana"],.dmap.dmap[data-sel="tanzania"] .dm-n[data-c="tanzania"],.dmap.dmap[data-sel="kenya"] .dm-n[data-c="kenya"],.dmap.dmap[data-sel="uganda"] .dm-n[data-c="uganda"]{opacity:0}
+
+.dmap[data-sel]:not([data-sel=""]) .dm-c{opacity:.55}
+.dmap[data-sel="zimbabwe"] .dm-c[data-c="zimbabwe"],.dmap[data-sel="south-africa"] .dm-c[data-c="south-africa"],.dmap[data-sel="botswana"] .dm-c[data-c="botswana"],
+.dmap[data-sel="tanzania"] .dm-c[data-c="tanzania"],.dmap[data-sel="kenya"] .dm-c[data-c="kenya"],.dmap[data-sel="uganda"] .dm-c[data-c="uganda"]{opacity:1;stroke:var(--gold);stroke-width:2.2}
+.dm-n{fill:#fff;font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-anchor:middle;paint-order:stroke;stroke:rgba(0,48,47,.55);stroke-linejoin:round;pointer-events:none;transition:opacity .3s}
+.dm-nr{fill:#2F5F58;stroke:rgba(252,251,247,.8);font-weight:500}
+.dmap[data-sel]:not([data-sel=""]) .dm-n{opacity:.35}
+.dm-pl{opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.dm-pl circle{fill:var(--gold);stroke:#fff}
+.dm-pl text{fill:#fff;font-family:var(--sans);font-weight:600;paint-order:stroke;stroke:rgba(0,40,39,.82);stroke-linejoin:round}
+.dmap[data-hov="zimbabwe"] .dm-pl[data-c="zimbabwe"],.dmap[data-hov="south-africa"] .dm-pl[data-c="south-africa"],.dmap[data-hov="botswana"] .dm-pl[data-c="botswana"],
+.dmap[data-hov="tanzania"] .dm-pl[data-c="tanzania"],.dmap[data-hov="kenya"] .dm-pl[data-c="kenya"],.dmap[data-hov="uganda"] .dm-pl[data-c="uganda"]{opacity:.85}
+.dmap[data-hov] .dm-pl text{opacity:0}
+.dmap[data-sel="zimbabwe"] .dm-pl[data-c="zimbabwe"],.dmap[data-sel="south-africa"] .dm-pl[data-c="south-africa"],.dmap[data-sel="botswana"] .dm-pl[data-c="botswana"],
+.dmap[data-sel="tanzania"] .dm-pl[data-c="tanzania"],.dmap[data-sel="kenya"] .dm-pl[data-c="kenya"],.dmap[data-sel="uganda"] .dm-pl[data-c="uganda"]{opacity:1;transition-delay:calc(.45s + var(--i,0) * .02s)}
+.dmap[data-sel="zimbabwe"] .dm-pl[data-c="zimbabwe"] text,.dmap[data-sel="south-africa"] .dm-pl[data-c="south-africa"] text,.dmap[data-sel="botswana"] .dm-pl[data-c="botswana"] text,
+.dmap[data-sel="tanzania"] .dm-pl[data-c="tanzania"] text,.dmap[data-sel="kenya"] .dm-pl[data-c="kenya"] text,.dmap[data-sel="uganda"] .dm-pl[data-c="uganda"] text{opacity:1}
+.dm-back{position:absolute;top:12px;left:12px;padding:8px 14px;border:1px solid rgba(0,75,73,.18);border-radius:40px;background:rgba(252,251,247,.92);color:var(--mal);font:500 .86rem var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(0,32,31,.08)}
+.dm-back::before{content:"\2190  "}
+.dm-back:hover{background:#fff}
+.dm-legend{position:absolute;right:12px;bottom:10px;margin:0;padding:6px 10px;border-radius:var(--r);background:rgba(252,251,247,.88);font-size:.78rem;color:rgba(26,26,26,.75);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dm-legend span{display:inline-block;width:12px;height:12px;border-radius:2px;margin-left:6px}
+.dm-legend span:first-child{margin-left:0}.dm-k1{background:var(--mal)}.dm-k2{background:#CFE2DB}
+.dm-panel{min-height:200px}
+.dm-eye{display:flex;align-items:center;gap:10px;font:600 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.dm-eye span{padding:3px 10px;border-radius:30px;background:rgba(0,75,73,.08);color:var(--mal);letter-spacing:.04em;text-transform:none;font-weight:600}
+.dm-list ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid rgba(0,75,73,.12)}
+.dm-list a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:15px 4px;border-bottom:1px solid rgba(0,75,73,.12);text-decoration:none;color:var(--mal);transition:padding .25s var(--ease),color .2s}
+.dm-list a span{font:500 var(--fs-h4)/1.1 var(--serif)}
+.dm-list a small{font-size:.86rem;color:rgba(26,26,26,.6);white-space:nowrap}
+.dm-list a small::after{content:"  \2192";color:var(--gold)}
+.dm-list a:hover,.dm-list a:focus-visible{padding-left:12px;color:var(--for)}
+.dm-req{margin-top:14px;font-size:.9rem;color:rgba(26,26,26,.7)}
+.dm-req a{color:var(--mal)}
+.dm-sel{animation:up .5s var(--ease) both}
+.dm-ph{margin:0 0 18px;aspect-ratio:16/9;overflow:hidden;background:var(--for)}
+.dm-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dm-sel h3{margin-top:8px;font-size:var(--fs-h3);color:var(--mal);font-style:italic}
+.dm-lead{margin-top:10px;font-size:.98rem;color:rgba(26,26,26,.82)}
+.dm-hl{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dm-hl li{padding:5px 12px;border:1px solid rgba(0,75,73,.25);border-radius:30px;font-size:.84rem;color:var(--mal)}
+.dm-sel .acts{margin-top:20px}
+.dm-nav{margin-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dm-nav button{background:none;border:0;padding:6px 0;font:500 .9rem var(--sans);color:var(--mal);cursor:pointer;border-bottom:1px solid transparent}
+.dm-nav button:hover{border-bottom-color:var(--gold)}
+.dm-src{margin-top:12px;font-size:.72rem;color:rgba(26,26,26,.5)}
+@media(max-width:600px){.dm-legend{position:static;justify-content:center;font-size:.74rem;padding:9px 10px;border-radius:0;border-top:1px solid rgba(0,75,73,.1);background:#FCFBF7}.dm-back{top:8px;left:8px}.dm-n[data-c="rwanda"]{display:none}}
+@media(prefers-reduced-motion:reduce){.dm-pl,.dm-c,.dm-n,.dm-lakes path{transition:none}.dm-sel{animation:none}}

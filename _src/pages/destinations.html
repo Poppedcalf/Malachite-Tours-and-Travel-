@@ -16,8 +16,28 @@ og: migration-plains-zebras-1200.jpg
 </section>
 
 <nav class="subnav" aria-label="Destinations"><ul>
-  <li><a href="#zimbabwe">Zimbabwe</a></li><li><a href="#south-africa">South Africa</a></li><li><a href="#botswana">Botswana</a></li><li><a href="#tanzania">Tanzania</a></li><li><a href="#kenya">Kenya</a></li><li><a href="#uganda">Uganda</a></li><li><a href="#other-countries">Other countries</a></li>
+  <li><a href="#map">Map</a></li><li><a href="#zimbabwe">Zimbabwe</a></li><li><a href="#south-africa">South Africa</a></li><li><a href="#botswana">Botswana</a></li><li><a href="#tanzania">Tanzania</a></li><li><a href="#kenya">Kenya</a></li><li><a href="#uganda">Uganda</a></li><li><a href="#other-countries">Other countries</a></li>
 </ul></nav>
+
+<section class="sec dmap-sec" id="map"><div class="wrap">
+  <div class="rv shead"><h2>Where We Take You</h2><div class="rule"></div><p class="lead muted">Six countries across Southern and East Africa, planned by one team. Choose a country to see its highlights and packages.</p></div>
+  <div class="dmap rv" id="dmap">
+    <div class="dm-box">
+      {{>destmap}}
+      <button type="button" class="dm-back" data-dmall hidden>All countries</button>
+      <p class="dm-legend"><span class="dm-k1"></span>Our destinations <span class="dm-k2"></span>Tailor-made on request</p>
+    </div>
+    <div class="dm-panel" id="dmPanel">
+      <div class="dm-list">
+        <p class="dm-eye">Choose a country</p>
+        <ul><li><a href="#zimbabwe" data-dm="zimbabwe"><span>Zimbabwe</span><small data-dmc="Zimbabwe"></small></a></li><li><a href="#south-africa" data-dm="south-africa"><span>South Africa</span><small data-dmc="South Africa"></small></a></li><li><a href="#botswana" data-dm="botswana"><span>Botswana</span><small data-dmc="Botswana"></small></a></li><li><a href="#tanzania" data-dm="tanzania"><span>Tanzania</span><small data-dmc="Tanzania"></small></a></li><li><a href="#kenya" data-dm="kenya"><span>Kenya</span><small data-dmc="Kenya"></small></a></li><li><a href="#uganda" data-dm="uganda"><span>Uganda</span><small data-dmc="Uganda"></small></a></li></ul>
+        <p class="dm-req">Also on request: Namibia, Zambia and Rwanda. <a href="#other-countries">Other countries</a></p>
+      </div>
+      <div class="dm-sel" hidden></div>
+    </div>
+  </div>
+  <p class="dm-src">Map data: Natural Earth; lakes &copy; OpenStreetMap contributors.</p>
+</div></section>
 
 <!-- COUNTRY SECTIONS (Round 10): one section per country. The headline and introduction of each country are the
      texts supplied by Malachite (Website Corrections). Old anchors (#victoria-falls, #kariba, #heritage, #wildlife)
