@@ -1231,3 +1231,5 @@ h3,.pc-b h3,.gt h3,.sum h3,.jcard h3,.tl2 b,.tm li b,.cc b,.wy b,.sup b{font-siz
 #ready .shead{max-width:40rem;margin:0 auto;text-align:center}
 #ready .shead .rule{margin-left:auto;margin-right:auto}
 #ready .fine{color:rgba(26,26,26,.68);font-size:.86rem}
+/* homepage featured cards: show the right-hand part of a wide photo (the houseboat with umbrellas) */
+.xp>img.op-r{object-position:75% 50%}

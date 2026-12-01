@@ -25,7 +25,6 @@ Resized to 1920 px at most; camera details and GPS location removed.
 | `traditional-seeds-display.jpg` | 1920x864 | Box of traditional maize, gourds and seeds | IMG_20231202_133742.jpg |
 | `leopard-feeding.jpg` | 1920x1280 | Leopard feeding on an impala (graphic) | Leopards feeding on impala.JPG |
 | `hartebeest-golden-grass.jpg` | 1920x1081 | Hartebeest in golden grass | Lichensteins Hartbeest.jpg |
-| `victoria-falls-main-falls.jpg` | 1920x864 | Main Falls from the rainforest (a hand shows bottom right: crop before use) | Victoria Falls.jpg |
 | `gonarezhou-graphic.jpg` | 1000x665 | Gonarezhou graphic with the park name written across it: better for social media than the website | IMG-20261130-WA0014.jpg |
 
 ## Previously on the website, no longer used
@@ -40,7 +39,6 @@ Moved out of `images/` on 1 December 2026 when new photos took their places (lar
 | `cultural-village.jpg` | 1920x1440 |
 | `durban-palms-stadium.jpg` | 1920x1280 |
 | `durban-pool-sunset.jpg` | 1920x1440 |
-| `elephant-woodland-light.jpg` | 1920x1280 |
 | `food-basket-grains.jpg` | 1920x864 |
 | `food-display-wide.jpg` | 1920x864 |
 | `giraffe-acacia.jpg` | 1200x1800 |
@@ -62,4 +60,19 @@ Moved out of `images/` on 1 December 2026 when new photos took their places (lar
 | `quad-biking.jpg` | 715x404 |
 | `safari-tents.jpg` | 1200x706 |
 | `sandstone-pillar.jpg` | 680x510 |
-| `zanzibar-beach-boats.jpg` | 1200x1600 |
+
+## From the photos sent on 1 December 2026 (comparison set), not used
+| File | Size | Note |
+|---|---|---|
+| `okavango-delta-aerial.jpg` | 1920x1080 | Okavango Delta from directly above. The winding-river delta photo was used instead (Botswana package card). |
+| `auditorium-italy.jpg` | 1920x1440 | Curved auditorium with Italian and EU flags on the stage, so it reads as a venue in Italy. |
+
+Not kept: the coastal marsh aerial (a salt marsh by the sea, not the Okavango Delta, which is inland).
+
+## Replaced on the website, 1 December 2026 (sharper or better-fitting photos took their places)
+| File | Size | Was used for |
+|---|---|---|
+| `falls-aerial-gorge.jpg` | 1200x675 | Destinations page header (only 1200 px wide) |
+| `kariba-houseboats.jpg` | 715x322 | Mala Grand Zimbabwe Tour card (only 715 px wide) |
+| `speedboat.jpg` | 715x704 | Homepage Adventure tile (only 715 px wide) |
+| `wild-dogs-pack.jpg` | 799x494 | About, Our Promise (Malachite's own; only 799 px wide, soft in that large square) |
