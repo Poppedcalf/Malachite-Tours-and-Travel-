@@ -423,7 +423,7 @@ const wtg=$('#wtg');
 if(wtg&&typeof SEASONS!=='undefined'){
  $$('[data-wtgjs]').forEach(x=>x.hidden=false);
  const ms=$('#wtgMs'),spot=$('#wtgSpot'),play=$('#wtgPlay'),now=new Date().getMonth(),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- ms.innerHTML=MON.map((x,i)=>`<button type="button" data-m="${i}" aria-pressed="false" aria-label="${x}${i===now?', this month':''}">${x.slice(0,3)}${i===now?'<i aria-hidden="true">Now</i>':''}</button>`).join('');
+ ms.innerHTML=MON.map((x,i)=>`<button type="button" data-m="${i}" aria-pressed="false" aria-label="${x}${i===now?', this month':''}"><span data-gl="m${i}">${x.slice(0,3)}</span>${i===now?'<i aria-hidden="true">Now</i>':''}</button>`).join('');
  let cur=-1,timer=0;
  const set=m=>{if(m===cur)return;const first=cur<0;cur=m;wtg.dataset.m=m;
   ms.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
@@ -431,7 +431,7 @@ if(wtg&&typeof SEASONS!=='undefined'){
   wtg.querySelectorAll('.wtg-t [data-m]').forEach(c=>c.classList.toggle('on',+c.dataset.m===m));
   const picks=wtgPicks(m,4);
   wtg.querySelectorAll('.wtg-t tr[data-row]').forEach(tr=>tr.classList.toggle('wtg-hl',picks.some(p=>p.id===tr.dataset.row)));
-  spot.innerHTML=`<div class="wtg-sp"><p class="wtg-mo">${MON[m]}${m===now?'<span>This month</span>':''}</p><h3>Where to go in ${MON[m]}</h3>`+
+  spot.innerHTML=`<div class="wtg-sp"><p class="wtg-mo"><span data-gl="ml${m}">${MON[m]}</span>${m===now?'<em class="now">This month</em>':''}</p><h3>Where to go in ${MON[m]}</h3>`+
    `<div class="wtg-cl"><p><b>Southern Africa</b>${CLIMATE.south[m]}</p><p><b>East Africa</b>${CLIMATE.east[m]}</p></div>`+
    `<ul class="wtg-pk">${picks.map((r,i)=>`<li style="--i:${i}"><a href="#${r.sec}"><span class="wtg-ph">${img(r.img,r.alt,'96px')}</span><span><span class="wtg-pn"><b>${r.name}</b><em class="r${r.r[m]}">${r.r[m]===3?'Best':'Good'}</em></span><small>${wtgNote(r,m)}</small></span></a></li>`).join('')}</ul></div>`;
  };
@@ -554,7 +554,7 @@ function tfBuild(){
  tfD.innerHTML=`<div class="tf-top"><p class="tf-brand"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><b>Trip Finder</b><span id="tfStep"></span></p>`+
   `<button type="button" class="tf-x" data-tfx aria-label="Close the trip finder"><svg class="ic"><use href="#i-x"/></svg></button><div class="tf-bar" aria-hidden="true"><i id="tfBar"></i></div></div>`+
   `<div class="tf-body" id="tfBody"></div>`+
-  `<div class="tf-foot" id="tfFoot"><button type="button" class="tf-back" data-tfback><svg class="ic" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-next"/></svg>Back</button>`+
+  `<div class="tf-foot" id="tfFoot"><button type="button" class="tf-back" data-tfback><svg class="ic" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-next"/></svg><span data-gl="back">Back</span></button>`+
   `<p class="tf-hint" id="tfHint" aria-live="polite"></p><button type="button" class="btn gold tf-next" data-tfnext>Continue<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>`;
  document.body.appendChild(tfD);
  tfD.addEventListener('click',tfClick);
@@ -756,5 +756,55 @@ if(mf){
  document.addEventListener('click',e=>{const t=e.target.closest('[data-mtgo]');if(!t)return;e.preventDefault();M.type=t.dataset.mtgo;sync();upd();$('#event-planner').scrollIntoView()});
  const tq=(params.get('type')||'').replace(/[^a-z]/g,''),tb=tq&&$(`.mt-o[data-k="${tq}"]`);if(tb)M.type=tb.dataset.v;
  sync();upd(true);
+}
+/* ---------- Languages: the site is written in English. Other languages use Google's automatic translation, which is loaded only
+   once a visitor chooses one (and on the pages they open after that, while the choice stands). Our own menu replaces Google's
+   bar and pop-ups, so the design stays the same. Choosing English clears the choice and shows the original text again. ---------- */
+const LANGS=[['en','English','EN'],['fr','Français','FR'],['de','Deutsch','DE'],['nl','Nederlands','NL'],['es','Español','ES'],['it','Italiano','IT'],['pt','Português','PT'],['zh-CN','中文','中文'],['ja','日本語','日本']];
+const lngB=$('#lngB'),lngP=$('#lngP');
+/* Short labels that machine translation gets wrong on their own ("Home" as a house, "Packages" as parcels, "May" as "can",
+   "Back" as a person's back). Elements marked data-gl="key" show these instead and are left alone by Google; month names come
+   from the browser itself (m = short, mn = one letter, ml = full). */
+const GL={home:{fr:'Accueil',de:'Startseite',nl:'Home',es:'Inicio',it:'Home',pt:'In\u00edcio','zh-CN':'\u9996\u9875',ja:'\u30db\u30fc\u30e0'},
+ packages:{fr:'Forfaits',de:'Reisepakete',nl:'Reizen',es:'Paquetes',it:'Pacchetti',pt:'Pacotes','zh-CN':'\u65c5\u6e38\u5957\u9910',ja:'\u30c4\u30a2\u30fc'},
+ back:{fr:'Retour',de:'Zur\u00fcck',nl:'Terug',es:'Atr\u00e1s',it:'Indietro',pt:'Voltar','zh-CN':'\u8fd4\u56de',ja:'\u623b\u308b'}};
+const glText=(k,l)=>{const mm=k.match(/^m([nl]?)(\d+)$/);
+ if(mm){try{return new Intl.DateTimeFormat(l,{month:mm[1]==='n'?'narrow':mm[1]==='l'?'long':'short'}).format(new Date(2026,+mm[2],15))}catch(_){return ''}}
+ return (GL[k]||{})[l]||''};
+if(lngB&&lngP){
+ const known=c=>LANGS.some(l=>l[0]===c);
+ const fromCookie=()=>{const m=document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);const c=m?decodeURIComponent(m[1]):'en';return known(c)?c:'en'};
+ let cur=fromCookie(),tmo=0;
+ const doms=()=>{const h=location.hostname,p=h.split('.');return ['',h,'.'+h].concat(p.length>2?['.'+p.slice(-2).join('.')]:[])};
+ const cookie=v=>doms().forEach(d=>{document.cookie=`googtrans=${v?'/en/'+v:''};path=/${d?';domain='+d:''}${v?';max-age=31536000':';expires=Thu, 01 Jan 1970 00:00:00 GMT'}`});
+ lngP.innerHTML=`<p class="lngh">Language</p><ul>${LANGS.map(([c,n,s])=>`<li><button type="button" data-lang="${c}" lang="${c}"><span>${n}</span><small>${s}</small></button></li>`).join('')}</ul>`+
+  `<p class="lngn" id="lngN">Translated automatically by Google. English is the original.</p>`;
+ const glApply=root=>{if(cur==='en')return;(root||document).querySelectorAll('[data-gl]').forEach(e=>{const t=glText(e.dataset.gl,cur);if(!t)return;
+   if(!e.hasAttribute('translate')){e.setAttribute('translate','no');e.classList.add('notranslate')}if(e.dataset.glo===undefined)e.dataset.glo=e.textContent;if(e.textContent!==t)e.textContent=t})};
+ let glT=0;const glWatch=new MutationObserver(()=>{if(!glT)glT=requestAnimationFrame(()=>{glT=0;glApply()})});
+ const glOn=()=>{glApply();glWatch.observe(document.body,{childList:true,subtree:true})};
+ const glOff=()=>{glWatch.disconnect();document.querySelectorAll('[data-glo]').forEach(e=>{e.textContent=e.dataset.glo;delete e.dataset.glo})};
+ const show=()=>{const L=LANGS.find(l=>l[0]===cur);lngB.querySelector('span').textContent=L[2];lngB.setAttribute('aria-label',`Language: ${L[1]}. Choose a language`);
+  lngP.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-current',b.dataset.lang===cur?'true':'false'))};
+ const open=o=>{lngP.hidden=!o;lngB.setAttribute('aria-expanded',o);if(o){const c=lngP.querySelector('[aria-current="true"]');if(c)c.focus()}};
+ const done=()=>{clearTimeout(tmo);lngB.classList.remove('busy')};
+ const fail=()=>{done();cookie('');cur='en';show();glOff();$('#lngN').textContent='The translation could not load just now. Your browser can also translate this page from its menu.';open(true)};
+ const combo=(c,tries=0)=>{const s=$('.goog-te-combo');if(s){if(s.value!==c){s.value=c;s.dispatchEvent(new Event('change'))}return}if(tries<50)setTimeout(()=>combo(c,tries+1),100)};
+ window.gtInit=()=>{let el=$('#gtEl');if(!el){el=document.createElement('div');el.id='gtEl';el.className='notranslate';document.body.appendChild(el)}
+  try{new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:LANGS.slice(1).map(l=>l[0]).join(','),autoDisplay:false},'gtEl');combo(cur)}catch(_){fail()}};
+ const load=()=>{lngB.classList.add('busy');clearTimeout(tmo);tmo=setTimeout(()=>{if(!document.documentElement.classList.contains('translated-ltr'))fail()},15000);
+  if(window.google&&google.translate&&google.translate.TranslateElement){combo(cur);return}
+  if($('#gtJs'))return;
+  const s=document.createElement('script');s.id='gtJs';s.async=true;s.src='https://translate.googleapis.com/translate_a/element.js?cb=gtInit';s.onerror=fail;document.head.appendChild(s)};
+ new MutationObserver(()=>{if(document.documentElement.classList.contains('translated-ltr'))done()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ lngB.addEventListener('click',()=>open(lngP.hidden));
+ lngP.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const c=b.dataset.lang;open(false);lngB.focus();
+  if(c===cur)return;
+  if(c==='en'){cookie('');location.reload();return}
+  cur=c;cookie(c);show();glOn();$('#lngN').textContent='Translated automatically by Google. English is the original.';load()});
+ document.addEventListener('click',e=>{if(!lngP.hidden&&!e.target.closest('#lng'))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lngP.hidden){open(false);lngB.focus()}});
+ lngP.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const bs=[...lngP.querySelectorAll('[data-lang]')],i=bs.indexOf(document.activeElement);bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus()});
+ show();if(cur!=='en'){glOn();load()}
 }
 })();

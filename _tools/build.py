@@ -92,11 +92,13 @@ def photo(slug, alt, sizes='100vw', cls='', eager=''):
     load = ' fetchpriority="high" decoding="async"' if eager else ' loading="lazy" decoding="async"'
     return f'<img{c} src="{src}"{srcset} alt="{alt}" width="{w}" height="{h}"{load} onerror="imgFail(this)">'
 
+GL_LABEL = {'home': '<span data-gl="home">Home</span>', 'packages': '<span data-gl="packages">Packages</span>', 'mice': '<span translate="no">MICE</span>'}   # see the language menu in js/app.js
+
 def nav_html(active, mobile=False):
     items = []
     for key, href, label in NAV:
         cur = ' aria-current="page"' if key == active else ''
-        link = f'<a href="{href}"{cur}>{label}</a>'
+        link = f'<a href="{href}"{cur}>{GL_LABEL.get(key, label)}</a>'
         if not mobile and key in NAV_MENUS:
             link = f'<div class="nd">{link}{menu_html(NAV_MENUS[key])}</div>'
         items.append(link)
@@ -173,7 +175,7 @@ def seasons_table(rows):
     """The When to Go calendar as a real table (readable without JavaScript); js/app.js adds the month picker and spotlight."""
     lab = {3: 'Best', 2: 'Good', 1: 'Possible'}
     head = '<tr><th scope="col" class="wtg-pl"><span class="sr">Place</span></th>' + ''.join(
-        f'<th scope="col" data-m="{i}"><abbr title="{m}"><span class="l">{m[:3]}</span><span class="s">{m[0]}</span></abbr></th>' for i, m in enumerate(MONTHS)) + '</tr>'
+        f'<th scope="col" data-m="{i}"><abbr title="{m}"><span class="l" data-gl="m{i}">{m[:3]}</span><span class="s" data-gl="mn{i}">{m[0]}</span></abbr></th>' for i, m in enumerate(MONTHS)) + '</tr>'
     groups, body, ri = [], '', 0
     for r in rows:
         if not groups or groups[-1][0] != r['group']: groups.append((r['group'], []))

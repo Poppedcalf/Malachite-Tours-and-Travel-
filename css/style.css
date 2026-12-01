@@ -1600,7 +1600,7 @@ dialog.tf::backdrop{background:rgba(0,30,29,.4)}
 @media(min-width:1000px){.wtg-body{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:44px}}
 .wtg-sp{animation:tfin .45s var(--ease) both}
 .wtg-mo{margin:0;display:flex;align-items:center;gap:10px;font:600 .76rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
-.wtg-mo span{padding:2px 9px;border-radius:20px;background:rgba(242,140,40,.16);letter-spacing:.04em;text-transform:none}
+.wtg-mo .now{padding:2px 9px;border-radius:20px;background:rgba(242,140,40,.16);font-style:normal;letter-spacing:.04em;text-transform:none}
 .wtg-sp h3{margin:6px 0 0;font:500 var(--fs-h3)/1.1 var(--serif);color:var(--mal)}
 .wtg-cl{margin-top:14px;display:grid;gap:6px;font-size:.93rem;line-height:1.5;color:rgba(26,26,26,.78)}
 .wtg-cl p{margin:0;display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px}
@@ -1668,3 +1668,38 @@ dialog.tf::backdrop{background:rgba(0,30,29,.4)}
 .tf-when .ic{width:18px;height:18px;color:var(--gold2)}
 .tf-alt .tf-when{margin-top:6px;font-size:.84rem}
 @media(prefers-reduced-motion:reduce){.wtg-sp,.wtg-pk li,.wtg.go .wtg-t td{animation:none}.wtg-t td,.wtg-ms button,.wtg-pk a{transition:none}}
+
+/* ---------- Language menu (1 December 2026). Google's automatic translation is used for other languages; its own bar,
+   pop-ups and highlights are kept out of sight so the site looks the same in every language. ---------- */
+.lng{position:relative}
+html:not(.js) .lng{display:none}
+.lngb{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 13px 0 11px;border:1px solid rgba(255,255,255,.4);border-radius:40px;background:rgba(255,255,255,.06);color:#fff;font:600 .78rem var(--sans);letter-spacing:.08em;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.lngb:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.7)}
+.lngb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lngb .ic{width:18px;height:18px}
+header.top.sm .lngb,header.top:has(#menu.open) .lngb{border-color:rgba(0,75,73,.28);background:transparent;color:var(--mal)}
+header.top.sm .lngb:hover,header.top:has(#menu.open) .lngb:hover{background:rgba(0,75,73,.06);border-color:rgba(0,75,73,.5)}
+.lngb.busy .ic{animation:lngspin 1.2s linear infinite}
+@keyframes lngspin{to{transform:rotate(360deg)}}
+.lngp{position:absolute;right:0;top:calc(100% + 12px);z-index:70;width:258px;padding:8px;background:rgba(0,32,31,.6);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);box-shadow:0 16px 36px rgba(0,0,0,.18);animation:lngin .22s var(--ease)}
+.lngp[hidden]{display:none}
+@keyframes lngin{from{opacity:0;transform:translateY(6px)}}
+header.top.sm .lngp,header.top:has(#menu.open) .lngp{background:rgba(252,251,247,.96);color:var(--ink);border-color:rgba(0,75,73,.12);box-shadow:0 12px 28px rgba(0,32,31,.1)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.lngp{background:rgba(0,32,31,.9)}}
+.lngh{margin:4px 10px 6px;font:600 .64rem var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.lngp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.lngp button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:9px 10px;border:0;border-radius:3px;background:none;color:inherit;font:500 .9rem var(--sans);text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.lngp button small{font-size:.62rem;letter-spacing:.1em;opacity:.55}
+.lngp button:hover,.lngp button:focus-visible{background:rgba(255,255,255,.12);outline:none}
+header.top.sm .lngp button:hover,header.top.sm .lngp button:focus-visible,header.top:has(#menu.open) .lngp button:hover{background:rgba(0,75,73,.07)}
+.lngp button[aria-current="true"]{color:var(--gold)}
+header.top.sm .lngp button[aria-current="true"],header.top:has(#menu.open) .lngp button[aria-current="true"]{color:var(--gold2)}
+.lngp button[aria-current="true"] small{opacity:1}
+.lngn{margin:8px 10px 4px;font-size:.72rem;line-height:1.45;opacity:.7}
+@media(max-width:600px){.lngb{height:44px;padding:0 10px}.lngp{position:fixed;left:12px;right:12px;top:calc(var(--lh) + 8px);width:auto}}
+@media(max-width:360px){.lngb span{display:none}.lngb{width:44px;justify-content:center;padding:0}}
+/* Google's own translation bar, pop-ups and highlights: hidden (the menu above replaces them) */
+body{top:0!important}
+body>.skiptranslate,#gtEl,#goog-gt-tt,.goog-te-banner-frame,.goog-te-balloon-frame,.goog-tooltip{display:none!important}
+.goog-text-highlight,[class*="VIpgJd-yAWNEb-VIpgJd-fmcmS"]{background:none!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.lngb.busy .ic,.lngp{animation:none}}
