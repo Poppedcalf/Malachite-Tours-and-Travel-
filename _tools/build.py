@@ -164,6 +164,30 @@ def _data_js():
 def _jsstr(s):
     return s.replace("\\'", "'")
 
+def load_seasons():
+    m = re.search(r'const SEASONS=(\[.*?\]);\n', _data_js(), re.S)
+    return json.loads(m.group(1)) if m else []
+
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+def seasons_table(rows):
+    """The When to Go calendar as a real table (readable without JavaScript); js/app.js adds the month picker and spotlight."""
+    lab = {3: 'Best', 2: 'Good', 1: 'Possible'}
+    head = '<tr><th scope="col" class="wtg-pl"><span class="sr">Place</span></th>' + ''.join(
+        f'<th scope="col" data-m="{i}"><abbr title="{m}"><span class="l">{m[:3]}</span><span class="s">{m[0]}</span></abbr></th>' for i, m in enumerate(MONTHS)) + '</tr>'
+    groups, body, ri = [], '', 0
+    for r in rows:
+        if not groups or groups[-1][0] != r['group']: groups.append((r['group'], []))
+        groups[-1][1].append(r)
+    for g, rs in groups:
+        body += f'<tbody><tr class="wtg-g"><th colspan="13" scope="rowgroup">{g}</th></tr>'
+        for r in rs:
+            cells = ''.join(f'<td class="r{v}" data-m="{i}" style="--c:{i};--r:{ri}"><span class="sr">{MONTHS[i]}: {lab[v]}</span></td>' for i, v in enumerate(r['r']))
+            body += f'<tr data-row="{r["id"]}"><th scope="row"><a href="#{r["sec"]}">{r["name"]}</a></th>{cells}</tr>'
+            ri += 1
+        body += '</tbody>'
+    return (f'<table class="wtg-t"><caption class="sr">The best months to visit each place: Best, Good or Possible</caption>'
+            f'<thead>{head}</thead>{body}</table>')
+
 def load_pk():
     m = re.search(r'const PK=(\[.*?\]);\n', _data_js(), re.S)
     return json.loads(m.group(1))
@@ -274,6 +298,8 @@ def prerender(body, out):
                 t["image"] = BASE + (f'images/{p["img"]}-{ws[-1]}.jpg' if ws else f'images/{p["img"]}.jpg')
             items.append({"@type": "ListItem", "position": i, "item": t})
         extra_ld += ld({"@context": "https://schema.org", "@type": "ItemList", "name": "Malachite Travel & Tours packages", "itemListElement": items})
+    if '<!--WHEN-TO-GO-->' in body:
+        body = body.replace('<!--WHEN-TO-GO-->', seasons_table(load_seasons()))
     if '<ul class="tl2" id="tailorList"></ul>' in body:
         body = body.replace('<ul class="tl2" id="tailorList"></ul>', '<ul class="tl2" id="tailorList">' + ''.join(
             f'<li><b>{t["t"]}</b><p>{t["d"]}</p><div class="acts2"><a class="lnk dk" data-ask="{t["id"]}" data-ch="wa" target="_blank" rel="noopener">Ask on WhatsApp</a><a class="lnk dk" data-ask="{t["id"]}" data-ch="em">Email us</a></div></li>'

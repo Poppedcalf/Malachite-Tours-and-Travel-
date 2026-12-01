@@ -405,6 +405,58 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pcm');if(!b)ret
 /* ---------- photo tiles: the description is hidden behind "Read more" so it does not cover the picture ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)return;e.preventDefault();const t=b.closest('.mt');if(!t)return;
  const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?(b.dataset.less||'Show less'):(b.dataset.more||'Read more')});
+/* ---------- When to go: the month calendar on Destinations, "Where to go in <month>" on the homepage, and the best time
+   shown in the Trip Finder. All from SEASONS and CLIMATE in js/data.js. ---------- */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WCN={zimbabwe:'Zimbabwe','south-africa':'South Africa',botswana:'Botswana',tanzania:'Tanzania',kenya:'Kenya',uganda:'Uganda'};
+const wtgNote=(r,m)=>{for(const [a,b,t] of r.n)if(a<=b?(m>=a&&m<=b):(m>=a||m<=b))return t;return ''};
+const wtgWhere=r=>r.id==='beaches'?'Tanzania and Kenya':WCN[r.sec];
+const wtgBest=r=>{const on=r.r.map(x=>x===3);if(on.filter(Boolean).length>=10)return 'all year';const runs=[];
+ for(let i=0;i<12;i++)if(on[i]&&!on[(i+11)%12]){let j=i;while(on[(j+1)%12]&&(j+1)%12!==i)j=(j+1)%12;runs.push([i,j])}
+ return andList(runs.map(([a,b])=>a===b?MON[a]:`${MON[a]} to ${MON[b]}`))};
+const wtgPicks=(m,n)=>{const rank=r=>r.r[m]*10+(r.star.includes(m)?5:0),per={},out=[];
+ for(const r of SEASONS.filter(r=>r.r[m]>=2).sort((a,b)=>rank(b)-rank(a)||SEASONS.indexOf(a)-SEASONS.indexOf(b))){
+  if((per[r.group]||0)>=2)continue;out.push(r);per[r.group]=(per[r.group]||0)+1;if(out.length===n)break}
+ return out};
+const wtgFor=id=>typeof SEASONS!=='undefined'&&SEASONS.find(r=>r.pk.includes(id));
+const wtg=$('#wtg');
+if(wtg&&typeof SEASONS!=='undefined'){
+ $$('[data-wtgjs]').forEach(x=>x.hidden=false);
+ const ms=$('#wtgMs'),spot=$('#wtgSpot'),play=$('#wtgPlay'),now=new Date().getMonth(),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ms.innerHTML=MON.map((x,i)=>`<button type="button" data-m="${i}" aria-pressed="false" aria-label="${x}${i===now?', this month':''}">${x.slice(0,3)}${i===now?'<i aria-hidden="true">Now</i>':''}</button>`).join('');
+ let cur=-1,timer=0;
+ const set=m=>{if(m===cur)return;const first=cur<0;cur=m;wtg.dataset.m=m;
+  ms.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
+  const pb=ms.querySelector(`[data-m="${m}"]`);if(ms.scrollWidth>ms.clientWidth+2)ms.scrollTo({left:pb.offsetLeft-(ms.clientWidth-pb.offsetWidth)/2,behavior:first||calm?'auto':'smooth'});
+  wtg.querySelectorAll('.wtg-t [data-m]').forEach(c=>c.classList.toggle('on',+c.dataset.m===m));
+  const picks=wtgPicks(m,4);
+  wtg.querySelectorAll('.wtg-t tr[data-row]').forEach(tr=>tr.classList.toggle('wtg-hl',picks.some(p=>p.id===tr.dataset.row)));
+  spot.innerHTML=`<div class="wtg-sp"><p class="wtg-mo">${MON[m]}${m===now?'<span>This month</span>':''}</p><h3>Where to go in ${MON[m]}</h3>`+
+   `<div class="wtg-cl"><p><b>Southern Africa</b>${CLIMATE.south[m]}</p><p><b>East Africa</b>${CLIMATE.east[m]}</p></div>`+
+   `<ul class="wtg-pk">${picks.map((r,i)=>`<li style="--i:${i}"><a href="#${r.sec}"><span class="wtg-ph">${img(r.img,r.alt,'96px')}</span><span><span class="wtg-pn"><b>${r.name}</b><em class="r${r.r[m]}">${r.r[m]===3?'Best':'Good'}</em></span><small>${wtgNote(r,m)}</small></span></a></li>`).join('')}</ul></div>`;
+ };
+ const stop=()=>{if(!timer)return;clearInterval(timer);timer=0;play.setAttribute('aria-pressed','false');play.querySelector('span').textContent='Play the year';play.querySelector('use').setAttribute('href','#i-play')};
+ const pick=m=>{stop();set(m)};
+ ms.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)pick(+b.dataset.m)});
+ ms.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const m=(cur+(e.key==='ArrowRight'?1:11))%12;pick(m);ms.querySelector(`[data-m="${m}"]`).focus()});
+ wtg.querySelector('.wtg-t').addEventListener('click',e=>{const c=e.target.closest('th[data-m],td[data-m]');if(c)pick(+c.dataset.m)});
+ play.hidden=calm;
+ play.addEventListener('click',()=>{if(timer){stop();return}
+  play.setAttribute('aria-pressed','true');play.querySelector('span').textContent='Pause';play.querySelector('use').setAttribute('href','#i-pause');
+  let k=0;set((cur+1)%12);timer=setInterval(()=>{set((cur+1)%12);if(++k>=11)stop()},1400)});
+ const q=Number(params.get('m'));set(q>=1&&q<=12?q-1:now);
+ if('IntersectionObserver'in window&&!calm){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){wtg.classList.add('go');io.disconnect()}},{threshold:.15});io.observe(wtg)}
+ else wtg.classList.add('go');
+ if(location.hash==='#when-to-go'&&params.has('m'))setTimeout(()=>$('#when-to-go').scrollIntoView(),60);
+}
+const wh=$('#wtgHome');
+if(wh&&typeof SEASONS!=='undefined'){
+ const m=new Date().getMonth(),link=`destinations.html?m=${m+1}#when-to-go`;
+ $('#wtgEye').textContent='When to go';$('#wtgH').textContent=`Where to Go in ${MON[m]}`;
+ $('#wtgL').textContent=`Three places at their best this month. Every month is good somewhere: see the whole year in our calendar.`;
+ wh.innerHTML=wtgPicks(m,3).map((r,i)=>`<a class="xt rv" href="${link}" style="--d:${i*.1}s">${img(r.img,r.alt,'(min-width:900px) 33vw, 100vw')}<span class="xtb"><em>${wtgWhere(r)}</em><b>${r.name}</b><small>${wtgNote(r,m)}</small></span></a>`).join('');
+ $('#wtgAll').href=link;watchRv($$('#wtgHome .rv'));
+}
 /* ---------- Trip Finder ("Help me choose"): four quick questions, then the three Malachite journeys that fit best.
    Opens from any [data-finder] button or link, and from a link ending in #trip-finder (answers can follow it, so a visitor
    can share their matches). Nothing is sent anywhere: answers stay in this browser tab until the visitor chooses WhatsApp,
@@ -563,16 +615,17 @@ function tfResults(){
  const msg=`Hello Malachite Travel & Tours,\n\nI used the Trip Finder on your website [Ref: ${ref}].\n\nTravelling: ${t.who}\nI would love: ${t.love}\nWhere: ${t.where}\nHow long: ${t.time}\n\nMy best match was ${best.title} (${best.dur}). I would also consider ${top[1].p.title} and ${top[2].p.title}.\n\nCould you help me plan it? I understand that no rate is confirmed until you send me a proposal.`;
  const note=tfNote(),isN=x=>/^Note:/.test(x);
  const why=(p,max)=>{const l=tfWhy(p,a),n=l.filter(isN);   // safety notes always show
-  return l.filter(x=>!isN(x)).slice(0,max-n.length).concat(n).map(x=>`<li${isN(x)?' class="note"':''}><svg class="ic" aria-hidden="true"><use href="#i-${isN(x)?'info':'check'}"/></svg><span>${isN(x)?x.slice(6):x}</span></li>`).join('')};
+  return l.filter(x=>!isN(x)).slice(0,max-n.length).concat(n).map(x=>`<li${isN(x)?' class="tf-note"':''}><svg class="ic" aria-hidden="true"><use href="#i-${isN(x)?'info':'check'}"/></svg><span>${isN(x)?x.slice(6):x}</span></li>`).join('')};
  const planA=(p,cls,txt)=>`<a class="${cls}" href="plan.html?j=${p.id}&amp;note=${encodeURIComponent(note)}#planner" data-tfplan="${p.id}">${txt}</a>`;
  const more=p=>`<a class="tf-more" href="packages.html#pk-${p.id}"${md?` data-open="${p.id}"`:''}>See the full itinerary</a>`;
  const chips=[t.who,...a.love.map(k=>tfLab(TF.love,k)),t.where,t.time].map(x=>`<span>${x}</span>`).join('');
+ const when=p=>{const r=wtgFor(p.id);return r?`<p class="tf-when"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Best time: ${wtgBest(r)}</p>`:''};
  const alt=x=>{const p=x.p;return `<article class="tf-alt"><div class="tf-ai">${img(p.img,p.alt,'150px')}</div><div class="tf-ab"><p class="tf-lab">${x.s>=top[0].s*.75?'Great fit':'Also worth a look'}</p>`+
-  `<h4>${p.title}</h4><p class="tf-m2">${catName(p.cat)} &middot; ${p.dur}</p><ul class="tf-why">${why(p,2)}</ul><div class="tf-acts">${planA(p,'lnk dk','Plan this trip')}${more(p)}</div></div></article>`};
+  `<h4>${p.title}</h4><p class="tf-m2">${catName(p.cat)} &middot; ${p.dur}</p>${when(p)}<ul class="tf-why">${why(p,2)}</ul><div class="tf-acts">${planA(p,'lnk dk','Plan this trip')}${more(p)}</div></div></article>`};
  $('#tfBody').innerHTML=`<div class="tf-step tf-res"><p class="tf-eye">Your matches</p><h2 id="tfQ" tabindex="-1">Journeys picked for you</h2>`+
   `<div class="tf-ans">${chips}<button type="button" class="tf-edit" data-tfgo="0">Change answers</button></div>`+
   `<article class="tf-best"><div class="tf-bi">${img(best.img,best.alt,'(min-width:900px) 540px, 100vw')}<span class="tf-badge">Best match</span></div><div class="tf-bb">`+
-  `<p class="tf-meta">${catName(best.cat)} <span aria-hidden="true">&middot;</span> ${best.dur}</p><h3>${best.title}</h3><p class="tf-route">${best.route.join(' &middot; ')}</p>`+
+  `<p class="tf-meta">${catName(best.cat)} <span aria-hidden="true">&middot;</span> ${best.dur}</p><h3>${best.title}</h3><p class="tf-route">${best.route.join(' &middot; ')}</p>${when(best)}`+
   `<p class="tf-wl">Why it suits you</p><ul class="tf-why">${why(best,4)}</ul>`+
   (pair?`<p class="tf-pair"><b>Have more time?</b> Pair it with ${pair.p.title} (${pair.p.dur}) for ${pair.total>=10?`a journey of about ${pair.total} nights`:'a longer journey'}. Our team joins them into one trip.</p>`:'')+
   `<div class="tf-acts">${planA(best,'btn gold','Plan this trip')}<a class="btn wa" href="${wa(msg)}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a></div><p class="tf-sm">${more(best)}</p></div></article>`+
