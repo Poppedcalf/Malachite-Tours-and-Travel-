@@ -80,7 +80,7 @@ const TESTIMONIALS=[
 {"q":"Professional travel company. Everything was well planned.","name":"Uttej Rao","src":"google","rating":5,"date":"","trip":"","url":""},
 {"q":"I enjoyed every moment with Malachite Travel and Tours and they are indeed professionals when it comes to tour services. My family and I had a good time and we would like to go again on a tour with the Malachite team","title":"their activities were of high standard","name":"Elmas J","src":"tripadvisor","rating":4,"date":"March 2024","trip":"","url":""},
 {"q":"","name":"francisca musembwa","src":"google","rating":5,"date":"","note":"star rating only, no written review: counted, not shown as a card"},
-{"video":"videos/review-mike-corey.mp4","poster":"images/review-mike-corey-poster.jpg","vertical":true,"src":"video","name":"Mike Corey","trip":"YouTube creator, Fearless & Far","url":"https://www.youtube.com/@fearlessandfar","label":"Fearless & Far on YouTube","home":false},
+{"video":"videos/review-mike-corey.mp4","poster":"images/review-mike-corey-poster.jpg","vertical":true,"src":"video","name":"Mike Corey","trip":"YouTube creator, Fearless & Far","url":"https://www.youtube.com/@fearlessandfar","label":"Fearless & Far on YouTube","anchor":"review-mike-corey","home":false},
 {"youtube":"tmhYQlIthV8","src":"video","name":"","title":"Australia Group, April 2022","url":"https://www.youtube.com/watch?v=tmhYQlIthV8","home":false},
 {"youtube":"8T-c5yGx0Co","src":"video","name":"","title":"Transfer Testimony","url":"https://www.youtube.com/watch?v=8T-c5yGx0Co","home":false},
 {"youtube":"vyBVQXFTorY","src":"video","name":"","title":"Sentimental and Birthday Trip","url":"https://www.youtube.com/watch?v=vyBVQXFTorY","home":false}

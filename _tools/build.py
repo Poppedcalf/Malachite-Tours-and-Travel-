@@ -185,7 +185,8 @@ def review_card(r, links):
     label = r.get('label') or SRC_NAME.get(src, 'Guest message')
     tag = f'<a class="tsrc {src}" href="{_esc(link)}" target="_blank" rel="noopener">{_esc(label)}</a>' if link else f'<span class="tsrc {src}">{_esc(label)}</span>'
     who = f'<b>{_esc(r["name"])}</b>' if r.get('name') else (f'<b>{_esc(r["title"])}</b>' if r.get('title') else ('<b>Guest video review</b>' if vid else ''))
-    return (f'<figure class="tcard rv{" tvc" if vid else ""}{" tfeat" if r.get("vertical") else ""}">{vid}{stars}{quote}<figcaption>{who}'
+    anchor = f' id="{_esc(r["anchor"])}"' if r.get('anchor') else ''
+    return (f'<figure class="tcard rv{" tvc" if vid else ""}{" tfeat" if r.get("vertical") else ""}"{anchor}>{vid}{stars}{quote}<figcaption>{who}'
             f'{f"<span>{meta}</span>" if meta else ""}{tag}</figcaption></figure>')
 
 def review_links_html(links):
@@ -258,9 +259,9 @@ def prerender(body, out):
         videos = [r for r in revs if r.get('youtube') or r.get('video')]
         grid = ''   # video reviews first, then written reviews
         if videos:
-            grid += ('<h3 class="tsh">Video Reviews</h3>' if written else '') + '<div class="tgrid">' + ''.join(review_card(r, links) for r in videos) + '</div>'
+            grid += '<div class="tsgrp" id="video-reviews">' + ('<h3 class="tsh">Video Reviews</h3>' if written else '') + '<div class="tgrid">' + ''.join(review_card(r, links) for r in videos) + '</div></div>'
         if written:
-            grid += ('<h3 class="tsh">Written Reviews</h3>' if videos else '') + '<div class="tgrid">' + ''.join(review_card(r, links) for r in written) + '</div>'
+            grid += '<div class="tsgrp" id="written-reviews">' + ('<h3 class="tsh">Written Reviews</h3>' if videos else '') + '<div class="tgrid">' + ''.join(review_card(r, links) for r in written) + '</div></div>'
         body = body.replace('<div class="tgrid" id="tsGrid"></div>', '<div id="tsGrid">' + grid + '</div>')
         body = body.replace('<!--REVIEW-LINKS-->', f'<p class="acts rvl rv">{"".join(lk)}</p>' if lk else '')
         pub = [f'<a class="lnk dk" href="{_esc(links[k])}" target="_blank" rel="noopener">{n}</a>' for k, n in (('googleWrite', 'Google'), ('tripadvisor', 'Tripadvisor')) if links.get(k)]

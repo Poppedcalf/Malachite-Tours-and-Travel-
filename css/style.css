@@ -1233,3 +1233,20 @@ h3,.pc-b h3,.gt h3,.sum h3,.jcard h3,.tl2 b,.tm li b,.cc b,.wy b,.sup b{font-siz
 #ready .fine{color:rgba(26,26,26,.68);font-size:.86rem}
 /* homepage featured cards: show the right-hand part of a wide photo (the houseboat with umbrellas) */
 .xp>img.op-r{object-position:75% 50%}
+
+/* ---------- Filming: The Grand Tour quote, culture card photo (1 December 2026) ---------- */
+.gtq{margin:22px 0 0;padding:4px 0 2px 22px;border-left:3px solid var(--gold)}
+.gtq blockquote{margin:0}
+.gtq p{font:italic 500 clamp(1.25rem,1.8vw,1.5rem)/1.45 var(--serif);color:#fff}
+.gtq figcaption{margin-top:10px;padding:0;font-size:.88rem;letter-spacing:.02em;color:rgba(255,255,255,.75)}
+.gtq cite{font-style:italic}
+.crl{display:flex;flex-wrap:wrap;gap:8px 10px}
+.cul2{grid-template-columns:1fr!important}
+.cul2>.culp{display:grid;gap:0;padding:0;overflow:hidden}
+.cul2>.culp img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--for)}
+.cul2>.culp>div{padding:20px 22px}
+@media(min-width:760px){.cul2>.culp{grid-template-columns:340px 1fr;align-items:center}.cul2>.culp img{height:100%;aspect-ratio:auto;min-height:230px}}
+/* Testimonials: a review opened from a link elsewhere is outlined */
+.tcard:target{box-shadow:0 0 0 3px var(--gold)}
+/* pages with an "On this page" bar: the sticky trip summary sits below the bar */
+@media(min-width:960px){body:has(.subnav) .sum{top:140px}}
