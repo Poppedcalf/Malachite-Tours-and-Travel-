@@ -25,8 +25,8 @@ Resized to 1920 px at most; camera details and GPS location removed.
 | `traditional-seeds-display.jpg` | 1920x864 | Box of traditional maize, gourds and seeds | IMG_20231202_133742.jpg |
 | `leopard-feeding.jpg` | 1920x1280 | Leopard feeding on an impala (graphic) | Leopards feeding on impala.JPG |
 | `hartebeest-golden-grass.jpg` | 1920x1081 | Hartebeest in golden grass | Lichensteins Hartbeest.jpg |
-| `wild-dogs-pack.jpg` | 799x494 | Pack of wild dogs: may come from another website (no camera details); check before use | Painted Wild Dogs.jpg |
 | `victoria-falls-main-falls.jpg` | 1920x864 | Main Falls from the rainforest (a hand shows bottom right: crop before use) | Victoria Falls.jpg |
+| `gonarezhou-graphic.jpg` | 1000x665 | Gonarezhou graphic with the park name written across it: better for social media than the website | IMG-20261130-WA0014.jpg |
 
 ## Previously on the website, no longer used
 Moved out of `images/` on 1 December 2026 when new photos took their places (largest size kept). Several were only in the old photo galleries, which no page shows any more.
