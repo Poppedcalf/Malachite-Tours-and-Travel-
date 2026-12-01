@@ -223,9 +223,10 @@ if(hasPlanner){
   const st=e.target.closest('[data-st]');if(st){const i=$('#'+st.dataset.st),r=CONFIG.limits[FIELD[i.id]];i.value=Math.min(r[1],Math.max(r[0],(Number(i.value)||r[0])+ +st.dataset.d));touch()}
   if(e.target.closest('[data-go]'))$('#est').scrollIntoView()});
  renderOpts();update();
- /* deep links from other pages: plan.html?j=<journey id>&don=<kids|vulture> */
+ /* deep links from other pages: plan.html?j=<journey id>&don=<kids|vulture>&note=<text for the notes box> */
  const j=params.get('j');if(j&&PK.some(p=>p.id===j)){jr.value=j;renderOpts();touch()}
  const dn=params.get('don');if(dn&&$(`input[name=don][value=${dn}]`)){$(`input[name=don][value=${dn}]`).checked=true;touch()}
+ const nq=params.get('note');if(nq&&!$('#nt').value.trim()){$('#nt').value=nq.slice(0,500);touch()}   // from the Trip Finder
 }
 
 /* ---------- homepage quick enquiry: builds a ready-written WhatsApp / email message, nothing is sent until the visitor sends it ---------- */
@@ -404,4 +405,218 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pcm');if(!b)ret
 /* ---------- photo tiles: the description is hidden behind "Read more" so it does not cover the picture ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)return;e.preventDefault();const t=b.closest('.mt');if(!t)return;
  const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?(b.dataset.less||'Show less'):(b.dataset.more||'Read more')});
+/* ---------- Trip Finder ("Help me choose"): four quick questions, then the three Malachite journeys that fit best.
+   Opens from any [data-finder] button or link, and from a link ending in #trip-finder (answers can follow it, so a visitor
+   can share their matches). Nothing is sent anywhere: answers stay in this browser tab until the visitor chooses WhatsApp,
+   email or the trip planner. To change the questions, scores or wording, edit the tables just below. ---------- */
+const TF={
+ who:[['couple','As a couple','Honeymoons, anniversaries and time for two'],['family','With family','Children, parents and grandparents'],
+  ['friends','With friends','A group sharing the adventure'],['solo','On my own','Guided, with every detail arranged'],
+  ['school','A school or college group','Educational tours for students'],['business','A business group or event','Meetings, incentives and conferences']],
+ love:[['wild','Big game and safari','lions-golden-grass'],['falls','Victoria Falls and adrenaline','falls-helicopter'],['water','Life on the water','zambezi-canoe'],
+  ['cult','Culture and history','great-zimbabwe-aerial'],['beach','Beaches and islands','zanzibar-dhows-beach'],['prim','Gorillas and chimpanzees','gorilla-young-leaves'],
+  ['scen','Mountains and scenic drives','chilojo-cliffs'],['mem','Going back to places I know','donkey-cart-ride']],
+ where:[['zim','Zimbabwe','Victoria Falls, Lake Kariba, Mana Pools, Great Zimbabwe','zimbabwe'],['south','South Africa and Botswana','Cape Town, Kruger, the Okavango Delta, Chobe','southern'],
+  ['east','East Africa','Tanzania, Kenya and Uganda','east'],['any','Surprise me','Anywhere Malachite travels','all']],
+ time:[['short','Up to 5 nights','A short escape',4],['week','About a week','6 to 9 nights',7],['long','10 nights or more','The grand journey',12],['any','Not sure yet','We will suggest the right length',0]]
+};
+const TFQ=[['Who is travelling?','Answer four quick questions and we will show you the Malachite journeys that suit you best.'],
+ ['What would make this trip unforgettable?','Choose up to three.'],['Where are you dreaming of?','Choose a region, or let us surprise you.'],['How long would you like to travel?','A rough idea is enough.']];
+/* how strongly each journey delivers each interest (0 to 3) */
+const TFW={tt:{wild:2,falls:3,water:1,scen:1},hb:{wild:2,water:3,scen:1,beach:1},lz:{wild:3,water:3,falls:1},fc:{wild:2,falls:2,water:1,cult:2,scen:2,mem:1},
+ hist:{cult:3,mem:1},mc:{cult:3},pt:{wild:2,scen:3,falls:1,cult:1},sj:{mem:3,cult:1},st:{cult:2},ct:{scen:2,cult:2,beach:1},mp:{scen:3,falls:2},
+ li:{wild:3,cult:2},dbn:{beach:3},gp:{cult:3},bw:{wild:3,water:2},tz:{wild:3,beach:3,cult:1},ke:{wild:3,beach:3,cult:2},ug:{prim:3,wild:2,scen:2,cult:1}};
+/* who each journey suits especially well (plus) or rarely suits (minus) */
+const TFP={couple:{hb:3,tz:3,ke:2,ct:2,bw:2,lz:1,tt:1,fc:1,mp:1,st:-9},family:{dbn:3,hb:2,ct:2,li:2,tt:1,gp:1,tz:1,bw:1,mp:1,ug:-2,pt:-1,lz:-1,st:-9},
+ friends:{tt:3,hb:2,mp:2,lz:2,ct:1,ke:1,tz:1,fc:1,st:-9},solo:{ug:1,ke:1,tz:1,tt:1,mc:1,hist:1,ct:1,fc:1,st:-9},school:{st:9,hist:3,gp:3,ct:1,li:1,mc:1,sj:-6}};
+/* why a journey fits each interest, in Malachite's own words from the packages */
+const TFR={
+ tt:{wild:'Hundreds of elephants along the Chobe River at golden hour',falls:'A helicopter flight over Victoria Falls, white-water rafting and Devil’s Pool',water:'A sunset cruise on the Zambezi',scen:'Three countries in one journey: Zimbabwe, Botswana and Zambia'},
+ hb:{wild:'Elephants, buffalo, hippos and lions on the shoreline, and now rhinos and wild dogs',water:'Your own floating hotel on Lake Kariba, with sunset drinks on deck',scen:'Views of the Matusadona Mountain Range',beach:'Island camping and starry nights on the water'},
+ lz:{wild:'Walk with elephants in Mana Pools and watch lions in Matusadona',water:'Canoe with hippos, then float on Lake Kariba on a houseboat',falls:'Canoe and walking safaris, close to the wild'},
+ fc:{wild:'Mana Pools, Hwange and a full day in Chobe',falls:'Victoria Falls, the Sky Walk and a zipline',water:'Sunset on Lake Kariba from a luxury houseboat',cult:'800 years of history at Great Zimbabwe and the Khami Ruins',scen:'The misty mountains, tea estates and waterfalls of the Eastern Highlands',mem:'Every corner of Zimbabwe in one journey'},
+ hist:{cult:'Great Zimbabwe, the Khami Ruins and the Matobo Hills',mem:'City tours of Bulawayo and Harare, old and new'},
+ mc:{cult:'The BaTonga of Binga, the Gure dancers and the vaDoma people of Kanyemba'},
+ pt:{wild:'Elephant country beneath the red sandstone cliffs of Gonarezhou',scen:'Mountain hiking in Chimanimani and the remote Chizarira escarpment',falls:'Hiking through three wild national parks',cult:'Ancient rock art'},
+ sj:{mem:'Old homes, schools, farms and home towns, arranged around your memories',cult:'Family history and reunions, with a guide and transport arranged'},
+ st:{cult:'History, geography, science and conservation, learned on location'},
+ ct:{scen:'Table Mountain, Chapman’s Peak and Cape Point',cult:'Robben Island and the colourful streets of Bo-Kaap',beach:'Camps Bay sunsets and Stellenbosch wine tasting'},
+ mp:{scen:'The Panorama Route, God’s Window and the Blyde River Canyon',falls:'Zip-lining and river rafting'},
+ li:{wild:'Big Five game drives in Kruger National Park',cult:'Mapungubwe, the ancient Kingdom of Gold, and Venda and Pedi culture'},
+ dbn:{beach:'Beach days on Durban’s Golden Mile and uShaka Marine World'},
+ gp:{cult:'The Cradle of Humankind, the Apartheid Museum and Lesedi Cultural Village'},
+ bw:{wild:'Elephant herds and the famous Chobe sunset cruise',water:'Glide through the Okavango Delta in a mokoro canoe'},
+ tz:{wild:'The Great Migration in the Serengeti and the Big Five in Ngorongoro Crater',beach:'Zanzibar’s white sand, spice farms and Stone Town sunsets',cult:'Stone Town and the spice farms of Zanzibar'},
+ ke:{wild:'The Great Migration in the Maasai Mara',beach:'Powder-white Diani Beach and snorkelling',cult:'A Maasai village visit and Old Town Mombasa'},
+ ug:{prim:'Trek gorillas in Bwindi and track chimpanzees in Kibale',wild:'A hippo cruise in Queen Elizabeth National Park',scen:'The Rwenzori Mountains and Murchison Falls',cult:'Culture, dance and warm smiles'}};
+const TFT={couple:{hb:'Made for two: sunset drinks on deck and starry nights',tz:'Ends on the beaches of Zanzibar, a classic honeymoon finish',ke:'Safari, then the beach: a favourite for couples',ct:'Camps Bay sunsets and wine tasting in Stellenbosch',bw:'Quiet mokoro rides through the Delta'},
+ family:{dbn:'uShaka Marine World and the beaches are a hit with children',hb:'Room for the whole family on board, with fishing and game viewing from the deck',ct:'The cable car up Table Mountain is a family favourite',tt:'Something new every day, including an elephant and cheetah sanctuary',ug:'Note: gorilla trekking is open to ages 15 and over'},
+ friends:{tt:'Rafting, a helicopter flight and Devil’s Pool: made for a group of friends',hb:'Charter a whole houseboat for your group',mp:'Zip-lining and river rafting along the Panorama Route',lz:'Canoe and walking safaris to share around the fire'},
+ school:{st:'Planned around your group’s ages, subjects and budget',hist:'A living history lesson at Great Zimbabwe',gp:'The Cradle of Humankind brings science lessons to life'}};
+const TFI={couple:'<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+ family:'<circle cx="8" cy="5.5" r="2.5"/><path d="M4 21v-6.5a4 4 0 0 1 8 0V21"/><circle cx="17" cy="10" r="2"/><path d="M14 21v-4.2a3 3 0 0 1 6 0V21"/>',
+ friends:'<circle cx="12" cy="6.5" r="2.6"/><circle cx="5.2" cy="9" r="2.1"/><circle cx="18.8" cy="9" r="2.1"/><path d="M7.6 20.5v-3.7a4.4 4.4 0 0 1 8.8 0v3.7M1.8 20.5v-2.6a3.4 3.4 0 0 1 4.6-3.2M22.2 20.5v-2.6a3.4 3.4 0 0 0-4.6-3.2"/>',
+ solo:'<circle cx="11" cy="5.5" r="2.6"/><path d="M7 21v-6.8a4 4 0 0 1 8 0V21M18.5 9.5V21"/>',
+ school:'<path d="M2 9.5l10-5 10 5-10 5z"/><path d="M6 11.5v4.8c0 1.7 2.7 3.2 6 3.2s6-1.5 6-3.2v-4.8M22 9.5v6"/>',
+ business:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.2A2.2 2.2 0 0 1 11.2 3h1.6A2.2 2.2 0 0 1 15 5.2V7M3 13h18"/>'};
+const TFREG={zim:['Zimbabwe'],south:['South Africa','Botswana'],east:['Tanzania','Kenya','Uganda']};
+const tfNights=p=>{const m=/(\d+)\s*night/.exec(p.dur||'');return m?+m[1]:0};
+const tfBand=n=>!n?'':n<=5?'short':n<=9?'week':'long';
+const tfLab=(list,k)=>(list.find(x=>x[0]===k)||[,''])[1];
+const andList=xs=>xs.length<2?xs.join(''):xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1];
+const tfCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tfA={who:'',love:[],where:'',time:''},tfS=0,tfD=null,tfFrom=null,tfT=0;
+const tfOk=a=>a&&TF.who.some(x=>x[0]===a.who)&&a.who!=='business'&&Array.isArray(a.love)&&a.love.length>0&&a.love.length<4&&a.love.every(k=>TF.love.some(x=>x[0]===k))&&TF.where.some(x=>x[0]===a.where)&&TF.time.some(x=>x[0]===a.time);
+const tfSave=()=>{try{sessionStorage.setItem('malTF',JSON.stringify({a:tfA,s:tfS}))}catch(_){}};
+try{const o=JSON.parse(sessionStorage.getItem('malTF')||'null');if(o&&o.a&&Array.isArray(o.a.love)){tfA=o.a;tfS=Math.min(4,Math.max(0,o.s|0));if(tfS===4&&!tfOk(tfA))tfS=0}}catch(_){}
+
+function tfScore(p,a){
+ const w=TFW[p.id]||{};let s=0,hit=0;
+ a.love.forEach(k=>{const v=w[k]||0;s+=v*2;if(v>=2)hit++});
+ s+=hit*1.5;
+ if(a.where!=='any')s+=TFREG[a.where].includes(p.cat)?5:(a.where==='south'&&p.id==='tt')?2:-8;
+ const b=tfBand(tfNights(p));
+ if(a.time!=='any')s+=!b?1:b===a.time?2:(b==='week'||a.time==='week')?-1:-3;
+ return s+((TFP[a.who]||{})[p.id]||0);
+}
+function tfWhy(p,a){
+ const out=[],R=TFR[p.id]||{},W=TFW[p.id]||{};
+ a.love.filter(k=>R[k]&&W[k]).sort((x,y)=>W[y]-W[x]).slice(0,2).forEach(k=>out.push(R[k]));
+ const t=(TFT[a.who]||{})[p.id];if(t&&!out.includes(t))out.push(t);
+ if(a.time!=='any'){const b=tfBand(tfNights(p));if(!b)out.push('The length is planned around you');else if(b===a.time)out.push('Fits your time: '+p.dur)}
+ if(!out.length||out.every(x=>/^Note:|^Fits|^The length/.test(x)))out.unshift(p.hl[0]+', '+p.hl[1].charAt(0).toLowerCase()+p.hl[1].slice(1)+' and more');
+ return out;
+}
+function tfPair(best,all,a){
+ const n=tfNights(best);if(a.time!=='long'||!n||n>=10)return null;
+ const grp=Object.values(TFREG).find(v=>v.includes(best.cat))||[best.cat];
+ const c=all.find(x=>x.p!==best&&tfNights(x.p)&&grp.includes(x.p.cat));
+ return c?{p:c.p,total:n+tfNights(c.p)}:null;
+}
+const tfTexts=()=>({who:tfLab(TF.who,tfA.who),love:andList(tfA.love.map(k=>tfLab(TF.love,k).toLowerCase())),where:tfLab(TF.where,tfA.where),time:tfLab(TF.time,tfA.time)});
+const tfNote=()=>{const t=tfTexts();return `From the Trip Finder: travelling ${t.who.toLowerCase()}; would love ${t.love}; ${tfA.where==='any'?'open to any destination':t.where}; ${t.time.toLowerCase()}.`};
+const tfLink=()=>location.origin+location.pathname+'#trip-finder/'+[tfA.who,tfA.love.join('+'),tfA.where,tfA.time].join('/');
+
+function tfBuild(){
+ tfD=document.createElement('dialog');tfD.id='tf';tfD.className='tf';tfD.setAttribute('aria-labelledby','tfQ');
+ tfD.innerHTML=`<div class="tf-top"><p class="tf-brand"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><b>Trip Finder</b><span id="tfStep"></span></p>`+
+  `<button type="button" class="tf-x" data-tfx aria-label="Close the trip finder"><svg class="ic"><use href="#i-x"/></svg></button><div class="tf-bar" aria-hidden="true"><i id="tfBar"></i></div></div>`+
+  `<div class="tf-body" id="tfBody"></div>`+
+  `<div class="tf-foot" id="tfFoot"><button type="button" class="tf-back" data-tfback><svg class="ic" aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-next"/></svg>Back</button>`+
+  `<p class="tf-hint" id="tfHint" aria-live="polite"></p><button type="button" class="btn gold tf-next" data-tfnext>Continue<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>`;
+ document.body.appendChild(tfD);
+ tfD.addEventListener('click',tfClick);
+ tfD.addEventListener('close',()=>{clearTimeout(tfT);document.documentElement.classList.remove('tf-lock');
+  if(/^#trip-finder/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+  if(tfFrom&&document.contains(tfFrom))tfFrom.focus()});
+}
+function tfOpen(at){
+ if(!tfD)tfBuild();
+ tfS=at;tfRender();
+ if(!tfD.open){tfD.showModal();document.documentElement.classList.add('tf-lock')}
+ const h=$('#tfQ');if(h)h.focus({preventScroll:true});
+}
+const tfOn=k=>tfS===0?tfA.who===k:tfS===1?tfA.love.includes(k):tfS===2?tfA.where===k:tfA.time===k;
+const tfHas=s=>s===0?!!tfA.who&&tfA.who!=='business':s===1?tfA.love.length>0:s===2?!!tfA.where:!!tfA.time;
+function tfFoot(){
+ const f=$('#tfFoot'),n=$('[data-tfnext]',f),h=$('#tfHint');
+ f.hidden=tfS>3;if(tfS>3)return;
+ $('[data-tfback]',f).style.visibility=tfS?'visible':'hidden';
+ n.disabled=!tfHas(tfS);n.firstChild.textContent=tfS===3?'See my matches':'Continue';
+ h.textContent=tfS===1?(tfA.love.length?`${tfA.love.length} of 3 chosen`:'Choose up to three'):'';
+}
+function tfMark(){
+ $$('#tfBody .tf-o').forEach(b=>b.setAttribute('aria-pressed',tfOn(b.dataset.v)));
+ const g=$('#tfBody .tf-love');if(g)g.classList.toggle('full',tfA.love.length>=3);
+ tfFoot();tfSave();
+}
+function tfRender(){
+ const body=$('#tfBody');
+ $('#tfBar').style.width=[8,32,57,82,100][tfS]+'%';
+ $('#tfStep').textContent=tfS<4?`Step ${tfS+1} of 4`:'Your matches';
+ if(tfS>3){tfResults();tfFoot();return}
+ const o=(cls,k,inner,i)=>`<button type="button" class="tf-o ${cls}" data-v="${k}" aria-pressed="${tfOn(k)}" style="--i:${i}">${inner}<span class="tf-tick" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span></button>`;
+ const opts=tfS===0?TF.who.map(([k,t,d],i)=>o('tf-wh',k,`<span class="tf-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${TFI[k]}</svg></span><b>${t}</b><small>${d}</small>`,i))
+  :tfS===1?TF.love.map(([k,t,im],i)=>o('tf-ph',k,img(im,'','(min-width:900px) 240px, 50vw')+`<b>${t}</b>`,i))
+  :tfS===2?TF.where.map(([k,t,d,m],i)=>o('tf-map',k,`<img src="images/map-region-${m}.svg" alt="" width="800" height="859" loading="lazy" decoding="async"><b>${t}</b><small>${d}</small>`,i))
+  :TF.time.map(([k,t,d,n],i)=>o('tf-tm',k,`<span class="tf-nts" aria-hidden="true">${n?'<i></i>'.repeat(n):'<em>?</em>'}</span><b>${t}</b><small>${d}</small>`,i));
+ body.innerHTML=`<div class="tf-step"><p class="tf-eye">Question ${tfS+1}</p><h2 id="tfQ" tabindex="-1">${TFQ[tfS][0]}</h2><p class="tf-sub">${TFQ[tfS][1]}</p>`+
+  `<div class="tf-opts tf-${['who','love','where','time'][tfS]}${tfS===1&&tfA.love.length>=3?' full':''}" role="group" aria-labelledby="tfQ">${opts.join('')}</div></div>`;
+ body.scrollTop=0;tfFoot();tfSave();
+}
+function tfBiz(){
+ $('#tfBody').innerHTML=`<div class="tf-step tf-biz"><p class="tf-eye">Business groups and events</p><h2 id="tfQ" tabindex="-1">Planning a meeting, incentive trip or conference?</h2>`+
+  `<p class="tf-sub">Our MICE team plans meetings, incentive trips, conferences and events, from the venue and accommodation to transfers, activities and the gala dinner. Tell us about your event and we will send you a proposal.</p>`+
+  `<div class="tf-acts"><a class="btn gold" href="mice.html#mice-contact" data-tfmice>Tell us about your event</a><button type="button" class="btn ghost" data-tfgroup>Plan a group holiday instead</button></div></div>`;
+ $('[data-tfnext]').disabled=true;$('#tfHint').textContent='';$('#tfQ').focus({preventScroll:true});
+}
+function tfGo(n){
+ clearTimeout(tfT);
+ if(n===4&&!tfCalm()){tfS=4;$('#tfBar').style.width='100%';$('#tfFoot').hidden=true;
+  $('#tfBody').innerHTML=`<div class="tf-step tf-wait" role="status"><div class="tf-dots" aria-hidden="true"><i></i><i></i><i></i></div><p>Matching your answers to ${PK.length} Malachite journeys</p></div>`;
+  tfT=setTimeout(()=>{tfRender();const h=$('#tfQ');if(h)h.focus({preventScroll:true})},1100);return}
+ tfS=n;tfRender();const h=$('#tfQ');if(h)h.focus({preventScroll:true});
+}
+function tfResults(){
+ if(sent)newRef();
+ const a=tfA,all=PK.map((p,i)=>({p,s:tfScore(p,a)-i*.01})).sort((x,y)=>y.s-x.s),top=all.slice(0,3),best=top[0].p,pair=tfPair(best,all,a),t=tfTexts();
+ const msg=`Hello Malachite Travel & Tours,\n\nI used the Trip Finder on your website [Ref: ${ref}].\n\nTravelling: ${t.who}\nI would love: ${t.love}\nWhere: ${t.where}\nHow long: ${t.time}\n\nMy best match was ${best.title} (${best.dur}). I would also consider ${top[1].p.title} and ${top[2].p.title}.\n\nCould you help me plan it? I understand that no rate is confirmed until you send me a proposal.`;
+ const note=tfNote(),isN=x=>/^Note:/.test(x);
+ const why=(p,max)=>{const l=tfWhy(p,a),n=l.filter(isN);   // safety notes always show
+  return l.filter(x=>!isN(x)).slice(0,max-n.length).concat(n).map(x=>`<li${isN(x)?' class="note"':''}><svg class="ic" aria-hidden="true"><use href="#i-${isN(x)?'info':'check'}"/></svg><span>${isN(x)?x.slice(6):x}</span></li>`).join('')};
+ const planA=(p,cls,txt)=>`<a class="${cls}" href="plan.html?j=${p.id}&amp;note=${encodeURIComponent(note)}#planner" data-tfplan="${p.id}">${txt}</a>`;
+ const more=p=>`<a class="tf-more" href="packages.html#pk-${p.id}"${md?` data-open="${p.id}"`:''}>See the full itinerary</a>`;
+ const chips=[t.who,...a.love.map(k=>tfLab(TF.love,k)),t.where,t.time].map(x=>`<span>${x}</span>`).join('');
+ const alt=x=>{const p=x.p;return `<article class="tf-alt"><div class="tf-ai">${img(p.img,p.alt,'150px')}</div><div class="tf-ab"><p class="tf-lab">${x.s>=top[0].s*.75?'Great fit':'Also worth a look'}</p>`+
+  `<h4>${p.title}</h4><p class="tf-m2">${catName(p.cat)} &middot; ${p.dur}</p><ul class="tf-why">${why(p,2)}</ul><div class="tf-acts">${planA(p,'lnk dk','Plan this trip')}${more(p)}</div></div></article>`};
+ $('#tfBody').innerHTML=`<div class="tf-step tf-res"><p class="tf-eye">Your matches</p><h2 id="tfQ" tabindex="-1">Journeys picked for you</h2>`+
+  `<div class="tf-ans">${chips}<button type="button" class="tf-edit" data-tfgo="0">Change answers</button></div>`+
+  `<article class="tf-best"><div class="tf-bi">${img(best.img,best.alt,'(min-width:900px) 540px, 100vw')}<span class="tf-badge">Best match</span></div><div class="tf-bb">`+
+  `<p class="tf-meta">${catName(best.cat)} <span aria-hidden="true">&middot;</span> ${best.dur}</p><h3>${best.title}</h3><p class="tf-route">${best.route.join(' &middot; ')}</p>`+
+  `<p class="tf-wl">Why it suits you</p><ul class="tf-why">${why(best,4)}</ul>`+
+  (pair?`<p class="tf-pair"><b>Have more time?</b> Pair it with ${pair.p.title} (${pair.p.dur}) for ${pair.total>=10?`a journey of about ${pair.total} nights`:'a longer journey'}. Our team joins them into one trip.</p>`:'')+
+  `<div class="tf-acts">${planA(best,'btn gold','Plan this trip')}<a class="btn wa" href="${wa(msg)}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a></div><p class="tf-sm">${more(best)}</p></div></article>`+
+  `<h3 class="tf-also">Also a great fit</h3><div class="tf-alts">${top.slice(1).map(alt).join('')}</div>`+
+  `<div class="tf-end"><p><b>Something else in mind?</b> Every Malachite journey can be tailor-made around you. <a href="plan.html#planner">Tell us your idea</a> or <a href="${mail('Trip Finder ['+ref+']',msg)}">send your answers by email</a>.</p>`+
+  `<div class="tf-endb"><button type="button" class="tf-share" data-tfshare><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>Share these matches</span></button><button type="button" class="tf-again" data-tfgo="0" data-tfreset>Start again</button></div></div></div>`;
+ $('#tfBody').scrollTop=0;
+ try{history.replaceState(null,'',tfLink().replace(location.origin,''))}catch(_){}
+}
+async function tfShare(b){
+ const url=tfLink(),s=$('span',b),t0='Share these matches';
+ try{
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'My Malachite trip matches',text:'The journeys Malachite Travel & Tours picked for me',url});return}
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);
+  else{const x=document.createElement('textarea');x.value=url;x.setAttribute('readonly','');x.style.cssText='position:fixed;left:-999px';tfD.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();if(!ok)throw 0}
+  s.textContent='Link copied';b.classList.add('ok')
+ }catch(e){if(e&&e.name==='AbortError')return;s.textContent='Copy this page’s address to share'}
+ clearTimeout(b._t);b._t=setTimeout(()=>{s.textContent=t0;b.classList.remove('ok')},2600);
+}
+function tfClick(e){
+ const o=e.target.closest('.tf-o');
+ if(o){const k=o.dataset.v;
+  if(tfS===1){const i=tfA.love.indexOf(k);
+   if(i>-1)tfA.love.splice(i,1);
+   else if(tfA.love.length>=3){$('#tfHint').textContent='Three is the most. Untick one to swap it.';o.classList.remove('nope');void o.offsetWidth;o.classList.add('nope');return}
+   else tfA.love.push(k);
+   tfMark();return}
+  if(tfS===0)tfA.who=k;else if(tfS===2)tfA.where=k;else tfA.time=k;
+  tfMark();clearTimeout(tfT);
+  tfT=setTimeout(()=>{if(tfS===0&&k==='business')tfBiz();else tfGo(tfS+1)},tfCalm()?0:320);return}
+ if(e.target.closest('[data-tfx]')){tfD.close();return}
+ if(e.target.closest('[data-tfback]')){tfGo(Math.max(0,tfS-(tfA.who==='business'&&tfS===0?0:1)));return}
+ if(e.target.closest('[data-tfnext]')){if(tfHas(tfS))tfGo(tfS+1);return}
+ const g=e.target.closest('[data-tfgo]');if(g){if(g.hasAttribute('data-tfreset'))tfA={who:'',love:[],where:'',time:''};tfGo(+g.dataset.tfgo);return}
+ if(e.target.closest('[data-tfgroup]')){tfA.who='friends';tfGo(1);return}
+ const sh=e.target.closest('[data-tfshare]');if(sh){tfShare(sh);return}
+ const m=e.target.closest('[data-tfmice]');if(m&&$('#mice-contact')){e.preventDefault();tfD.close();$('#mice-contact').scrollIntoView();return}
+ const pl=e.target.closest('[data-tfplan]');if(pl&&hasPlanner){e.preventDefault();tfD.close();const n=$('#nt');if(n&&!n.value.trim())n.value=tfNote();plan(pl.dataset.tfplan);return}
+ if(e.target.closest('.tf-more[data-open]'))e.preventDefault();   // the itinerary pop-up opens over the finder
+}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-finder]');if(!f)return;e.preventDefault();tfFrom=f;tfOpen(tfS===4&&tfOk(tfA)?4:tfS)});
+$$('[data-finder-wrap][hidden]').forEach(x=>x.hidden=false);
+function tfFromHash(){const h=location.hash.match(/^#trip-finder(?:\/(\w+)\/([\w+]+)\/(\w+)\/(\w+))?$/);if(!h)return;
+ if(h[1]){const a={who:h[1],love:h[2].split('+').slice(0,3),where:h[3],time:h[4]};if(tfOk(a)){tfA=a;tfS=4}}
+ tfOpen(tfS===4&&tfOk(tfA)?4:0)}
+tfFromHash();addEventListener('hashchange',tfFromHash);   // also when a #trip-finder link is followed on the same page
 })();
