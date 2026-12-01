@@ -308,10 +308,11 @@ if(v){
  const c=navigator.connection||{},slow=/(^|-)[23]g$/.test(c.effectiveType||'');
  if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||slow){v.remove();if(vb)vb.remove()}
  else{
-  v.src=(matchMedia('(max-width:700px)').matches&&v.dataset.srcMobile)||v.dataset.src;
   v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
-  let user=false;const play=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
-  play();
+  let user=false;const play=()=>{if(!v.src)return;const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+  /* the still photo and text come first; the video starts once the page has loaded and then fades in over the photo */
+  const start=()=>{v.src=(matchMedia('(max-width:700px)').matches&&v.dataset.srcMobile)||v.dataset.src;if(!user)play()};
+  if(document.readyState==='complete')start();else addEventListener('load',()=>setTimeout(start,250),{once:true});
   if(vb){vb.hidden=false;vb.addEventListener('click',()=>{user=!user;if(user)v.pause();else play();vb.setAttribute('aria-label',user?'Play background video':'Pause background video');vb.innerHTML=`<svg class="ic"><use href="#i-${user?'play':'pause'}"/></svg>`})}
   if('IntersectionObserver'in window&&hero)new IntersectionObserver(es=>{if(user)return;es[0].isIntersecting?play():v.pause()}).observe(hero);
  }
