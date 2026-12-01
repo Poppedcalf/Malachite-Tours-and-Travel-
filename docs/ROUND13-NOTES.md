@@ -266,3 +266,23 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 
 ## Team: Champion's portrait removed
 - The portrait supplied with Champion's profile card was AI-generated, not Champion, so it was removed (image file deleted). His card shows his initials again; his new bio stays. Only real photographs of each person should be used.
+
+## New photos from Malachite, development branch (1 December 2026)
+Source: 52 files uploaded to images/new on the development branch. Every photo used was resized for the web (640/1200/1920 px, or one file under 1000 px) and saved without camera details or GPS location. images/new was then removed (the originals stay in the branch history).
+
+Placed on the site (21 photos):
+- Homepage: Safari tile = cheetahs in tall grass; Culture tile = BaTonga woman of Binga with her gourd pipe (the Binga photo requested in the Round 9 corrections); Adventure tile = speedboat (was the canoe photo, which also appeared on the Lower Zambezi card just below); Filming section = The Grand Tour camera crew on Lake Kariba. Beach and Island keeps the sunset houseboat, as the director requested.
+- Packages: Lake Kariba Houseboat Charters = larger daylight houseboat photo; Mala Marvel culture pack = BaTonga woman of Binga; Sentimental Trips = donkey-cart ride; Gauteng = Lesedi Cultural Village gate.
+- MICE: Incentives = two houseboats moored on Lake Kariba; Events = Malachite's Kariba race-day event team; We Handle the Details = helicopter transfer.
+- Filming: location row now four photos (Victoria Falls, lion, Great Zimbabwe, BaTonga women of Binga); The Grand Tour panel has a behind-the-scenes photo of the presenters; the Mike Corey block shows Cephas Shonhiwa with Mike Corey at Victoria Falls; "Filming with respect" has a photo of a crew filming with a local community.
+- Social Responsibility: page header = rural village huts; Wildlife Rehabilitation card = vultures at a feeding site; Tree Planting card = seedlings.
+- Page headers: Testimonials = evening game drive; Travel Journal = wildebeest herd; Plan Your Trip = giraffes at dusk.
+- Destinations, South Africa: Lesedi Cultural Village (replaces the second Durban photo; Durban still has its own package photo).
+
+Kept for later, not published (18): _library/photos with _library/README.md listing each one (event stand, traditional meal, tree nursery, more houseboats, Maasai group, Soweto towers, Lesedi tour group and gate, group dinner, stone walls, seeds display, leopard feeding (graphic), hartebeest, wild dogs (check origin), main Falls (a hand shows in one corner), and two portraits waiting for names).
+Not kept (13): exact or near duplicates (the second BaTonga copy, the WhatsApp copy of the hartebeest, a second Lesedi gate and carved entrance, the seeds photo already on file), weaker versions of photos used (second helicopter, second vulture shot, second wildebeest, crowd selfie), and three that look saved from other websites or carry text (Hwange pool elephant .jfif, Victoria Falls banner .jfif, Gonarezhou graphic with lettering), plus a Soweto street shot with a smudge.
+
+Clean-up:
+- 30 older photos that no page uses any more moved from images/ to _library/photos (largest size kept), including the photo-gallery-only images (the galleries are not on any page; GAL in js/data.js is now empty, the gallery code stays).
+- /_library/ added to _redirects so it never shows on the live site; build-site.sh never publishes it.
+- No text changed. Team portraits not added: names needed first.

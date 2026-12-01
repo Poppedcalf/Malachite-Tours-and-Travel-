@@ -1201,3 +1201,21 @@ h3,.pc-b h3,.gt h3,.sum h3,.jcard h3,.tl2 b,.tm li b,.cc b,.wy b,.sup b{font-siz
 .tvid.tv916{aspect-ratio:9/16;max-height:min(680px,78vh)}
 .tvid.tv916 video{object-fit:contain;background:var(--deep)}
 @media(min-width:1100px){#tsGrid .tcard.tfeat{grid-row:span 2}#tsGrid .tvid.tv916{max-height:560px}}
+
+/* ---------- Photos from Malachite (1 December 2026) ---------- */
+/* Filming: four location photos (2 x 2 on tablets, a row of four on desktop; a swipe row on phones as before) */
+@media(min-width:700px){.wph.wph4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.wph.wph4{grid-template-columns:repeat(4,1fr)}}
+/* Filming: behind-the-scenes photo inside The Grand Tour panel */
+.gtc .gtf{margin:20px 0 0}
+.gtc .gtf img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block;background:var(--for)}
+.gtc .gtf figcaption{color:rgba(255,255,255,.75)}
+/* Filming: larger photo of Cephas with Mike Corey */
+@media(min-width:900px){.crt{grid-template-columns:400px 1fr;gap:34px}}
+.crt figure img{object-position:50% 40%}
+/* Filming: "Filming with respect" with its photo */
+.resp{display:grid;gap:14px;align-items:center}
+.resp figure{margin:0}
+.resp figure img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--for)}
+.resp figcaption{font-size:.8rem}
+@media(min-width:760px){.resp{grid-template-columns:340px 1fr;gap:26px}}
