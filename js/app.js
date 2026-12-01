@@ -26,6 +26,7 @@ newRef();
 /* ---------- header + menu ---------- */
 const hdr=$('#hdr'),mb=$('#menuBtn'),mn=$('#menu');
 hdr.classList.toggle('sm',scrollY>40);addEventListener('scroll',()=>hdr.classList.toggle('sm',scrollY>40),{passive:true});
+addEventListener('load',()=>setTimeout(()=>{const lb=$('.logo .lb');if(lb&&!lb.complete)(new Image()).src=lb.currentSrc||lb.src},1200));   // dark logo ready before the first scroll
 const menu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');mb.innerHTML=`<svg class="ic"><use href="#i-${o?'x':'menu'}"/></svg>`};
 mb.onclick=()=>menu(!mn.classList.contains('open'));
 mn.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
@@ -304,7 +305,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-yt]'
 /* ---------- hero video (homepage): loads only when the device and connection suit it ---------- */
 const v=$('#hv'),vb=$('#hvt'),hero=$('#top');
 if(v){
- const c=navigator.connection||{},slow=/(^|-)2g$/.test(c.effectiveType||'');
+ const c=navigator.connection||{},slow=/(^|-)[23]g$/.test(c.effectiveType||'');
  if(matchMedia('(prefers-reduced-motion:reduce)').matches||c.saveData||slow){v.remove();if(vb)vb.remove()}
  else{
   v.src=(matchMedia('(max-width:700px)').matches&&v.dataset.srcMobile)||v.dataset.src;

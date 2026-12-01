@@ -60,7 +60,7 @@ def build_registry():
     reg = {}
     for p in sorted(glob.glob(str(ROOT / 'images' / '*.jpg'))):
         name = os.path.basename(p)[:-4]
-        m = re.match(r'^(.*)-(640|1200|1920)$', name)
+        m = re.match(r'^(.*)-(640|960|1200|1920)$', name)
         if m:
             slug, w = m.group(1), int(m.group(2))
             reg.setdefault(slug, {'w': [], 'r': None})['w'].append(w)
@@ -368,6 +368,14 @@ def asset_versions():
     return v
 VERSIONS = {}
 
+def og_size(name):
+    """width, height and a description for the share image, so WhatsApp and Facebook show the large preview straight away"""
+    try:
+        w, h = Image.open(ROOT / 'images' / name).size
+        return f'<meta property="og:image:width" content="{w}"><meta property="og:image:height" content="{h}"><meta property="og:image:alt" content="Malachite Travel &amp; Tours">'
+    except Exception:
+        return ''
+
 def preload_tag(spec):
     """'images/x-1200.jpg' -> preload with the same srcset the page uses (so phones fetch the small file only once).
     'href | srcset' -> preload with that explicit srcset."""
@@ -393,7 +401,7 @@ def render_page(path):
     head = (head.replace('{{title}}', meta['title']).replace('{{description}}', meta['description'])
             .replace('{{canonical}}', url_of(out)).replace('{{base}}', BASE)
             .replace('{{preload}}', preload).replace('{{bodyclass}}', meta.get('body', ''))
-            .replace('{{ogimage}}', meta.get('og', 'hero-victoria-falls.jpg'))
+            .replace('{{ogimage}}', meta.get('og', 'share-malachite.jpg')).replace('{{ogsize}}', og_size(meta.get('og', 'share-malachite.jpg')))
             .replace('{{jsonld}}', jl))
     hdr = partial('header').replace('{{nav}}', '@@NAV@@').replace('{{plancur}}', ' aria-current="page"' if key == 'plan' else '')
     # first {{nav}} is desktop, second is mobile
