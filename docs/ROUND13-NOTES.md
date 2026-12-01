@@ -316,3 +316,8 @@ New photos from Malachite (comparison set of 10) and better use of existing ones
 ## Team titles and guests' video trim (1 December 2026)
 - Homepage Our Team: Cephas Shonhiwa's "CEO and Founder" and "Team Leader" are now green italic, matching "The voice of Malachite." and "The backbone of your journey." (they were orange).
 - Guests' video testimonial trimmed: the first 3 seconds (a "3, 2, 1, go" countdown) removed, re-encoded from Malachite's original upload; the guests start speaking about half a second in (a 0.15 s sound fade-in avoids a click). Now 25 s, 4.9 MB, with a new cover frame from just after the cut. New file names (review-guests-heritage-site-2.mp4 and its poster) because videos are cached for 30 days, so nobody keeps the old version; the old files were removed.
+
+## Corrections later on 1 December 2026
+- Filming, Jeremy Clarkson's line: moved out of the green Grand Tour panel into its own space beside it (desktop) or just below it (tablet and phone), in large green italic type with a gold opening quote mark, a gold rule and "JEREMY CLARKSON / The Grand Tour: One for the Road" underneath.
+- Filming, Two Cultures Filmmakers Love: both cards are text only again (the BaTonga photo was removed so the two cards stay balanced). Malachite will supply one photo for each (BaTonga women of Binga, vaDoma people of Kanyemba); the comment in _src/pages/filming.html shows how to add both. The BaTonga photo is kept in _library/photos.
+- Homepage Our Team: Cephas Shonhiwa's "CEO and Founder" is back to orange, the same style as "Head of Marketing", "Head Guide" and "Head of Admin and Finance"; "Team Leader" is green italic, the same style (and spacing) as "The voice of Malachite." and "The backbone of your journey.".

@@ -76,3 +76,4 @@ Not kept: the coastal marsh aerial (a salt marsh by the sea, not the Okavango De
 | `kariba-houseboats.jpg` | 715x322 | Mala Grand Zimbabwe Tour card (only 715 px wide) |
 | `speedboat.jpg` | 715x704 | Homepage Adventure tile (only 715 px wide) |
 | `wild-dogs-pack.jpg` | 799x494 | About, Our Promise (Malachite's own; only 799 px wide, soft in that large square) |
+| `batonga-women-binga.jpg` | 659x380 | Filming, BaTonga card and location row (Malachite's own). Taken off until both culture-card photos (BaTonga and vaDoma) are supplied, so the cards stay balanced. |
