@@ -376,17 +376,17 @@ def og_size(name):
     except Exception:
         return ''
 
-def preload_tag(spec):
+def preload_tag(spec, sizes='100vw'):
     """'images/x-1200.jpg' -> preload with the same srcset the page uses (so phones fetch the small file only once).
     'href | srcset' -> preload with that explicit srcset."""
     if not spec: return ''
     if '|' in spec:
         href, srcset = [x.strip() for x in spec.split('|', 1)]
-        return f'<link rel="preload" as="image" href="{href}" imagesrcset="{srcset}" imagesizes="100vw" fetchpriority="high">\n'
+        return f'<link rel="preload" as="image" href="{href}" imagesrcset="{srcset}" imagesizes="{sizes}" fetchpriority="high">\n'
     m = re.match(r'images/(.+)-(\d+)\.jpg$', spec)
     if m and m.group(1) in PH and PH[m.group(1)].get('w'):
         slug = m.group(1); ss = ', '.join(f'images/{slug}-{x}.jpg {x}w' for x in PH[slug]['w'])
-        return f'<link rel="preload" as="image" href="{spec}" imagesrcset="{ss}" imagesizes="100vw" fetchpriority="high">\n'
+        return f'<link rel="preload" as="image" href="{spec}" imagesrcset="{ss}" imagesizes="{sizes}" fetchpriority="high">\n'
     return f'<link rel="preload" as="image" href="{spec}">\n'   # homepage: the headline, not this image, is the largest element, so no priority boost
 
 def render_page(path):
@@ -396,7 +396,7 @@ def render_page(path):
     body = re.sub(r'\{\{>([a-z]+)\}\}', lambda m: partial(m.group(1)), body)
     body, extra_ld = prerender(body, out)
     head = partial('head')
-    preload = preload_tag(meta.get('preload', ''))
+    preload = preload_tag(meta.get('preload', ''), meta.get('preloadsizes', '100vw'))   # preloadsizes: how wide the photo is shown, when not the full screen width
     jl = (JSONLD_AGENCY if meta.get('jsonld') == 'agency' else '') + (ld(WEBSITE) if out == 'index.html' else '') + breadcrumb_ld(meta, out) + extra_ld
     head = (head.replace('{{title}}', meta['title']).replace('{{description}}', meta['description'])
             .replace('{{canonical}}', url_of(out)).replace('{{base}}', BASE)
