@@ -519,9 +519,9 @@ function tfOpen(at){
 const tfOn=k=>tfS===0?tfA.who===k:tfS===1?tfA.love.includes(k):tfS===2?tfA.where===k:tfA.time===k;
 const tfHas=s=>s===0?!!tfA.who&&tfA.who!=='business':s===1?tfA.love.length>0:s===2?!!tfA.where:!!tfA.time;
 function tfFoot(){
- const f=$('#tfFoot'),n=$('[data-tfnext]',f),h=$('#tfHint');
+ const f=$('#tfFoot'),n=f.querySelector('[data-tfnext]'),h=$('#tfHint');
  f.hidden=tfS>3;if(tfS>3)return;
- $('[data-tfback]',f).style.visibility=tfS?'visible':'hidden';
+ f.querySelector('[data-tfback]').style.visibility=tfS?'visible':'hidden';
  n.disabled=!tfHas(tfS);n.firstChild.textContent=tfS===3?'See my matches':'Continue';
  h.textContent=tfS===1?(tfA.love.length?`${tfA.love.length} of 3 chosen`:'Choose up to three'):'';
 }
@@ -546,8 +546,8 @@ function tfRender(){
 }
 function tfBiz(){
  $('#tfBody').innerHTML=`<div class="tf-step tf-biz"><p class="tf-eye">Business groups and events</p><h2 id="tfQ" tabindex="-1">Planning a meeting, incentive trip or conference?</h2>`+
-  `<p class="tf-sub">Our MICE team plans meetings, incentive trips, conferences and events, from the venue and accommodation to transfers, activities and the gala dinner. Tell us about your event and we will send you a proposal.</p>`+
-  `<div class="tf-acts"><a class="btn gold" href="mice.html#mice-contact" data-tfmice>Tell us about your event</a><button type="button" class="btn ghost" data-tfgroup>Plan a group holiday instead</button></div></div>`;
+  `<p class="tf-sub">Our MICE event planner is made for that. Choose your event type, group size, dates and the services you need, and it writes an event brief for you to send to our team or save as a PDF.</p>`+
+  `<div class="tf-acts"><a class="btn gold" href="mice.html#event-planner" data-tfmice>Open the event planner</a><button type="button" class="btn ghost" data-tfgroup>Plan a group holiday instead</button></div></div>`;
  $('[data-tfnext]').disabled=true;$('#tfHint').textContent='';$('#tfQ').focus({preventScroll:true});
 }
 function tfGo(n){
@@ -583,7 +583,7 @@ function tfResults(){
  try{history.replaceState(null,'',tfLink().replace(location.origin,''))}catch(_){}
 }
 async function tfShare(b){
- const url=tfLink(),s=$('span',b),t0='Share these matches';
+ const url=tfLink(),s=b.querySelector('span'),t0='Share these matches';
  try{
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'My Malachite trip matches',text:'The journeys Malachite Travel & Tours picked for me',url});return}
   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);
@@ -609,7 +609,7 @@ function tfClick(e){
  const g=e.target.closest('[data-tfgo]');if(g){if(g.hasAttribute('data-tfreset'))tfA={who:'',love:[],where:'',time:''};tfGo(+g.dataset.tfgo);return}
  if(e.target.closest('[data-tfgroup]')){tfA.who='friends';tfGo(1);return}
  const sh=e.target.closest('[data-tfshare]');if(sh){tfShare(sh);return}
- const m=e.target.closest('[data-tfmice]');if(m&&$('#mice-contact')){e.preventDefault();tfD.close();$('#mice-contact').scrollIntoView();return}
+ const m=e.target.closest('[data-tfmice]');if(m&&$('#event-planner')){e.preventDefault();tfD.close();$('#event-planner').scrollIntoView();return}
  const pl=e.target.closest('[data-tfplan]');if(pl&&hasPlanner){e.preventDefault();tfD.close();const n=$('#nt');if(n&&!n.value.trim())n.value=tfNote();plan(pl.dataset.tfplan);return}
  if(e.target.closest('.tf-more[data-open]'))e.preventDefault();   // the itinerary pop-up opens over the finder
 }
@@ -619,4 +619,89 @@ function tfFromHash(){const h=location.hash.match(/^#trip-finder(?:\/(\w+)\/([\w
  if(h[1]){const a={who:h[1],love:h[2].split('+').slice(0,3),where:h[3],time:h[4]};if(tfOk(a)){tfA=a;tfS=4}}
  tfOpen(tfS===4&&tfOk(tfA)?4:0)}
 tfFromHash();addEventListener('hashchange',tfFromHash);   // also when a #trip-finder link is followed on the same page
+/* ---------- MICE event planner (mice.html): every choice updates a live event brief. Nothing is sent until the visitor
+   chooses WhatsApp or email; "Save as PDF" prints just the brief. Progress is kept in this browser tab only. ---------- */
+const mf=$('#mf');
+if(mf){
+ $('#mplG').hidden=false;
+ const M={type:'',guests:40,from:'',dates:'',flex:false,days:3,where:[],svc:[],budget:'',org:'',name:'',contact:'',notes:''};
+ try{const o=JSON.parse(sessionStorage.getItem('malMICE')||'null');if(o&&typeof o==='object')Object.keys(M).forEach(k=>{if(o[k]!==undefined&&typeof o[k]===typeof M[k]&&Array.isArray(o[k])===Array.isArray(M[k]))M[k]=o[k]})}catch(_){}
+ const lc=x=>x.charAt(0).toLowerCase()+x.slice(1),num=(v,a,b,d)=>{v=Math.round(Number(v));return isNaN(v)?d:Math.min(b,Math.max(a,v))};
+ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const SUGGEST='Not sure yet: please suggest',F={mdt:'dates',mor:'org',mnm:'name',mct:'contact',mnt:'notes'};
+ let prev={},mPrint=null;
+ const sync=()=>{   // state -> controls (on load, after a deep link, after a tile click)
+  [...mf.querySelectorAll('[data-one] [data-v]')].forEach(b=>b.setAttribute('aria-pressed',M[b.parentElement.dataset.one]===b.dataset.v));
+  [...mf.querySelectorAll('[data-many] [data-v]')].forEach(b=>b.setAttribute('aria-pressed',M[b.parentElement.dataset.many].includes(b.dataset.v)));
+  $('#mg').value=Math.min(500,M.guests);$('#mgn').value=M.guests;$('#mdays').value=M.days;$('#mfx').checked=M.flex;$('#mbg').value=M.budget;
+  Object.entries(F).forEach(([id,k])=>{if($('#'+id).value.trim()!==M[k])$('#'+id).value=M[k]});
+ };
+ const brief=()=>{
+  const when=[M.dates||'Dates to be decided',M.flex?'flexible':'',M.days+(M.days===1?' day':' days')].filter(Boolean).join(', ');
+  return [['Event',M.type,'Choose an event type'],['Guests',M.guests+(M.guests===1?' guest':' guests')+(M.from?', travelling from '+lc(M.from):'')],
+   ['When',when],['Where',andList(M.where),'Choose places, or ask us to suggest'],
+   ['We arrange',M.svc.length?andList(M.svc.map(lc)).replace(/^./,c=>c.toUpperCase()):'','Choose what we should arrange'],
+   ['Budget',M.budget||'Not sure yet'],['Organisation',M.org,'Not given'],['Contact',[M.name,M.contact].filter(Boolean).join(', '),'Add your name and phone or email'],['Notes',M.notes,'']];
+ };
+ const msg=()=>`Hello Malachite Travel & Tours,\n\nPlease prepare a proposal for our event [Ref: ${ref}].\n\n`+
+  brief().filter(r=>r[1]||r[0]!=='Notes').map(([k,v])=>`${k}: ${v||(k==='Where'?'Please suggest':k==='We arrange'?'To discuss':'Not given')}`).join('\n')+
+  `\n\nI understand that nothing is booked until you send a proposal and we confirm it together.`;
+ const meter=()=>{
+  const need=[[M.type,'the event type'],[M.dates,'your dates'],[M.where.length,'where'],[M.svc.length,'what we should arrange'],[M.name,'your name'],[M.contact,'a phone number or email']];
+  const miss=need.filter(n=>!n[0]).map(n=>n[1]),pct=Math.round((need.length+1-miss.length)/(need.length+1)*100);
+  $('#mbBar').style.width=pct+'%';
+  $('#mbMeter').textContent=miss.length?`Brief ${pct}% complete. Add ${andList(miss.slice(0,2))} so we can prepare options.`:'Brief complete. Send it and we will reply with options and a quotation.';
+ };
+ const upd=quiet=>{
+  if(sent&&!quiet)newRef();
+  $('#mbT').textContent=M.type||'Your event';$('#mbRef').textContent='Ref '+ref;
+  const rows=brief().filter(r=>r[0]!=='Notes'||r[1]);
+  $('#mbDl').innerHTML=rows.map(([k,v,ph])=>`<div><dt>${k}</dt><dd class="${v?'':'ph'}${!quiet&&prev[k]!==undefined&&prev[k]!==v?' fl':''}">${esc(v||ph)}</dd></div>`).join('');
+  prev=Object.fromEntries(rows.map(r=>[r[0],r[1]]));
+  meter();
+  const m=msg();$('#mbWa').href=wa(m);$('#mbEm').href=mail(`Event proposal request [${ref}]: ${M.type||'Event'}, ${M.guests} guests`,m);
+  try{sessionStorage.setItem('malMICE',JSON.stringify(M))}catch(_){}
+ };
+ mf.addEventListener('click',e=>{
+  const b=e.target.closest('[data-v]');
+  if(b){const one=b.parentElement.dataset.one,many=b.parentElement.dataset.many;
+   if(one)M[one]=(one==='from'&&M[one]===b.dataset.v)?'':b.dataset.v;   // "Travelling from" can be cleared again
+   if(many){const L=M[many],i=L.indexOf(b.dataset.v);
+    if(i>-1)L.splice(i,1);
+    else{L.push(b.dataset.v);if(many==='where')M.where=b.dataset.v===SUGGEST?[SUGGEST]:L.filter(x=>x!==SUGGEST)}}   // "please suggest" stands alone
+   sync();upd();return}
+  const d=e.target.closest('[data-days]');if(d){M.days=num(M.days+Number(d.dataset.days),1,21,3);sync();upd()}
+ });
+ mf.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='mg'){M.guests=Number(t.value);$('#mgn').value=M.guests}
+  else if(t.id==='mgn'){M.guests=num(t.value,1,5000,M.guests);$('#mg').value=Math.min(500,M.guests)}
+  else if(t.id==='mdays')M.days=num(t.value,1,21,M.days);
+  else if(F[t.id])M[F[t.id]]=t.value.trim();
+  else return;
+  upd()});
+ mf.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='mfx')M.flex=t.checked;else if(t.id==='mbg')M.budget=t.value;
+  else if(t.id==='mgn')t.value=M.guests;else if(t.id==='mdays')t.value=M.days;else return;
+  upd()});
+ $('#mbCp').onclick=async()=>{const b=$('#mbCp'),s=b.querySelector('span'),st=$('#mbSt');
+  try{const m=msg();if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(m);else{const t=document.createElement('textarea');t.value=m;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-999px';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw 0}
+   sent=true;b.classList.add('ok');s.textContent='Copied';st.textContent='Brief copied. Paste it into WhatsApp, an email or a message to Malachite.'}
+  catch(_){st.textContent='Copying is not available here. Please use the WhatsApp or email buttons instead.'}
+  clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('ok');s.textContent='Copy'},2600)};
+ const unprint=()=>{document.body.classList.remove('pbrief');if(mPrint){mPrint.remove();mPrint=null}};
+ addEventListener('afterprint',unprint);
+ $('#mbPr').onclick=()=>{   // print only the brief: a clean one-page copy with Malachite's details
+  unprint();mPrint=document.createElement('div');mPrint.id='mbPrint';
+  const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  mPrint.innerHTML=`<header><img src="images/malachite-logo-black-480.png" alt="Malachite Travel &amp; Tours"><p>Event brief<br><b>${ref}</b><br>${d}</p></header><h1>${esc(M.type||'Event')}</h1>`+
+   `<dl>${brief().filter(r=>r[0]!=='Notes'||r[1]).map(([k,v,ph])=>`<div><dt>${k}</dt><dd>${esc(v||(ph?'Not given':''))}</dd></div>`).join('')}</dl>`+
+   `<footer>Malachite Travel &amp; Tours &middot; WhatsApp +263 775 515 400 &middot; malachitetours@gmail.com<br>Nothing is booked until Malachite sends a proposal and it is confirmed together.</footer>`;
+  document.body.appendChild(mPrint);document.body.classList.add('pbrief');
+  const im=mPrint.querySelector('img'),go=()=>window.print();
+  if(im.complete)go();else{im.onload=im.onerror=go}};
+ /* quick starts: the four photo tiles above, and links such as mice.html?type=incentive#event-planner */
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-mtgo]');if(!t)return;e.preventDefault();M.type=t.dataset.mtgo;sync();upd();$('#event-planner').scrollIntoView()});
+ const tq=(params.get('type')||'').replace(/[^a-z]/g,''),tb=tq&&$(`.mt-o[data-k="${tq}"]`);if(tb)M.type=tb.dataset.v;
+ sync();upd(true);
+}
 })();
