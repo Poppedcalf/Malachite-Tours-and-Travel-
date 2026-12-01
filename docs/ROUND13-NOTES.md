@@ -227,3 +227,42 @@ Order: hero; [Why Film in Zimbabwe: director's statement to come, template in th
 - Kept the logo and the name (some logos do not show the full name, e.g. Hyatt Regency without "Harare The Meikles"; names also help screen readers and search engines). The green partner name is the link to the partner's official website (new tab); clicking the logo or anywhere on the tile works too. On hover the name gets a gold underline and the tile lifts. (A "Visit website" line was tried and removed at Malachite's request.)
 - Websites (found through web search; this environment cannot open outside sites, so worth a quick click-through): Zambezi Cruise & Safaris zambezicruisesafaris.com; Shearwater shearwatervictoriafalls.com; Brontë brontehotel.com; Hyatt Regency Harare The Meikles hyatt.com (hotel page); Victoria Falls Safari Lodge victoria-falls-safari-collection.com (lodge page); Camp Mana campmana.com; African Sun africansunhotels.com.
 - BeWildered Safaris: no official website found, so logo and name only. Send the address to link it.
+
+## Team: Champion Sadiere (30 November 2026)
+- Portrait added (images/team-champion-sadiere.jpg, 320 px square, cut from the profile card Malachite supplied) in place of his initials, with a thin gold ring.
+- New bio from the same card: "With over 20 years of experience guiding across Southern and East Africa..." and "Professional, attentive and welcoming...". Role stays Head Guide. His old tagline ("Our expert on the ground.") and short text were replaced by the new bio.
+- The other three team members still show initials until their photos and info arrive.
+
+## Heading sizes matched across the site (30 November 2026)
+- One size per kind of heading, on every page (desktop / phone), set in a "Heading scale" block at the end of css/style.css:
+  1. Page titles (homepage hero and every page header): 64 / 40 px. Inner page titles were 86 px; the homepage title (already tuned) was 64.
+  2. Section headings, destination slogans and the closing "Your Journey Starts with a Conversation": 48 / 32 px (the closing headline's tuned size). Most were 64; "Tour Packages" on Packages (37) and "The Smiling Children of Mala" (42) now match.
+  3. Sub-headings inside a section and photo-tile titles (destination tiles, featured packages, experience tiles, "How Planning Your Trip Works" on the homepage, "Highlights", Filming people): 32 / 26 px.
+  4. Card and panel titles (package cards, Why Malachite, team names, contact cards, tailored options, Trip Summary): 28 / 24 px.
+  5. List-item titles (destination facts, planning steps): 21 px.
+- No text, colours or layout changed; no heading cut off or wider than the screen on any page.
+
+## Team updates (30 November 2026)
+- Team circles enlarged from 72 px to 112 px (100 px on phones) for photos and initials alike; Champion's portrait re-cut tighter around the face at 480 px and lightly sharpened, so it is clear at the larger size.
+- Cephas Shonhiwa: "Team Leader" added under "CEO and Founder".
+
+## Packages: "Something Different in Mind?" simplified (30 November 2026)
+- Now just the heading, its one paragraph and two buttons: "Make an Enquiry" (to the planner on Plan Your Trip, plan.html#planner) and "Ask on WhatsApp". The photo and the list of four tailored options (Photographic Safaris, Gorilla and Chimpanzee Tracking, Zanzibar, Tailored to the Traveller) were removed. The TAILOR list in js/data.js is no longer shown anywhere.
+
+## Filming: organiser credit
+- "Organised by Gumpo Mbelwa Mhandeni." is now "Credit to Gumpo Mbelwa Mhandeni, who organised the trip."
+
+## About: Where We Operate
+- Removed ", plus Lake Kariba houseboat charters" from the introduction: "From offices in Kariba, Harare and Victoria Falls, Malachite arranges packages across six countries."
+
+## Packages: "Read more" position
+- On package cards, "Read more +" / "Show less" now sits directly under the description, above the activities (it was below the activities). It still opens the full description and all activities.
+
+## Testimonials: Mike Corey video (30 November 2026)
+- Mike Corey's video testimonial (Fearless & Far) is the first, featured card in Video Reviews on the Testimonials page: a tall card on desktop beside the three YouTube reviews, first in the list on phones. Caption: "Mike Corey, YouTube creator, Fearless & Far" with a link to his channel.
+- File: videos/review-mike-corey.mp4 (compressed from 25.4 MB to 5.7 MB, same 480x848 size, 38 s, with sound); cover image images/review-mike-corey-poster.jpg. It loads only when played.
+- New TESTIMONIALS fields (js/data.js): "vertical": true gives a tall video frame and a featured card; "label" sets the link text under the card.
+- Not on the homepage ("home": false).
+
+## Team: Champion's portrait removed
+- The portrait supplied with Champion's profile card was AI-generated, not Champion, so it was removed (image file deleted). His card shows his initials again; his new bio stays. Only real photographs of each person should be used.
