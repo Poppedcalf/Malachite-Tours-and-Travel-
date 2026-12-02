@@ -59,6 +59,7 @@ function contactLinks(){
  $$('[data-em="film"]').forEach(a=>a.href=mail('Filming enquiry ['+ref+']',fq));
  const dq=d=>`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like help planning a trip to ${d}.\n\nPreferred dates or month:\nGroup size:\nInterests or special requests:\n\nPlease let me know what is possible.`;
  $$('[data-wadest]').forEach(a=>a.href=wa(dq(a.dataset.wadest)));
+ $$('[data-emdest]').forEach(a=>a.href=mail('Trip inquiry ['+ref+']: '+a.dataset.emdest,dq(a.dataset.emdest)));
  $$('[data-ask]').forEach(a=>{const t=TAILOR.find(x=>x.id===a.dataset.ask);if(t)a.href=a.dataset.ch==='wa'?wa(askMsg(t)):mail(`Inquiry [${ref}]: ${t.t}`,askMsg(t))});
 }
 contactLinks();
@@ -389,11 +390,12 @@ if(dmap&&typeof DEST!=='undefined'){
   const all=e.target.closest('[data-dmall]');if(all){select(null);const f=list.querySelector('a');if(f&&!e.target.closest('.dm-box'))f.focus();return}
   const b=e.target.closest('[data-dm]');if(b){e.preventDefault();select(b.dataset.dm);const h=selBox.querySelector('h3');if(h&&!e.target.closest('svg')){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}return}
   const c=e.target.closest('.dm-c');if(c){select(c.dataset.c,true);return}
+  const oc=e.target.closest('.dm-r');if(oc){location.hash='other-'+oc.dataset.c;return}   /* Namibia, Zambia, Rwanda: on to their cards below */
   if(e.target.closest('.dm-sea,.dm-land,.dm-req,.dm-lakes'))select(null)});
- svg.addEventListener('mouseover',e=>{const c=e.target.closest('.dm-c');dmap.dataset.hov=c?c.dataset.c:''});
+ svg.addEventListener('mouseover',e=>{const c=e.target.closest('.dm-c,.dm-r');dmap.dataset.hov=c?c.dataset.c:''});
  svg.addEventListener('mouseleave',()=>{dmap.dataset.hov=''});
- list.addEventListener('mouseover',e=>{const a=e.target.closest('[data-dm]');dmap.dataset.hov=a?a.dataset.dm:''});
- list.addEventListener('mouseleave',()=>{dmap.dataset.hov=''});
+ panel.addEventListener('mouseover',e=>{const a=e.target.closest('[data-dm],[data-dmr]');dmap.dataset.hov=a?(a.dataset.dm||a.dataset.dmr):''});
+ panel.addEventListener('mouseleave',()=>{dmap.dataset.hov=''});
  dmap.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)select(null)});
  addEventListener('resize',sizes);sizes();
  if(location.hash==='#map')dmap.scrollIntoView();
@@ -410,14 +412,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)ret
 /* ---------- When to go: the month calendar on Destinations, "Where to go in <month>" on the homepage, and the best time
    shown in the Trip Finder. All from SEASONS and CLIMATE in js/data.js. ---------- */
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const WCN={zimbabwe:'Zimbabwe','south-africa':'South Africa',botswana:'Botswana',tanzania:'Tanzania',kenya:'Kenya',uganda:'Uganda'};
+const WCN={zimbabwe:'Zimbabwe','south-africa':'South Africa',botswana:'Botswana',tanzania:'Tanzania',kenya:'Kenya',uganda:'Uganda','other-namibia':'Namibia','other-zambia':'Zambia','other-rwanda':'Rwanda'};
 const wtgNote=(r,m)=>{for(const [a,b,t] of r.n)if(a<=b?(m>=a&&m<=b):(m>=a||m<=b))return t;return ''};
 const wtgWhere=r=>r.id==='beaches'?'Tanzania and Kenya':WCN[r.sec];
 const wtgBest=r=>{const on=r.r.map(x=>x===3);if(on.filter(Boolean).length>=10)return 'all year';const runs=[];
  for(let i=0;i<12;i++)if(on[i]&&!on[(i+11)%12]){let j=i;while(on[(j+1)%12]&&(j+1)%12!==i)j=(j+1)%12;runs.push([i,j])}
  return andList(runs.map(([a,b])=>a===b?MON[a]:`${MON[a]} to ${MON[b]}`))};
 const wtgPicks=(m,n)=>{const rank=r=>r.r[m]*10+(r.star.includes(m)?5:0),per={},out=[];
- for(const r of SEASONS.filter(r=>r.r[m]>=2).sort((a,b)=>rank(b)-rank(a)||SEASONS.indexOf(a)-SEASONS.indexOf(b))){
+ for(const r of SEASONS.filter(r=>r.r[m]>=2&&r.pick!==0).sort((a,b)=>rank(b)-rank(a)||SEASONS.indexOf(a)-SEASONS.indexOf(b))){
   if((per[r.group]||0)>=2)continue;out.push(r);per[r.group]=(per[r.group]||0)+1;if(out.length===n)break}
  return out};
 const wtgFor=id=>typeof SEASONS!=='undefined'&&SEASONS.find(r=>r.pk.includes(id));

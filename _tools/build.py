@@ -190,6 +190,27 @@ def seasons_table(rows):
     return (f'<table class="wtg-t"><caption class="sr">The best months to visit each place: Best, Good or Possible</caption>'
             f'<thead>{head}</thead>{body}</table>')
 
+def best_months(r):
+    """'May to October' from a SEASONS row (months rated 3); same rule as wtgBest() in js/app.js"""
+    on = [x == 3 for x in r['r']]
+    if sum(on) >= 10: return 'all year'
+    runs = []
+    for i in range(12):
+        if on[i] and not on[(i - 1) % 12]:
+            j = i
+            while on[(j + 1) % 12] and (j + 1) % 12 != i: j = (j + 1) % 12
+            runs.append((i, j))
+    parts = [MONTHS[a] if a == b else f'{MONTHS[a]} to {MONTHS[b]}' for a, b in runs]
+    return parts[0] if len(parts) == 1 else ', '.join(parts[:-1]) + ' and ' + parts[-1]
+
+def oc_best_html(r):
+    """Best time to go for an Other Countries card: text, a 12-month strip and the month initials"""
+    cells = ''.join(f'<i class="b{v}"></i>' for v in r['r'])
+    mo = ''.join(f'<span>{m[0]}</span>' for m in MONTHS)
+    return (f'<div class="occ-bt"><p class="occ-when"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span>Best time to go: <b>{best_months(r)}</b></span></p>'
+            f'<div class="occ-strip" aria-hidden="true">{cells}</div><div class="occ-mo" aria-hidden="true">{mo}</div>'
+            f'<p class="occ-more"><a class="lnk dk" href="#when-to-go">See the full calendar</a></p></div>')
+
 def load_pk():
     m = re.search(r'const PK=(\[.*?\]);\n', _data_js(), re.S)
     return json.loads(m.group(1))
@@ -300,6 +321,9 @@ def prerender(body, out):
                 t["image"] = BASE + (f'images/{p["img"]}-{ws[-1]}.jpg' if ws else f'images/{p["img"]}.jpg')
             items.append({"@type": "ListItem", "position": i, "item": t})
         extra_ld += ld({"@context": "https://schema.org", "@type": "ItemList", "name": "Malachite Travel & Tours packages", "itemListElement": items})
+    if '<!--OC:' in body:
+        rows = {r['id']: r for r in load_seasons()}
+        body = re.sub(r'<!--OC:([a-z]+)-->', lambda m: oc_best_html(rows[m.group(1)]), body)
     if '<!--WHEN-TO-GO-->' in body:
         body = body.replace('<!--WHEN-TO-GO-->', seasons_table(load_seasons()))
     if '<ul class="tl2" id="tailorList"></ul>' in body:
@@ -394,7 +418,7 @@ def render_page(path):
     meta, body = parse_page(path.read_text(encoding='utf-8'))
     key = meta['nav']; out = meta['out']
     body = re.sub(r'\{\{photo ([^}]*)\}\}', lambda m: photo(*[x.strip() for x in m.group(1).split('|')]), body)
-    body = re.sub(r'\{\{>([a-z]+)\}\}', lambda m: partial(m.group(1)), body)
+    body = re.sub(r'\{\{>([a-z-]+)\}\}', lambda m: partial(m.group(1)), body)
     body, extra_ld = prerender(body, out)
     head = partial('head')
     preload = preload_tag(meta.get('preload', ''), meta.get('preloadsizes', '100vw'), meta.get('preloadboost', 'yes') != 'no')   # preloadboost: no when the headline, not the photo, is the main element (homepage)   # preloadsizes: how wide the photo is shown, when not the full screen width
