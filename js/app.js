@@ -472,6 +472,17 @@ if('IntersectionObserver'in window)$$('.phs').forEach(row=>{const d=row.nextElem
  const dots=[...d.children],on=i=>dots.forEach((x,j)=>x.classList.toggle('on',j===i));on(0);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)on(cards.indexOf(e.target))}),{root:row,threshold:.6});
  cards.forEach(c=>io.observe(c))});
+/* ---------- Homepage map (#hmap, beside the Destinations heading): pointing at a country or its name, on the map or in the
+   list beside it on tablets and phones, lights it up; choosing one brings its card below into view (on phones the row slides to it) and outlines the card
+   for a moment. Namibia, Zambia and Rwanda open the Other Countries window (data-dlg="oc" on the map). ---------- */
+{const hm=$('#hmap');if(hm){const box=hm.parentElement,paths=[...hm.querySelectorAll('.dm-c,.hm-l')],links=[...box.querySelectorAll('[data-hm]')];let cur='',tm;
+ const hi=id=>{paths.forEach(p=>p.classList.toggle('on',p.dataset.c===id));links.forEach(a=>a.classList.toggle('on',a.dataset.hm===id))};
+ box.addEventListener('mouseover',e=>{const x=e.target.closest('.dm-c,.hm-l,[data-hm]');hi(x?(x.dataset.c||x.dataset.hm):cur)});
+ box.addEventListener('mouseleave',()=>hi(cur));
+ box.addEventListener('click',e=>{const x=e.target.closest('.dm-c,.hm-l,[data-hm]');if(!x)return;const id=x.dataset.c||x.dataset.hm,card=document.getElementById('hd-'+id);if(!card)return;
+  e.preventDefault();cur=id;hi(id);links.forEach(a=>{if(a.dataset.hm===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center',inline:'start'});
+  clearTimeout(tm);$$('.dc.hit').forEach(c=>c.classList.toggle('hit',false));card.classList.add('hit');tm=setTimeout(()=>card.classList.toggle('hit',false),1800)})}}
 /* ---------- Trip Finder ("Help me choose"): four quick questions, then the three Malachite journeys that fit best.
    Opens from any [data-finder] button or link, and from a link ending in #trip-finder (answers can follow it, so a visitor
    can share their matches). Nothing is sent anywhere: answers stay in this browser tab until the visitor chooses WhatsApp,

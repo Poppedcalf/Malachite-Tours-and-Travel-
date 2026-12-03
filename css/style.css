@@ -1292,7 +1292,7 @@ header.top.sm nav.main .ndb a:hover,header.top.sm nav.main .ndb a:focus-visible{
 .dm-lakes .s{opacity:0}
 .dmap[data-sel]:not([data-sel=""]) .dm-lakes .s{opacity:1}
 .dm-c{fill:var(--gold);stroke:#FCFBF7;stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .3s,opacity .4s}
-.dm-c:hover{fill:#E57D1A}
+.dm-c:hover,.dm-c.on{fill:#E57D1A}
 .dmap[data-hov="zimbabwe"] .dm-c[data-c="zimbabwe"],.dmap[data-hov="south-africa"] .dm-c[data-c="south-africa"],.dmap[data-hov="botswana"] .dm-c[data-c="botswana"],.dmap[data-hov="tanzania"] .dm-c[data-c="tanzania"],.dmap[data-hov="kenya"] .dm-c[data-c="kenya"],.dmap[data-hov="uganda"] .dm-c[data-c="uganda"]{fill:#E57D1A}
 .dmap.dmap[data-sel="zimbabwe"] .dm-n[data-c="zimbabwe"],.dmap.dmap[data-sel="south-africa"] .dm-n[data-c="south-africa"],.dmap.dmap[data-sel="botswana"] .dm-n[data-c="botswana"],.dmap.dmap[data-sel="tanzania"] .dm-n[data-c="tanzania"],.dmap.dmap[data-sel="kenya"] .dm-n[data-c="kenya"],.dmap.dmap[data-sel="uganda"] .dm-n[data-c="uganda"]{opacity:0}
 
@@ -1332,7 +1332,7 @@ header.top.sm nav.main .ndb a:hover,header.top.sm nav.main .ndb a:focus-visible{
 .dm-list .dm-req a{display:inline;padding:0;border:0}   /* not the row style of the country list above */
 .dm-list .dm-req a:hover,.dm-list .dm-req a:focus-visible{padding:0;color:var(--for)}
 .dm-r{cursor:pointer;transition:fill .3s}
-.dmap[data-hov="namibia"] .dm-r[data-c="namibia"],.dmap[data-hov="zambia"] .dm-r[data-c="zambia"],.dmap[data-hov="rwanda"] .dm-r[data-c="rwanda"]{fill:#F6C595}
+.dmap[data-hov="namibia"] .dm-r[data-c="namibia"],.dmap[data-hov="zambia"] .dm-r[data-c="zambia"],.dmap[data-hov="rwanda"] .dm-r[data-c="rwanda"],.hm .dm-r:hover{fill:#F6C595}
 .dm-sel{animation:up .5s var(--ease) both}
 .dm-ph{margin:0 0 18px;aspect-ratio:16/9;overflow:hidden;background:var(--for)}
 .dm-ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1821,3 +1821,58 @@ html:not(.js) .mtp .mtb{display:none}
 .team .mtb{color:var(--mal);border-bottom-color:rgba(0,75,73,.45)}
 .team .mtb:hover,.team .mtb:focus-visible{color:var(--deep);border-bottom-color:var(--deep)}
 .team .mtb:focus-visible{outline-color:var(--mal)}
+
+/* ---------- Homepage map (December 2026): the whole of Africa beside the "Zimbabwe, Southern and East Africa" heading
+   (computers), or under it with the list of the six destinations beside it (tablets and phones). No box and no sea: the
+   continent is one quiet shape on the page. As it comes into view the six destinations light up in turn and (computers)
+   their names draw in on thin pointer lines. Choosing a country brings its card into view (js/app.js). The colours of the
+   six (.dm-c), of the three tailor-made on request (.dm-r) and of the key (.dm-k1, .dm-k2) are the Destinations map's, so
+   the two maps always match. The map is drawn 460 units wide: the name size is in those units, set for each map width. */
+.hmw{--hmw:460px;display:grid;grid-template-columns:minmax(0,1fr) var(--hmw);grid-template-areas:". map" "head map" "go map" ". map";grid-template-rows:1fr auto auto 1fr;column-gap:clamp(36px,6vw,84px)}
+.hmw>.shead{grid-area:head}
+.hm{--hm-af:#E9E3D7;grid-area:map;margin:0}
+.hm-svg{direction:ltr}   /* names stay on their side of the pointer lines on right-to-left pages too */
+.hm-svg path{fill-rule:evenodd}
+.hm-af{fill:var(--hm-af)}
+.hm .dm-c,.hm .dm-r,.hm-l{cursor:pointer}
+.hm-l path{fill:none;stroke:var(--deep);stroke-width:.9;stroke-opacity:.55;stroke-dasharray:1}
+.hm-l circle{fill:var(--deep);stroke:#fff;stroke-width:1.2}
+.hm-l path,.hm-l circle{pointer-events:none}   /* the country under the dot takes the click; the name is clickable too */
+.hm-l text{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;fill:var(--deep);transition:fill .3s}
+.hm-l.on text{fill:var(--gold2)}
+.hm-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:12px;font-size:.8rem;line-height:1.3;color:rgba(26,26,26,.68)}
+.hm-key span{display:inline-flex;align-items:center;gap:6px}
+.hm-key i{flex:none;width:11px;height:11px;border-radius:2px}
+.hm-go{grid-area:go;margin-top:22px}
+.hm-go .lnk{color:var(--mal)}
+.hm-list{display:none}
+.dc.hit{outline:3px solid var(--gold);outline-offset:-3px}
+@keyframes hm-lit{from{fill:var(--hm-af)}}
+@keyframes hm-fade{from{opacity:0}}
+@keyframes hm-draw{from{stroke-dashoffset:1}}
+.js .hm.in .dm-c{animation:hm-lit .9s var(--ease) calc(.45s + var(--i)*.14s) backwards}
+.js .hm.in .dm-r{animation:hm-lit .9s var(--ease) 1.25s backwards}
+.js .hm.in .hm-l path{animation:hm-draw .7s var(--ease) calc(1.2s + var(--i)*.1s) backwards}
+.js .hm.in .hm-l circle{animation:hm-fade .4s ease calc(1.2s + var(--i)*.1s) backwards}
+.js .hm.in .hm-l text{animation:hm-fade .6s ease calc(1.6s + var(--i)*.1s) backwards}
+@media(max-width:1099px){.hmw{--hmw:400px}.hm-l text{font-size:12.6px}.hm-l path{stroke-width:1}}
+@media(max-width:899px){
+ .hmw{grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"head head" "map list" "go go";grid-template-rows:auto;column-gap:16px}
+ .hm{margin-top:24px}
+ .hm-ls{display:none}
+ .hm-key{gap:2px 12px;margin-top:8px;font-size:.72rem}
+ .hm-key i{width:9px;height:9px}
+ .hm-list{grid-area:list;display:flex;flex-direction:column;justify-content:center;list-style:none;margin:24px 0 0;padding:0}
+ .hm-list a{display:flex;align-items:center;gap:9px;min-height:36px;padding:4px 0;border-bottom:1px solid rgba(0,75,73,.12);font:500 1.08rem/1.15 var(--serif);color:var(--mal);text-decoration:none}
+ .hm-list li:first-child a{border-top:1px solid rgba(0,75,73,.12)}
+ .hm-list a>span{flex:none;width:9px;height:9px;border-radius:50%;transition:transform .2s}
+ .hm-list a.on,.hm-list a[aria-current]{color:var(--deep);font-weight:600}
+ .hm-list a.on>span,.hm-list a[aria-current]>span{transform:scale(1.35)}
+ .hm-go{margin-top:16px}
+}
+@media(min-width:700px) and (max-width:899px){
+ .hmw{grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:56px}
+ .hm-key{font-size:.8rem}
+ .hm-list a{min-height:44px;font-size:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){.hm-list a>span{transition:none}.js .hm.in .dm-c,.js .hm.in .dm-r,.js .hm.in .hm-l path,.js .hm.in .hm-l circle,.js .hm.in .hm-l text{animation:none}}
