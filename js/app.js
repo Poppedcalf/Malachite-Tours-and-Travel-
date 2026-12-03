@@ -8,7 +8,8 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
-const mail=(s,b)=>{const[to,...cc]=CONFIG.emails;return `mailto:${to}?${cc.length?'cc='+cc.join(',')+'&':''}subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`};
+const mailTo=k=>CONFIG.mail[k||'info']+'@'+CONFIG.mail.domain;   // info (default), bookings or filming
+const mail=(s,b,k)=>{const cc=CONFIG.mail.cc||[];return `mailto:${mailTo(k)}?${cc.length?'cc='+cc.join(',')+'&':''}subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`};
 const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
 const params=new URLSearchParams(location.search);
 
@@ -47,20 +48,21 @@ function contactLinks(){
  $$('[data-wa="general"]').forEach(a=>a.href=wa(q0));
  const gq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to ask about a group trip.\n\nDates:\nGroup size:\nDestination or package:\n\nPlease advise on what is possible.`;
  $$('[data-wa="group"]').forEach(a=>a.href=wa(gq));
- $$('[data-em="group"]').forEach(a=>a.href=mail('Group proposal request ['+ref+']',gq));
+ $$('[data-em="group"]').forEach(a=>a.href=mail('Group proposal request ['+ref+']',gq,'bookings'));
  const sq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to ask how I can support The Smiling Children of Mala.\n\nI would like to help with (money, materials or not sure yet):\nMy name:\n\nPlease tell me how support is arranged and used.`;
  $$('[data-wa="support"]').forEach(a=>a.href=wa(sq));
  $$('[data-em="support"]').forEach(a=>a.href=mail('Supporting The Smiling Children of Mala ['+ref+']',sq));
  const mq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to plan a meeting, incentive trip, conference or event.\n\nType of event:\nDates:\nNumber of people:\nPreferred destination:\n\nPlease advise on what is possible.`;
  $$('[data-wa="mice"]').forEach(a=>a.href=wa(mq));
- $$('[data-em="mice"]').forEach(a=>a.href=mail('MICE enquiry ['+ref+']',mq));
+ $$('[data-em="mice"]').forEach(a=>a.href=mail('MICE enquiry ['+ref+']',mq,'bookings'));
  const fq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to discuss support for a film or video production.\n\nType of production:\nLocations in mind:\nDates:\nCrew size:\n\nPlease advise on what is possible.`;
  $$('[data-wa="film"]').forEach(a=>a.href=wa(fq));
- $$('[data-em="film"]').forEach(a=>a.href=mail('Filming enquiry ['+ref+']',fq));
+ $$('[data-em="film"]').forEach(a=>a.href=mail('Filming enquiry ['+ref+']',fq,'filming'));
  const dq=d=>`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like help planning a trip to ${d}.\n\nPreferred dates or month:\nGroup size:\nInterests or special requests:\n\nPlease let me know what is possible.`;
  $$('[data-wadest]').forEach(a=>a.href=wa(dq(a.dataset.wadest)));
- $$('[data-emdest]').forEach(a=>a.href=mail('Trip inquiry ['+ref+']: '+a.dataset.emdest,dq(a.dataset.emdest)));
- $$('[data-ask]').forEach(a=>{const t=TAILOR.find(x=>x.id===a.dataset.ask);if(t)a.href=a.dataset.ch==='wa'?wa(askMsg(t)):mail(`Inquiry [${ref}]: ${t.t}`,askMsg(t))});
+ $$('[data-emdest]').forEach(a=>a.href=mail('Trip inquiry ['+ref+']: '+a.dataset.emdest,dq(a.dataset.emdest),'bookings'));
+ $$('[data-showmail]').forEach(a=>{const t=a.querySelector('span');if(t)t.textContent=mailTo(a.dataset.showmail)});   // visible address on the Filming page, written by the script
+ $$('[data-ask]').forEach(a=>{const t=TAILOR.find(x=>x.id===a.dataset.ask);if(t)a.href=a.dataset.ch==='wa'?wa(askMsg(t)):mail(`Inquiry [${ref}]: ${t.t}`,askMsg(t),'bookings')});
 }
 contactLinks();
 
@@ -213,7 +215,7 @@ if(hasPlanner){
   let m,q=null;
   if(noPrice){m=msgOf(s,null)}
   else{q=quote(s);$('#bk').innerHTML=q.lines.map(l=>`<div><span>${l.k}<small>${l.txt}</small></span><b>${money(l.amt)}</b></div>`).join('');$('#pp').textContent=money(q.perAdult);$('#tot').textContent=money(q.total);$('#disc').textContent=CONFIG.disclaimer;m=msgOf(s,q)}
-  $('#wa').href=wa(m);$('#em').href=mail('Itinerary request ['+ref+']: '+s.p.title,m);lastMsg=m;
+  $('#wa').href=wa(m);$('#em').href=mail('Itinerary request ['+ref+']: '+s.p.title,m,'bookings');lastMsg=m;
  }
  touch=()=>{if(sent)newRef();update()};
  $('#cp').onclick=async()=>{const st=$('#cpS');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(lastMsg);else{const t=document.createElement('textarea');t.value=lastMsg;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-999px';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw 0}st.textContent='Summary copied. Paste it into WhatsApp, an email or a message to Malachite.';sent=true;const cb=$('#cp');cb.classList.add('ok');cb.innerHTML='<svg class="ic"><use href="#i-check"/></svg><span>Copied</span>';clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.classList.remove('ok');cb.innerHTML='<svg class="ic"><use href="#i-copy"/></svg><span>Copy summary</span>'},2600)}catch(_){st.textContent='Copying is not available here. Please use the WhatsApp or email buttons instead.'}};
@@ -431,7 +433,8 @@ if(wtg&&typeof SEASONS!=='undefined'){
  let cur=-1,timer=0;
  const set=m=>{if(m===cur)return;const first=cur<0;cur=m;wtg.dataset.m=m;
   ms.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
-  const pb=ms.querySelector(`[data-m="${m}"]`);if(ms.scrollWidth>ms.clientWidth+2)ms.scrollTo({left:pb.offsetLeft-(ms.clientWidth-pb.offsetWidth)/2,behavior:first||calm?'auto':'smooth'});
+  const pb=ms.querySelector(`[data-m="${m}"]`);if(ms.scrollWidth>ms.clientWidth+2){const mr=ms.getBoundingClientRect(),br=pb.getBoundingClientRect();   /* centre the chosen month: measured on screen, so it works left to right and right to left */
+   ms.scrollTo({left:ms.scrollLeft+(br.left+br.width/2)-(mr.left+mr.width/2),behavior:first||calm?'auto':'smooth'})}
   wtg.querySelectorAll('.wtg-t [data-m]').forEach(c=>c.classList.toggle('on',+c.dataset.m===m));
   const picks=wtgPicks(m,4);
   wtg.querySelectorAll('.wtg-t tr[data-row]').forEach(tr=>tr.classList.toggle('wtg-hl',picks.some(p=>p.id===tr.dataset.row)));
@@ -634,7 +637,7 @@ function tfResults(){
   (pair?`<p class="tf-pair"><b>Have more time?</b> Pair it with ${pair.p.title} (${pair.p.dur}) for ${pair.total>=10?`a journey of about ${pair.total} nights`:'a longer journey'}. Our team joins them into one trip.</p>`:'')+
   `<div class="tf-acts">${planA(best,'btn gold','Plan this trip')}<a class="btn wa" href="${wa(msg)}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a></div><p class="tf-sm">${more(best)}</p></div></article>`+
   `<h3 class="tf-also">Also a great fit</h3><div class="tf-alts">${top.slice(1).map(alt).join('')}</div>`+
-  `<div class="tf-end"><p><b>Something else in mind?</b> Every Malachite journey can be tailor-made around you. <a href="plan.html#planner">Tell us your idea</a> or <a href="${mail('Trip Finder ['+ref+']',msg)}">send your answers by email</a>.</p>`+
+  `<div class="tf-end"><p><b>Something else in mind?</b> Every Malachite journey can be tailor-made around you. <a href="plan.html#planner">Tell us your idea</a> or <a href="${mail('Trip Finder ['+ref+']',msg,'bookings')}">send your answers by email</a>.</p>`+
   `<div class="tf-endb"><button type="button" class="tf-share" data-tfshare><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>Share these matches</span></button><button type="button" class="tf-again" data-tfgo="0" data-tfreset>Start again</button></div></div></div>`;
  $('#tfBody').scrollTop=0;
  try{history.replaceState(null,'',tfLink().replace(location.origin,''))}catch(_){}
@@ -716,7 +719,7 @@ if(mf){
   $('#mbDl').innerHTML=rows.map(([k,v,ph])=>`<div><dt>${k}</dt><dd class="${v?'':'ph'}${!quiet&&prev[k]!==undefined&&prev[k]!==v?' fl':''}">${esc(v||ph)}</dd></div>`).join('');
   prev=Object.fromEntries(rows.map(r=>[r[0],r[1]]));
   meter();
-  const m=msg();$('#mbWa').href=wa(m);$('#mbEm').href=mail(`Event proposal request [${ref}]: ${M.type||'Event'}, ${M.guests} guests`,m);
+  const m=msg();$('#mbWa').href=wa(m);$('#mbEm').href=mail(`Event proposal request [${ref}]: ${M.type||'Event'}, ${M.guests} guests`,m,'bookings');
   try{sessionStorage.setItem('malMICE',JSON.stringify(M))}catch(_){}
  };
  mf.addEventListener('click',e=>{
@@ -752,7 +755,7 @@ if(mf){
   const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   mPrint.innerHTML=`<header><img src="images/malachite-logo-black-480.png" alt="Malachite Travel &amp; Tours"><p>Event brief<br><b>${ref}</b><br>${d}</p></header><h1>${esc(M.type||'Event')}</h1>`+
    `<dl>${brief().filter(r=>r[0]!=='Notes'||r[1]).map(([k,v,ph])=>`<div><dt>${k}</dt><dd>${esc(v||(ph?'Not given':''))}</dd></div>`).join('')}</dl>`+
-   `<footer>Malachite Travel &amp; Tours &middot; WhatsApp +263 775 515 400 &middot; malachitetours@gmail.com<br>Nothing is booked until Malachite sends a proposal and it is confirmed together.</footer>`;
+   `<footer>Malachite Travel &amp; Tours &middot; WhatsApp +263 775 515 400 &middot; info@malachitetours.com<br>Nothing is booked until Malachite sends a proposal and it is confirmed together.</footer>`;
   document.body.appendChild(mPrint);document.body.classList.add('pbrief');
   const im=mPrint.querySelector('img'),go=()=>window.print();
   if(im.complete)go();else{im.onload=im.onerror=go}};
@@ -764,14 +767,14 @@ if(mf){
 /* ---------- Languages: the site is written in English. Other languages use Google's automatic translation, which is loaded only
    once a visitor chooses one (and on the pages they open after that, while the choice stands). Our own menu replaces Google's
    bar and pop-ups, so the design stays the same. Choosing English clears the choice and shows the original text again. ---------- */
-const LANGS=[['en','English','EN'],['fr','Français','FR'],['de','Deutsch','DE'],['nl','Nederlands','NL'],['es','Español','ES'],['it','Italiano','IT'],['pt','Português','PT'],['zh-CN','中文','中文'],['ja','日本語','日本']];
+const LANGS=[['en','English','EN'],['fr','Français','FR'],['de','Deutsch','DE'],['nl','Nederlands','NL'],['es','Español','ES'],['it','Italiano','IT'],['pt','Português','PT'],['zh-CN','中文','中文'],['ja','日本語','日本'],['hi','\u0939\u093f\u0928\u094d\u0926\u0940','HI'],['ar','\u0627\u0644\u0639\u0631\u0628\u064a\u0629','AR']];
 const lngB=$('#lngB'),lngP=$('#lngP');
 /* Short labels that machine translation gets wrong on their own ("Home" as a house, "Packages" as parcels, "May" as "can",
    "Back" as a person's back). Elements marked data-gl="key" show these instead and are left alone by Google; month names come
    from the browser itself (m = short, mn = one letter, ml = full). */
-const GL={home:{fr:'Accueil',de:'Startseite',nl:'Home',es:'Inicio',it:'Home',pt:'In\u00edcio','zh-CN':'\u9996\u9875',ja:'\u30db\u30fc\u30e0'},
- packages:{fr:'Forfaits',de:'Reisepakete',nl:'Reizen',es:'Paquetes',it:'Pacchetti',pt:'Pacotes','zh-CN':'\u65c5\u6e38\u5957\u9910',ja:'\u30c4\u30a2\u30fc'},
- back:{fr:'Retour',de:'Zur\u00fcck',nl:'Terug',es:'Atr\u00e1s',it:'Indietro',pt:'Voltar','zh-CN':'\u8fd4\u56de',ja:'\u623b\u308b'}};
+const GL={home:{fr:'Accueil',de:'Startseite',nl:'Home',es:'Inicio',it:'Home',pt:'In\u00edcio','zh-CN':'\u9996\u9875',ja:'\u30db\u30fc\u30e0',hi:'\u0939\u094b\u092e',ar:'\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629'},
+ packages:{fr:'Forfaits',de:'Reisepakete',nl:'Reizen',es:'Paquetes',it:'Pacchetti',pt:'Pacotes','zh-CN':'\u65c5\u6e38\u5957\u9910',ja:'\u30c4\u30a2\u30fc',hi:'\u092a\u0948\u0915\u0947\u091c',ar:'\u0627\u0644\u0628\u0627\u0642\u0627\u062a'},
+ back:{fr:'Retour',de:'Zur\u00fcck',nl:'Terug',es:'Atr\u00e1s',it:'Indietro',pt:'Voltar','zh-CN':'\u8fd4\u56de',ja:'\u623b\u308b',hi:'\u0935\u093e\u092a\u0938',ar:'\u0631\u062c\u0648\u0639'}};
 const glText=(k,l)=>{const mm=k.match(/^m([nl]?)(\d+)$/);
  if(mm){try{return new Intl.DateTimeFormat(l,{month:mm[1]==='n'?'narrow':mm[1]==='l'?'long':'short'}).format(new Date(2026,+mm[2],15))}catch(_){return ''}}
  return (GL[k]||{})[l]||''};
@@ -792,15 +795,16 @@ if(lngB&&lngP){
   lngP.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-current',b.dataset.lang===cur?'true':'false'))};
  const open=o=>{lngP.hidden=!o;lngB.setAttribute('aria-expanded',o);if(o){const c=lngP.querySelector('[aria-current="true"]');if(c)c.focus()}};
  const done=()=>{clearTimeout(tmo);lngB.classList.remove('busy')};
- const fail=()=>{done();cookie('');cur='en';show();glOff();$('#lngN').textContent='The translation could not load just now. Your browser can also translate this page from its menu.';open(true)};
+ const fail=()=>{done();cookie('');cur='en';show();glOff();document.documentElement.removeAttribute('dir');$('#lngN').textContent='The translation could not load just now. Your browser can also translate this page from its menu.';open(true)};
  const combo=(c,tries=0)=>{const s=$('.goog-te-combo');if(s){if(s.value!==c){s.value=c;s.dispatchEvent(new Event('change'))}return}if(tries<50)setTimeout(()=>combo(c,tries+1),100)};
  window.gtInit=()=>{let el=$('#gtEl');if(!el){el=document.createElement('div');el.id='gtEl';el.className='notranslate';document.body.appendChild(el)}
   try{new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:LANGS.slice(1).map(l=>l[0]).join(','),autoDisplay:false},'gtEl');combo(cur)}catch(_){fail()}};
- const load=()=>{lngB.classList.add('busy');clearTimeout(tmo);tmo=setTimeout(()=>{if(!document.documentElement.classList.contains('translated-ltr'))fail()},15000);
+ const load=()=>{lngB.classList.add('busy');clearTimeout(tmo);tmo=setTimeout(()=>{const c=document.documentElement.classList;if(!c.contains('translated-ltr')&&!c.contains('translated-rtl'))fail()},15000);
   if(window.google&&google.translate&&google.translate.TranslateElement){combo(cur);return}
   if($('#gtJs'))return;
   const s=document.createElement('script');s.id='gtJs';s.async=true;s.src='https://translate.googleapis.com/translate_a/element.js?cb=gtInit';s.onerror=fail;document.head.appendChild(s)};
- new MutationObserver(()=>{if(document.documentElement.classList.contains('translated-ltr'))done()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ /* Google marks the page translated-ltr or translated-rtl (Arabic reads right to left): the page itself then reads in that direction too */
+ new MutationObserver(()=>{const h=document.documentElement,r=h.classList.contains('translated-rtl');if(r||h.classList.contains('translated-ltr'))done();if(r&&h.dir!=='rtl')h.dir='rtl';else if(!r&&h.dir==='rtl')h.removeAttribute('dir')}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  lngB.addEventListener('click',()=>open(lngP.hidden));
  lngP.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;const c=b.dataset.lang;open(false);lngB.focus();
   if(c===cur)return;

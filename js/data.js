@@ -14,11 +14,14 @@
    Malachite has supplied approved prices and replaced the rates. */
 const CONFIG={
   whatsapp:'263775515400',
-  // EMAIL: malachitetours@gmail.com is the address printed in the company brochure, so it is the recipient of planner emails.
-  // The brochure lists malachitetours@gmail.com only. An earlier version also copied admin@malachite-tours.com, but that domain differs from the
-  // official www.malachitetours.com and was never verified, so it is NOT used (visitor enquiries should not go to an unconfirmed address).
-  // To copy another inbox once Malachite confirms it, add it to this list.
-  emails:['malachitetours@gmail.com'],
+  // EMAIL (Director, 3 December 2026): three company mailboxes.
+  //   info     = the website's public address (homepage and every general email)
+  //   bookings = packages, trips, group and MICE enquiries (itinerary requests, Trip Finder, event planner, "Ask about ..." buttons)
+  //   filming  = the Filming page and filming enquiries
+  // Only info@ is written out in full in the pages. bookings@ and filming@ are assembled here by the script, so they do not appear as plain
+  // text in the page source (spam harvesters read the source). Without JavaScript every email link goes to info@.
+  // cc: optional list of addresses copied on every email (for example the old Gmail address while the new mailboxes are tested).
+  mail:{domain:'malachitetours.com',info:'info',bookings:'bookings',filming:'filming',cc:[]},
   showPrices:false,          // planner estimates stay hidden
   showPublishedPrices:false, // all packages are quoted on request; the PRICE table below is kept for reference only and is not shown
   refPrefix:'LE-MK-',

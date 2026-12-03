@@ -134,7 +134,7 @@ AGENCY = {
     "name": "Malachite Travel & Tours", "url": BASE,
     "logo": BASE + "images/malachite-logo-official.png", "image": BASE + "images/hero-victoria-falls.jpg",
     "description": "Tailor-made safaris, tours and Lake Kariba houseboat charters across Zimbabwe, Southern and East Africa. Based in Zimbabwe, with offices in Kariba, Harare and Victoria Falls.",
-    "telephone": "+263775515400", "email": "malachitetours@gmail.com",
+    "telephone": "+263775515400", "email": "info@malachitetours.com",
     "address": {"@type": "PostalAddress", "addressCountry": "ZW"},
     "location": [
         {"@type": "Place", "name": "Kariba office", "address": {"@type": "PostalAddress", "streetAddress": "Stand 643, ZV Mall", "addressLocality": "Kariba", "addressCountry": "ZW"}},

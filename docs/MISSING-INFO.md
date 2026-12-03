@@ -66,7 +66,7 @@ Nothing was invented for this upgrade. Where the brochure, the official website 
 ### A2. Contact details
 | Item | Status |
 |---|---|
-| Brochure details used everywhere | Stand 643, ZV Mall, Kariba; landline +263 61 214 5623; mobile and WhatsApp +263 775 515 400; malachitetours@gmail.com; www.malachitetours.com |
+| Brochure details used everywhere | Stand 643, ZV Mall, Kariba; landline +263 61 214 5623; mobile and WhatsApp +263 775 515 400; info@malachitetours.com (was malachitetours@gmail.com until 3 December 2026); www.malachitetours.com |
 | Removed | "112 Powerline Road" (not in the brochure) and admin@malachite-tours.com. That address has a different domain from your official site and was never verified, so it no longer receives copies of visitor inquiries. To add an inbox back, put it in `CONFIG.emails` in `js/data.js`. |
 | WhatsApp | Confirm +263 775 515 400 is a WhatsApp number that someone watches. |
 | Facebook handle @malachitetours | Carried over from earlier material. Confirm the link. |
@@ -121,7 +121,7 @@ Nothing below has been invented. Items in section 1 are published in this build 
 | Eight partners: BeWildered Safaris, Zambezi Cruise & Safaris, Shearwater Victoria Falls, Brontë The Garden Hotel, Hyatt Regency Harare The Meikles, Victoria Falls Safari Lodge, Camp Mana by Sunpath Safaris, African Sun Hotels and Resorts | Credentials | Names read from logos in the email screenshot. Confirm each is a current partner, the nature of the relationship, and that they agree to be named. Supply their official logo files if you want logos shown. |
 | Eight services (tour packages, hotel and lodge bookings, airport transfers, car hire, houseboat bookings, adventure activities, corporate travel management, travel consultation) | About, Trips | Taken from the company flyer. Confirm each is current, the areas covered, and whether car hire includes a driver. |
 | Tagline "brings a smile to your face" | About | From the flyer. Confirm it is the official line. |
-| Email addresses | Everywhere | malachitetours@gmail.com is in the company signature and is now the main recipient of planner emails. admin@malachite-tours.com is copied but was never verified. Which should be shown? |
+| Email addresses | Everywhere | RESOLVED 3 December 2026 (Director): info@, bookings@ and filming@malachitetours.com replace malachitetours@gmail.com on the website; see ROUND13-NOTES.md ("Three business emails"). |
 | Website address | Not shown | The signature gives www.malachitetour.com, the site uses github.io and the emails use malachite-tours.com. Which is the official domain? |
 | Addresses and numbers | Footer, Plan page | Stand 643, ZV Mall (the flyer adds "Nyamhunga"); 112 Powerline Road; +263 775 515 400; landline +263 61 214 5623. Confirm all are current, and give opening hours. |
 | Kruger / Mpumalanga inclusions | Trips, Destinations | The existing itinerary says exact inclusions are to be confirmed. |
