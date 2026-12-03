@@ -1763,8 +1763,9 @@ html[dir="rtl"] .tf-back .ic{transform:none!important}
 html[dir="rtl"] .dm-back::before{content:"\2192  "}
 html[dir="rtl"] .dm-list a small::after{content:"  \2190"}
 
-/* "MICE" is wrapped so that translation leaves it alone; the wrapper must never change how the sentence flows */
-span[translate="no"]:not([data-gl]){display:inline;margin:0}
+/* "MICE" is wrapped so that translation leaves it alone; the wrapper must never change how the text looks or flows
+   (it takes the size, font and colour of the words around it, for example the "MICE" heading in What We Do on About) */
+span[translate="no"]:not([data-gl]){display:inline;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}
 
 /* ---------- Phone layout (December 2026): on a phone each photo section takes about one screen ----------
    Under 700 px wide, rows marked .phs (homepage: Destinations, Tour Packages, guest reviews, When to Go) scroll sideways,
