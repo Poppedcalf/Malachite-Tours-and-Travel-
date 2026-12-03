@@ -409,7 +409,7 @@ function pcOpen(c,o){const b=c.querySelector('.pcm');c.classList.toggle('open',o
 document.addEventListener('click',e=>{const b=e.target.closest('.pcm');if(!b)return;const c=b.closest('.pc'),o=!c.classList.contains('open');pcOpen(c,o);if(!o&&c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'})});
 
 /* ---------- photo tiles: the description is hidden behind "Read more" so it does not cover the picture ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)return;e.preventDefault();const t=b.closest('.mt');if(!t)return;
+document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)return;e.preventDefault();const t=b.closest('.mt,.mtp');if(!t)return;
  const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?(b.dataset.less||'Show less'):(b.dataset.more||'Read more')});
 /* ---------- When to go: the month calendar on Destinations, "Where to go in <month>" on the homepage, and the best time
    shown in the Trip Finder. All from SEASONS and CLIMATE in js/data.js. ---------- */
@@ -461,9 +461,17 @@ if(wh&&typeof SEASONS!=='undefined'){
  const m=new Date().getMonth(),link=`destinations.html?m=${m+1}#when-to-go`;
  $('#wtgEye').textContent='When to go';$('#wtgH').textContent=`Where to Go in ${MON[m]}`;
  $('#wtgL').textContent=`Three places at their best this month. Every month is good somewhere: see the whole year in our calendar.`;
- wh.innerHTML=wtgPicks(m,3).map((r,i)=>`<a class="xt rv" href="${link}" style="--d:${i*.1}s">${img(r.img,r.alt,'(min-width:900px) 33vw, 100vw')}<span class="xtb"><em>${wtgWhere(r)}</em><b>${r.name}</b><small>${wtgNote(r,m)}</small></span></a>`).join('');
+ wh.innerHTML=wtgPicks(m,3).map((r,i)=>`<a class="xt rv" href="${link}" style="--d:${i*.1}s">${img(r.img,r.alt,'(min-width:700px) 33vw, 80vw')}<span class="xtb"><em>${wtgWhere(r)}</em><b>${r.name}</b><small>${wtgNote(r,m)}</small></span></a>`).join('');
  $('#wtgAll').href=link;watchRv($$('#wtgHome .rv'));
 }
+/* ---------- Phone swipe rows (.phs, homepage): under 700 px wide, Destinations, Tour Packages, guest reviews and When to Go
+   scroll sideways (css/style.css, "Phone layout"). The dots under a row (.sdots, in the page) follow the card in view. ---------- */
+if('IntersectionObserver'in window)$$('.phs').forEach(row=>{const d=row.nextElementSibling,cards=[...row.children];
+ if(!d||!d.classList.contains('sdots')||!cards.length)return;
+ if(d.children.length!==cards.length)d.innerHTML='<i></i>'.repeat(cards.length);
+ const dots=[...d.children],on=i=>dots.forEach((x,j)=>x.classList.toggle('on',j===i));on(0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)on(cards.indexOf(e.target))}),{root:row,threshold:.6});
+ cards.forEach(c=>io.observe(c))});
 /* ---------- Trip Finder ("Help me choose"): four quick questions, then the three Malachite journeys that fit best.
    Opens from any [data-finder] button or link, and from a link ending in #trip-finder (answers can follow it, so a visitor
    can share their matches). Nothing is sent anywhere: answers stay in this browser tab until the visitor chooses WhatsApp,

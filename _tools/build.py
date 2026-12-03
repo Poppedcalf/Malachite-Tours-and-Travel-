@@ -368,7 +368,8 @@ def prerender(body, out):
             home = ('<section class="sec rvw" id="reviews"><div class="wrap">\n'
                     '  <div class="rv shead"><h2>What Our Guests Say</h2><div class="rule"></div>'
                     '<p class="lead muted">Reviews from travellers who journeyed with Malachite.</p></div>\n'
-                    '  <div class="tgrid">' + ''.join(review_card(r, links) for r in home_revs[:3]) + '</div>\n'
+                    '  <div class="tgrid phs">' + ''.join(review_card(r, links) for r in home_revs[:3]) + '</div>\n'
+                    '  <div class="sdots" aria-hidden="true">' + '<i></i>' * len(home_revs[:3]) + '</div>\n'
                     '  <p class="more rv"><a class="lnk" href="testimonials.html">Read all reviews</a>' +
                     (f'<a class="lnk" href="{_esc(links["google"])}" target="_blank" rel="noopener">Google</a>' if links.get('google') else '') +
                     (f'<a class="lnk" href="{_esc(links["tripadvisor"])}" target="_blank" rel="noopener">Tripadvisor</a>' if links.get('tripadvisor') else '') +

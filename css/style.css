@@ -1765,3 +1765,44 @@ html[dir="rtl"] .dm-list a small::after{content:"  \2190"}
 
 /* "MICE" is wrapped so that translation leaves it alone; the wrapper must never change how the sentence flows */
 span[translate="no"]:not([data-gl]){display:inline;margin:0}
+
+/* ---------- Phone layout (December 2026): on a phone each photo section takes about one screen ----------
+   Under 700 px wide, rows marked .phs (homepage: Destinations, Tour Packages, guest reviews, When to Go) scroll sideways,
+   with dots (.sdots) that follow the card in view; "Choose Your African Experience" shows all six as a grid; the homepage
+   team shows photo, name and role, each bio behind "Read more". Tablets and computers keep their layout. */
+.sdots{display:none}
+@media(max-width:699px){
+ .phs{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .phs::-webkit-scrollbar{display:none}
+ .phs>*{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+ .js .phs>.rv{opacity:1;transform:none;transition:none}   /* cards arriving sideways appear at once, not with the scroll-in fade */
+ .mos.phs>.dc{min-height:460px}
+ .tgrid.phs{align-items:flex-start}
+ .js .sdots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:16px}
+ .sdots i{width:7px;height:7px;border-radius:4px;background:rgba(0,75,73,.26);transition:width .3s var(--ease),background-color .3s}
+ .sdots i.on{width:22px;background:var(--gold)}
+ .xps .sdots i{background:rgba(255,255,255,.34)}
+ .xps .sdots i.on{background:var(--gold)}
+ .wtgh-g:empty+.sdots{display:none}
+ /* Choose Your African Experience: all six at a glance; the one-line descriptions show on tablets and computers */
+ #experiences .xgrid{grid-template-columns:1fr 1fr;gap:10px}
+ #experiences .xgrid>.xt{min-height:0;aspect-ratio:4/5}
+ #experiences .xtb{padding:12px 12px 14px}
+ #experiences .xtb b{font-size:1.14rem;line-height:1.15}
+ #experiences .xtb em,#experiences .xtb small,#experiences .xtb .mtb{display:none}
+ /* homepage team */
+ #team .tm4{grid-template-columns:1fr;gap:0}
+ #team .tm4 li{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:16px;align-items:start;padding:18px 0;border-top:1px solid rgba(0,75,73,.18)}
+ #team .tm4 li>.tav{grid-row:1/span 6;width:64px;height:64px;font-size:1.2rem}
+ #team .tm4 li>b{margin-top:0;font-size:1.3rem}
+ #team .tm4 .tq{margin-top:2px;font-size:1rem}
+ #team .tm4 .mtd{margin-top:8px}
+ .js .mtp:not(.open) .mtd{display:none}
+ #team .mtb{justify-self:start;margin-top:6px}
+}
+@media(min-width:700px){.mtp .mtb{display:none}}
+html:not(.js) .mtp .mtb{display:none}
+@media(min-width:700px) and (max-width:899px){.mos{grid-template-columns:1fr 1fr}}
+.team .mtb{color:var(--mal);border-bottom-color:rgba(0,75,73,.45)}
+.team .mtb:hover,.team .mtb:focus-visible{color:var(--deep);border-bottom-color:var(--deep)}
+.team .mtb:focus-visible{outline-color:var(--mal)}
