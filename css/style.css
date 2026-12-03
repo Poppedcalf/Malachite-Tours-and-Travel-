@@ -1762,3 +1762,6 @@ html[dir="rtl"] .tf-next .ic{transform:scaleX(-1)}
 html[dir="rtl"] .tf-back .ic{transform:none!important}
 html[dir="rtl"] .dm-back::before{content:"\2192  "}
 html[dir="rtl"] .dm-list a small::after{content:"  \2190"}
+
+/* "MICE" is wrapped so that translation leaves it alone; the wrapper must never change how the sentence flows */
+span[translate="no"]:not([data-gl]){display:inline;margin:0}
