@@ -13,7 +13,7 @@ Resized to 1920 px at most; camera details and GPS location removed.
 | `traditional-meal.jpg` | 1079x1343 | Plate of traditional food | Food.jpg |
 | `team-portrait-woman.jpg` | 554x804 | Portrait: which team member? (not used until confirmed) | IMG-20261130-WA0001.jpg |
 | `tree-nursery.jpg` | 607x1080 | Tree seedlings in a nursery | IMG-20261130-WA0011.jpg |
-| `kariba-houseboat-bow-view.jpg` | 1920x896 | View from a houseboat over a bay of moored houseboats | IMG-20261130-WA0029.jpg |
+| `kariba-houseboat-bow-view.jpg` | 1920x896 | View from a houseboat over a bay of moored houseboats. In use since 4 December 2026: About Us, Who We Are, cropped to 4:3 as `images/kariba-houseboat-bay-*.jpg` | IMG-20261130-WA0029.jpg |
 | `kariba-houseboats-shore.jpg` | 1920x896 | Houseboats moored at the shore | IMG-20261130-WA0033.jpg |
 | `team-portrait-man-glasses.jpg` | 1440x1920 | Portrait at an Educational Tours stand: which team member? (not used until confirmed) | IMG-20261130-WA0036.jpg |
 | `guests-with-maasai.jpg` | 896x1920 | Group with Maasai men in red shukas | IMG-20261130-WA0042.jpg |
@@ -28,7 +28,7 @@ Resized to 1920 px at most; camera details and GPS location removed.
 | `gonarezhou-graphic.jpg` | 1000x665 | Gonarezhou graphic with the park name written across it: better for social media than the website | IMG-20261130-WA0014.jpg |
 
 ## Previously on the website, no longer used
-Moved out of `images/` on 1 December 2026 when new photos took their places (largest size kept). Several were only in the old photo galleries, which no page shows any more.
+Moved out of `images/` on 1 December 2026 when new photos took their places (largest size kept). Several were only in the old photo galleries, which no page shows any more. `kariba-dam-mist.jpg` followed on 4 December 2026, when the Director asked for a better photo in About Us, Who We Are.
 
 | File | Size |
 |---|---|
@@ -46,6 +46,7 @@ Moved out of `images/` on 1 December 2026 when new photos took their places (lar
 | `great-zimbabwe-tower.jpg` | 640x427 |
 | `harare-night.jpg` | 1200x800 |
 | `houseboat-night.jpg` | 715x334 |
+| `kariba-dam-mist.jpg` | 715x447 |
 | `kariba-dam-spillway.jpg` | 715x402 |
 | `kariba-day-cruiser.jpg` | 640x366 |
 | `kariba-houseboat-day.jpg` | 678x452 |
