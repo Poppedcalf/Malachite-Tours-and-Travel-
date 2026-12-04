@@ -66,6 +66,33 @@ function contactLinks(){
 }
 contactLinks();
 
+/* ---------- When to go helpers, shared by the month calendar (Destinations), "Where to go in <month>" (homepage), the best
+   time shown on packages and in the Trip Finder, and the packages recommended for a month. All from SEASONS and CLIMATE in
+   js/data.js. ---------- */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WCN={zimbabwe:'Zimbabwe','south-africa':'South Africa',botswana:'Botswana',tanzania:'Tanzania',kenya:'Kenya',uganda:'Uganda','other-namibia':'Namibia','other-zambia':'Zambia','other-rwanda':'Rwanda'};
+const andList=xs=>xs.length<2?xs.join(''):xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1];
+const wtgNote=(r,m)=>{for(const [a,b,t] of r.n)if(a<=b?(m>=a&&m<=b):(m>=a||m<=b))return t;return ''};
+const wtgWhere=r=>r.id==='beaches'?'Tanzania and Kenya':WCN[r.sec];
+const wtgBest=r=>{const on=r.r.map(x=>x===3);if(on.filter(Boolean).length>=10)return 'all year';const runs=[];
+ for(let i=0;i<12;i++)if(on[i]&&!on[(i+11)%12]){let j=i;while(on[(j+1)%12]&&(j+1)%12!==i)j=(j+1)%12;runs.push([i,j])}
+ return andList(runs.map(([a,b])=>a===b?MON[a]:`${MON[a]} to ${MON[b]}`))};
+const wtgPicks=(m,n)=>{const rank=r=>r.r[m]*10+(r.star.includes(m)?5:0),per={},out=[];
+ for(const r of SEASONS.filter(r=>r.r[m]>=2&&r.pick!==0).sort((a,b)=>rank(b)-rank(a)||SEASONS.indexOf(a)-SEASONS.indexOf(b))){
+  if((per[r.group]||0)>=2)continue;out.push(r);per[r.group]=(per[r.group]||0)+1;if(out.length===n)break}
+ return out};
+const wtgFor=id=>typeof SEASONS!=='undefined'&&SEASONS.find(r=>r.pk.includes(id));
+/* packages for a month: those whose own best-time place is at its best (or good) that month, most suitable first (headline
+   months, then the calendar order), one per place and at most two from one country */
+const wtgPacks=(m,n)=>{const rank=r=>r.r[m]*10+(r.star.includes(m)?5:0),out=[],per={};
+ for(const r of SEASONS.filter(r=>r.r[m]>=2&&r.pk.length).sort((a,b)=>rank(b)-rank(a)||SEASONS.indexOf(a)-SEASONS.indexOf(b))){
+  const id=r.pk.find(x=>!out.some(o=>o.p.id===x)),p=id&&PK.find(x=>x.id===id);if(!p||(per[p.cat]||0)>=2)continue;
+  per[p.cat]=(per[p.cat]||0)+1;out.push({p,r:r.r[m]});if(out.length===n)break}
+ return out};
+const wtgPk1=r=>{const id=[...r.pk,...(r.also||[])][0];return id&&PK.find(x=>x.id===id)};   // the package offered for a place
+const MOCK=params.get('mock')||'',MNOW=new Date().getMonth();   // TEMPORARY: ?mock=a|b|c shows the recommended-package mock-ups
+const pkWhen=(p,cls)=>{const r=MOCK.includes('c')&&typeof SEASONS!=='undefined'&&wtgFor(p.id);return r?`<p class="${cls}"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Best time: ${wtgBest(r)}</p>`:''};
+const pkNow=(p,cls)=>{const r=MOCK.includes('c')&&typeof SEASONS!=='undefined'&&wtgFor(p.id);return r&&r.r[MNOW]===3?`<span class="${cls}">Best in ${MON[MNOW]}</span>`:''};
 /* ---------- packages page: filterable card grid. Published prices (PRICE in data.js) are shown per adult; everything else is "Request a Quote" ---------- */
 const priceOf=id=>{const pr=typeof PRICE!=='undefined'&&PRICE[id];return pr&&pr.status==='published'&&CONFIG.showPublishedPrices?pr:null};
 const catName=c=>c==='Kariba Houseboats'?'Lake Kariba houseboats':c==='Educational Tours'?'Educational tours':c;
@@ -78,8 +105,8 @@ if(hasJourneys){
  /* the experience filter row was removed from the page (Round 12); an experience chosen on the homepage (?exp=) still narrows the list, with a 'Show all packages' button to clear it */
  const xtabs=()=>{if($('#xtabs'))$('#xtabs').innerHTML=xs.map(x=>`<button class="tab" data-x="${x.id}" aria-pressed="${x.id===curX}">${x.t}</button>`).join('')};
  const card=p=>{const pr=priceOf(p.id),cn=catName(p.cat),ch=p.cat==='Kariba Houseboats';
-  return `<article class="pc" id="pk-${p.id}"><div class="pc-img${p.img?'':' nophoto'}">${p.img?img(p.img,p.alt,'(min-width:1040px) 33vw, (min-width:700px) 50vw, 100vw'):`<span>${cn}</span>`}<span class="badge">${p.dur}</span></div>`+
-  `<div class="pc-b"><p class="cat">${cn}</p><h3>${p.title}</h3><ol class="route" aria-label="Route">${p.route.map(r=>`<li>${r}</li>`).join('')}</ol><div class="pcx" id="pcx-${p.id}"><p class="pc-d">${p.desc}</p><button type="button" class="lnk dk pcm" aria-expanded="false" aria-controls="pcx-${p.id}" hidden>Read more</button><ul class="chips" aria-label="Activities">${(p.act||p.hl).map(h=>`<li>${h}</li>`).join('')}</ul></div>`+
+  return `<article class="pc" id="pk-${p.id}"><div class="pc-img${p.img?'':' nophoto'}">${p.img?img(p.img,p.alt,'(min-width:1040px) 33vw, (min-width:700px) 50vw, 100vw'):`<span>${cn}</span>`}<span class="badge">${p.dur}</span>${pkNow(p,'pc-now')}</div>`+
+  `<div class="pc-b"><p class="cat">${cn}</p><h3>${p.title}</h3><ol class="route" aria-label="Route">${p.route.map(r=>`<li>${r}</li>`).join('')}</ol>${pkWhen(p,'pc-when')}<div class="pcx" id="pcx-${p.id}"><p class="pc-d">${p.desc}</p><button type="button" class="lnk dk pcm" aria-expanded="false" aria-controls="pcx-${p.id}" hidden>Read more</button><ul class="chips" aria-label="Activities">${(p.act||p.hl).map(h=>`<li>${h}</li>`).join('')}</ul></div>`+
   `<div class="pc-price">${pr?`From <b>${money(pr.amt)}</b> ${pr.basis}`:`<b>Price on request</b><small>Send your dates and group size and we will quote.</small>`}</div>`+
   `<div class="acts"><button class="btn ghost" data-open="${p.id}" aria-label="View itinerary: ${p.title}">Itinerary</button><button class="btn gold" data-plan="${p.id}" aria-label="Request a quote: ${p.title}">Request a Quote</button></div></div></article>`};
  const inX=p=>curX==='all'||(xs.find(x=>x.id===curX).ids||[]).includes(p.id);
@@ -411,20 +438,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pcm');if(!b)ret
 /* ---------- photo tiles: the description is hidden behind "Read more" so it does not cover the picture ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('.mtb');if(!b)return;e.preventDefault();const t=b.closest('.mt,.mtp');if(!t)return;
  const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?(b.dataset.less||'Show less'):(b.dataset.more||'Read more')});
-/* ---------- When to go: the month calendar on Destinations, "Where to go in <month>" on the homepage, and the best time
-   shown in the Trip Finder. All from SEASONS and CLIMATE in js/data.js. ---------- */
-const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const WCN={zimbabwe:'Zimbabwe','south-africa':'South Africa',botswana:'Botswana',tanzania:'Tanzania',kenya:'Kenya',uganda:'Uganda','other-namibia':'Namibia','other-zambia':'Zambia','other-rwanda':'Rwanda'};
-const wtgNote=(r,m)=>{for(const [a,b,t] of r.n)if(a<=b?(m>=a&&m<=b):(m>=a||m<=b))return t;return ''};
-const wtgWhere=r=>r.id==='beaches'?'Tanzania and Kenya':WCN[r.sec];
-const wtgBest=r=>{const on=r.r.map(x=>x===3);if(on.filter(Boolean).length>=10)return 'all year';const runs=[];
- for(let i=0;i<12;i++)if(on[i]&&!on[(i+11)%12]){let j=i;while(on[(j+1)%12]&&(j+1)%12!==i)j=(j+1)%12;runs.push([i,j])}
- return andList(runs.map(([a,b])=>a===b?MON[a]:`${MON[a]} to ${MON[b]}`))};
-const wtgPicks=(m,n)=>{const rank=r=>r.r[m]*10+(r.star.includes(m)?5:0),per={},out=[];
- for(const r of SEASONS.filter(r=>r.r[m]>=2&&r.pick!==0).sort((a,b)=>rank(b)-rank(a)||SEASONS.indexOf(a)-SEASONS.indexOf(b))){
-  if((per[r.group]||0)>=2)continue;out.push(r);per[r.group]=(per[r.group]||0)+1;if(out.length===n)break}
- return out};
-const wtgFor=id=>typeof SEASONS!=='undefined'&&SEASONS.find(r=>r.pk.includes(id));
+/* ---------- When to go: the month calendar on Destinations and "Where to go in <month>" on the homepage (the shared helpers are
+   above the Packages page code). ---------- */
 const wtg=$('#wtg');
 if(wtg&&typeof SEASONS!=='undefined'){
  $$('[data-wtgjs]').forEach(x=>x.hidden=false);
@@ -440,7 +455,8 @@ if(wtg&&typeof SEASONS!=='undefined'){
   wtg.querySelectorAll('.wtg-t tr[data-row]').forEach(tr=>tr.classList.toggle('wtg-hl',picks.some(p=>p.id===tr.dataset.row)));
   spot.innerHTML=`<div class="wtg-sp"><p class="wtg-mo"><span data-gl="ml${m}">${MON[m]}</span>${m===now?'<em class="now">This month</em>':''}</p><h3>Where to go in ${MON[m]}</h3>`+
    `<div class="wtg-cl"><p><b>Southern Africa</b>${CLIMATE.south[m]}</p><p><b>East Africa</b>${CLIMATE.east[m]}</p></div>`+
-   `<ul class="wtg-pk">${picks.map((r,i)=>`<li style="--i:${i}"><a href="#${r.sec}"><span class="wtg-ph">${img(r.img,r.alt,'96px')}</span><span><span class="wtg-pn"><b>${r.name}</b><em class="r${r.r[m]}">${r.r[m]===3?'Best':'Good'}</em></span><small>${wtgNote(r,m)}</small></span></a></li>`).join('')}</ul></div>`;
+   `<ul class="wtg-pk">${picks.map((r,i)=>`<li style="--i:${i}"><a href="#${r.sec}"><span class="wtg-ph">${img(r.img,r.alt,'96px')}</span><span><span class="wtg-pn"><b>${r.name}</b><em class="r${r.r[m]}">${r.r[m]===3?'Best':'Good'}</em></span><small>${wtgNote(r,m)}</small></span></a>${(p=>p?`<a class="wtg-pkl" href="packages.html#pk-${p.id}">Package: ${p.title}<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></a>`:'')(MOCK.includes('b')&&wtgPk1(r))}</li>`).join('')}</ul>`+
+   (MOCK.includes('a')?`<div class="wtg-pks"><p class="wtg-pkh">Packages for ${MON[m]}</p>${wtgPacks(m,3).map(({p,r})=>`<a href="packages.html#pk-${p.id}"><span><b>${p.title}</b><small>${p.dur}</small></span><i class="r${r}">${r===3?'Best':'Good'}</i></a>`).join('')}</div>`:'')+'</div>';
  };
  const stop=()=>{if(!timer)return;clearInterval(timer);timer=0;play.setAttribute('aria-pressed','false');play.querySelector('span').textContent='Play the year';play.querySelector('use').setAttribute('href','#i-play')};
  const pick=m=>{stop();set(m)};
@@ -461,9 +477,16 @@ if(wh&&typeof SEASONS!=='undefined'){
  const m=new Date().getMonth(),link=`destinations.html?m=${m+1}#when-to-go`;
  $('#wtgEye').textContent='When to go';$('#wtgH').textContent=`Where to Go in ${MON[m]}`;
  $('#wtgL').textContent=`Three places at their best this month. Every month is good somewhere: see the whole year in our calendar.`;
- wh.innerHTML=wtgPicks(m,3).map((r,i)=>`<a class="xt rv" href="${link}" style="--d:${i*.1}s">${img(r.img,r.alt,'(min-width:700px) 33vw, 80vw')}<span class="xtb"><em>${wtgWhere(r)}</em><b>${r.name}</b><small>${wtgNote(r,m)}</small></span></a>`).join('');
+ wh.innerHTML=wtgPicks(m,3).map((r,i)=>{const p=MOCK.includes('b')&&wtgPk1(r);
+  return `<a class="xt rv" href="${p?`packages.html#pk-${p.id}`:link}" style="--d:${i*.1}s">${img(r.img,r.alt,'(min-width:700px) 33vw, 80vw')}<span class="xtb"><em>${wtgWhere(r)}</em><b>${r.name}</b><small>${wtgNote(r,m)}</small>`+
+  (MOCK.includes('b')?`<span class="xt-pk">${p?`Our package: ${p.title}`:'See it in our calendar'}<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></span>`:'')+'</span></a>'}).join('');
+ if(MOCK.includes('a')){const ps=wtgPacks(m,3),d=document.createElement('div');d.className='wpk';
+  d.innerHTML=`<p class="wpk-h">Packages for ${MON[m]}</p><div class="wpk-g">${ps.map(({p,r},i)=>`<a class="wpk-c rv" style="--d:${i*.08}s" href="packages.html#pk-${p.id}"><span class="wpk-ph">${img(p.img,p.alt,'96px')}</span><span class="wpk-b"><b>${p.title}</b><span class="wpk-rt">${p.route.join(' · ')}</span><small>${p.dur}<i class="r${r}">${r===3?'Best':'Good'} in ${MON[m]}</i></small></span></a>`).join('')}</div>`;
+  const dots=wh.nextElementSibling;(dots&&dots.classList.contains('sdots')?dots:wh).after(d);watchRv($$('.wpk .rv'))}
  $('#wtgAll').href=link;watchRv($$('#wtgHome .rv'));
 }
+if(MOCK.includes('c')&&typeof SEASONS!=='undefined')$$('.xp').forEach(x=>{const a=x.querySelector('a[href*="#pk-"]'),p=a&&PK.find(q=>q.id===a.getAttribute('href').split('#pk-')[1]);if(!p)return;
+ x.querySelector('h3').insertAdjacentHTML('afterend',pkWhen(p,'xp-when'));x.querySelector('.xpbadge').insertAdjacentHTML('afterend',pkNow(p,'xp-now'))});
 /* ---------- Phone swipe rows (.phs, homepage): under 700 px wide, Destinations, Tour Packages, guest reviews and When to Go
    scroll sideways (css/style.css, "Phone layout"). The dots under a row (.sdots, in the page) follow the card in view. ---------- */
 if('IntersectionObserver'in window)$$('.phs').forEach(row=>{const d=row.nextElementSibling,cards=[...row.children];
@@ -541,7 +564,6 @@ const TFREG={zim:['Zimbabwe'],south:['South Africa','Botswana'],east:['Tanzania'
 const tfNights=p=>{const m=/(\d+)\s*night/.exec(p.dur||'');return m?+m[1]:0};
 const tfBand=n=>!n?'':n<=5?'short':n<=9?'week':'long';
 const tfLab=(list,k)=>(list.find(x=>x[0]===k)||[,''])[1];
-const andList=xs=>xs.length<2?xs.join(''):xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1];
 const tfCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tfA={who:'',love:[],where:'',time:''},tfS=0,tfD=null,tfFrom=null,tfT=0;
 const tfOk=a=>a&&TF.who.some(x=>x[0]===a.who)&&a.who!=='business'&&Array.isArray(a.love)&&a.love.length>0&&a.love.length<4&&a.love.every(k=>TF.love.some(x=>x[0]===k))&&TF.where.some(x=>x[0]===a.where)&&TF.time.some(x=>x[0]===a.time);
