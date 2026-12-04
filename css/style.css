@@ -454,7 +454,26 @@ figcaption{font-size:.84rem;color:rgba(26,26,26,.68);padding-top:10px}
 .awc small{display:block;font-size:.88rem;font-weight:500;color:var(--gold2);letter-spacing:.03em;margin-bottom:8px}
 .awc b{display:block;font:600 1.9rem/1.1 var(--serif);color:var(--mal)}
 .awc p{margin-top:10px;font-size:.98rem}
-@media(min-width:800px){.aw{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:800px){.aw{grid-template-columns:repeat(2,1fr)}}
+/* Credentials: certificate photo and ZTA logo (4 December 2026) */
+.awf{display:grid;gap:22px}
+.awp{margin:0}
+.awi{position:relative;overflow:hidden;background:#efe9dc;box-shadow:0 10px 26px rgba(0,48,47,.14)}
+.awi img{display:block;width:100%;height:auto;transition:transform .6s var(--ease)}
+.awz{position:static;display:block;width:0;height:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:zoom-in}
+.awz::after{content:"";position:absolute;inset:0;z-index:1}
+.awz>span{position:absolute;right:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(0,48,47,.86);color:#fff;font-size:.84rem;font-weight:600;line-height:1.2;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.awz:focus-visible>span{outline:3px solid var(--gold);outline-offset:3px}
+.awz:focus{outline:none}
+@media(hover:hover){.awi:hover img{transform:scale(1.025)}.awi:hover .awz>span{background:var(--mal)}}
+.awp figcaption{padding-top:12px}
+.awl img{display:block;width:88px;height:88px;margin-bottom:16px}
+@media(min-width:800px){
+  .awf{grid-column:1/-1;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:center;padding:clamp(24px,2.6vw,34px)}
+  .awf .awt b{font-size:2.3rem}
+}
+@media(min-width:1100px){.awl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;align-items:start}.awl img{width:110px;height:110px;margin:0}}
+@media(prefers-reduced-motion:reduce){.awi img{transition:none}.awi:hover img{transform:none}}
 .pt{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .pt li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:150px;padding:18px 14px;background:#fff;border:1px solid rgba(0,75,73,.14);border-bottom:3px solid var(--gold);color:var(--mal)}
 .pt .plg{display:flex;align-items:center;justify-content:center;width:100%;height:64px}.pt .plg:empty{display:none}.pt .plg img{max-height:100%;max-width:80%;width:auto;object-fit:contain}
@@ -1912,3 +1931,34 @@ html:not(.js) .mtp .mtb{display:none}
 .wc-f .fine{font-size:.8rem;color:rgba(26,26,26,.62)}
 .wcd .mf .btn{min-height:44px;padding:.5rem 1.1rem}
 @media(max-width:519px){.wc-add:has(.wc-qr:not([hidden])){grid-template-columns:1fr;justify-items:center;text-align:center}.wc-id{justify-content:center}.wc-f .btn.gold{justify-self:stretch}}
+
+/* ---------- Recommended packages (options B and C, chosen 4 December 2026) ---------- */
+/* B: each month's pick leads to its package (homepage "Where to Go in <month>", Destinations calendar) */
+.xt:has(.xt-pk)::after{background:linear-gradient(180deg,rgba(0,32,31,0) 22%,rgba(0,32,31,.9) 70%)}
+.xt-pk{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3);font-size:.86rem;font-weight:600;color:#fff}
+.xt-pk .ic{width:16px;height:16px;flex:none;transition:transform .3s var(--ease)}
+.xt:hover .xt-pk .ic{transform:translateX(4px)}
+[dir="rtl"] .xt-pk .ic,[dir="rtl"] .wtg-pkl .ic{transform:scaleX(-1)}
+[dir="rtl"] .xt:hover .xt-pk .ic,[dir="rtl"] .wtg-pk a.wtg-pkl:hover .ic{transform:scaleX(-1) translateX(4px)}
+.wtg-pk li:has(.wtg-pkl)>a:first-child{border-radius:6px 6px 0 0}
+.wtg-pk a.wtg-pkl{display:flex;align-items:center;gap:6px;margin-top:-1px;padding:9px 12px;border-radius:0 0 6px 6px;background:#FBF8F2;font-size:.86rem;font-weight:600;color:var(--mal)}
+.wtg-pk a.wtg-pkl:hover{transform:none;box-shadow:none}
+.wtg-pk a.wtg-pkl .ic{width:15px;height:15px;flex:none;transition:transform .3s var(--ease)}
+.wtg-pk a.wtg-pkl:hover .ic{transform:translateX(4px)}
+/* C: best time on every package; "Best in <month>" on those at their best now */
+.pc-when{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.88rem;font-weight:500;color:var(--mal)}
+.pc-when .ic,.xp-when .ic{width:17px;height:17px;flex:none;color:var(--gold2)}
+/* "Best in <month>": a white tab just under the duration label. Stacked, not side by side, so the two never run into each other
+   on narrow cards (phones, tablets) or with long labels ("Duration on request", "Best in September"). */
+.pc-now,.xp-now{position:absolute;z-index:2;left:0;top:calc(39px + .88rem*1.7);padding:5px 14px 5px 16px;border-radius:0 20px 20px 0;background:#fff;color:var(--deep);font-size:.76rem;font-weight:600;line-height:1.5;letter-spacing:.03em;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.xp-now{top:calc(43px + .86rem*1.7);padding-left:14px}
+.xp-when{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:.9rem;color:#F3DA85;text-shadow:0 1px 6px rgba(0,20,19,.7)}
+.xp-when .ic{color:#F3DA85}
+/* homepage Tour Packages: the best time line makes the text one line taller, so the shading starts that much higher and the title
+   keeps the backdrop it had before */
+.xp:has(.xp-when)::after{background:linear-gradient(0deg,rgba(0,32,31,.92) 0,rgba(0,32,31,.62) 40%,rgba(0,32,31,0) 72%)}
+/* small phones: the text never rises into the labels at the top (long titles wrap to three lines there); the card grows taller
+   instead. The extra top padding is empty space inside the card, so wider screens look exactly as before. */
+.xp .xpb{padding-top:calc(48px + .86rem*1.7)}
+.xp:has(.xp-now) .xpb{padding-top:calc(65px + .86rem*1.7 + .76rem*1.5)}
+@media(prefers-reduced-motion:reduce){.xt-pk .ic,.wtg-pk a.wtg-pkl .ic{transition:none}}

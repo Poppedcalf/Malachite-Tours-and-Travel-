@@ -115,9 +115,9 @@ Nothing below has been invented. Items in section 1 are published in this build 
 
 | Item | Where it appears | What to confirm |
 |---|---|---|
-| "Africa Travel 100" award | Credentials page | Read from a small photo of a plaque in the email screenshot. Year, awarding body and exact wording are not legible. The existing homepage says "African Top 100 Tour Operators": confirm the correct wording and send a clear photo of the plaque. |
+| "Africa Travel 100" award | Credentials page | RECEIVED 4 December 2026: photo of the framed certificate, now on the Credentials page. It reads "Cephas Shoniwa, Team Leader - Malachite Tours, Zimbabwe. Winner. Africa Travel 100 Global Leaders 2024", signed Ikechi Uko, www.atqnews.com. Still to decide: the site's wording "African Top 100 Tour Operators" (homepage strip and Credentials card) is not on the certificate; and the certificate spells the surname "Shoniwa" where the site has "Shonhiwa". |
 | "Best Tour Operator Stand, 2024, Sanganai World Tourism Expo" | Credentials page | Read from the second plaque. Confirm the exact title, event name and year. |
-| Zimbabwe Tourism Authority (ZTA) affiliation | Home, Credentials | Membership type, number and year; permission to use the ZTA name. |
+| Zimbabwe Tourism Authority (ZTA) affiliation | Home, Credentials | ZTA logo supplied by Malachite on 4 December 2026 (shown on Credentials). Still open: membership type, number and year. |
 | Eight partners: BeWildered Safaris, Zambezi Cruise & Safaris, Shearwater Victoria Falls, Brontë The Garden Hotel, Hyatt Regency Harare The Meikles, Victoria Falls Safari Lodge, Camp Mana by Sunpath Safaris, African Sun Hotels and Resorts | Credentials | Names read from logos in the email screenshot. Confirm each is a current partner, the nature of the relationship, and that they agree to be named. Supply their official logo files if you want logos shown. |
 | Eight services (tour packages, hotel and lodge bookings, airport transfers, car hire, houseboat bookings, adventure activities, corporate travel management, travel consultation) | About, Trips | Taken from the company flyer. Confirm each is current, the areas covered, and whether car hire includes a driver. |
 | Tagline "brings a smile to your face" | About | From the flyer. Confirm it is the official line. |
