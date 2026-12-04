@@ -215,7 +215,7 @@ if(hasPlanner){
   let m,q=null;
   if(noPrice){m=msgOf(s,null)}
   else{q=quote(s);$('#bk').innerHTML=q.lines.map(l=>`<div><span>${l.k}<small>${l.txt}</small></span><b>${money(l.amt)}</b></div>`).join('');$('#pp').textContent=money(q.perAdult);$('#tot').textContent=money(q.total);$('#disc').textContent=CONFIG.disclaimer;m=msgOf(s,q)}
-  $('#wa').href=wa(m);$('#em').href=mail('Itinerary request ['+ref+']: '+s.p.title,m,'bookings');lastMsg=m;
+  $('#wa').href=wa(m);$('#em').href=mail('Itinerary request ['+ref+']: '+s.p.title,m);lastMsg=m;
  }
  touch=()=>{if(sent)newRef();update()};
  $('#cp').onclick=async()=>{const st=$('#cpS');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(lastMsg);else{const t=document.createElement('textarea');t.value=lastMsg;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-999px';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw 0}st.textContent='Summary copied. Paste it into WhatsApp, an email or a message to Malachite.';sent=true;const cb=$('#cp');cb.classList.add('ok');cb.innerHTML='<svg class="ic"><use href="#i-check"/></svg><span>Copied</span>';clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.classList.remove('ok');cb.innerHTML='<svg class="ic"><use href="#i-copy"/></svg><span>Copy summary</span>'},2600)}catch(_){st.textContent='Copying is not available here. Please use the WhatsApp or email buttons instead.'}};
@@ -246,6 +246,46 @@ if(qi){
 /* ---------- team profiles: listed automatically once TEAM in data.js has entries ---------- */
 const tmL=$('#teamList');
 if(tmL&&typeof TEAM!=='undefined'&&TEAM.length){tmL.hidden=false;tmL.innerHTML=TEAM.map(m=>`<li>${m.img?img(m.img,m.alt||m.name,'(min-width:900px) 25vw, 50vw'):''}<b>${m.name}</b><small>${m.role}</small>${m.bio?`<p>${m.bio}</p>`:''}</li>`).join('')}
+
+/* ---------- WeChat (Director, 4 December 2026): visitors from China use WeChat rather than WhatsApp.
+   Every "WeChat" link (data-wc) opens the WeChat window. Until Malachite's account is set in CONFIG.wechat, the window asks for the
+   visitor's own WeChat ID and sends it to info@ by email; once it is set, the window also shows the QR code to scan and the ID to
+   copy. For visitors who are probably in mainland China (Chinese as the browser's first language, a mainland time zone, the
+   WeChat browser, or Chinese chosen in our language menu) the floating chat button becomes a WeChat button. Add ?chat=wechat
+   to any address to see the site that way, or link to #wechat to open the window. ---------- */
+const wcd=$('#wcd');
+const wcChina=(()=>{let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ const l=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+ return params.get('chat')==='wechat'||/MicroMessenger/i.test(navigator.userAgent)||/googtrans=\/en\/zh-CN/.test(document.cookie)
+  ||/^zh(-(cn|hans(-cn)?))?$/i.test(l)||/^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar)|PRC)$/.test(tz)})();
+if(wcd&&wcd.showModal){
+ const W=CONFIG.wechat||{},fId=$('#wcI'),fN=$('#wcN'),fM=$('#wcM'),send=$('#wcSend'),er=$('#wcE');
+ const open=e=>{if(e)e.preventDefault();if(!wcd.open)wcd.showModal();setTimeout(()=>(W.id?$('#wcCopy'):fId).focus({preventScroll:true}),60)};   // the window opens at the top (QR code in view)
+ document.addEventListener('click',e=>{if(e.target.closest('[data-wc]'))open(e)});
+ wcd.addEventListener('click',e=>{if(e.target===wcd)wcd.close()});
+ if(W.id){$('.wc-add').hidden=false;$('#wcId').textContent=W.id;
+  if(W.qr){const q=$('#wcQr');q.src=W.qr;q.hidden=false}
+  const how=(e,z)=>$('.wc-how').innerHTML=`${e} <span lang="zh-CN" translate="no">${z}</span>`;   // what to do with the code depends on the device
+  if(!W.qr)how('Copy our WeChat ID, then search for it under Add Contacts in WeChat.','复制我们的微信号，在微信“添加朋友”中搜索。');
+  else if(/MicroMessenger/i.test(navigator.userAgent))how('Press and hold the code to add us.','长按识别二维码，添加我们为好友。');
+  else if(matchMedia('(pointer:coarse)').matches)how('Save the code, then in WeChat tap Scan and choose it from your photos. Or copy our WeChat ID.','保存二维码图片，然后在微信“扫一扫”中从相册选择；或复制我们的微信号。');
+  $('#wcOpen').hidden=!matchMedia('(pointer:coarse)').matches;   // phones only: opens the WeChat app
+  $('#wcCopy').onclick=async()=>{let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(W.id);ok=true}}catch(e){}
+   if(!ok){const t=document.createElement('textarea');t.value=W.id;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';wcd.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
+   $('#wcCopy span').textContent=ok?'Copied':'Copy'}}
+ const body=()=>{const v=x=>x.value.trim();return `Hello Malachite Travel & Tours,\n\nPlease add me on WeChat so we can talk about a trip.\n\nMy WeChat ID: ${v(fId)}`+
+  (v(fN)?`\nMy name: ${v(fN)}`:'')+(v(fM)?`\n\n${v(fM)}`:'')+`\n\n[Ref: ${ref}]`};
+ const upd=()=>{send.href=mail('WeChat contact request ['+ref+']',body());if(fId.value.trim())er.textContent=''};
+ [fId,fN,fM].forEach(x=>x.addEventListener('input',upd));upd();
+ send.addEventListener('click',e=>{upd();if(!fId.value.trim()){e.preventDefault();er.textContent='Please enter your WeChat ID. 请填写您的微信号。';fId.focus()}});
+ wcd.addEventListener('close',()=>{$('#wcCopy span')&&($('#wcCopy span').textContent='Copy')});
+ const fab=$('#wafab');
+ if(wcChina&&fab){fab.removeAttribute('data-wa');fab.removeAttribute('target');fab.href='#wechat';fab.dataset.wc='';fab.classList.add('wc');
+  fab.setAttribute('aria-label','Chat with Malachite Travel & Tours on WeChat');fab.querySelector('use').setAttribute('href','#i-wc');
+  fab.querySelector('.wf-t').textContent='WeChat 微信';fab.parentElement.setAttribute('aria-label','WeChat chat')}
+ if(location.hash==='#wechat')open();
+ addEventListener('hashchange',()=>{if(location.hash==='#wechat')open()});
+}
 
 /* ---------- floating WhatsApp button: steps aside whenever a section would sit underneath it ----------
    Hidden while any contact section, the planner, the footer (or, on wide screens, the strip at the bottom of the homepage hero)
@@ -720,7 +760,7 @@ if(mf){
   return [['Event',M.type,'Choose an event type'],['Guests',M.guests+(M.guests===1?' guest':' guests')+(M.from?', travelling from '+lc(M.from):'')],
    ['When',when],['Where',andList(M.where),'Choose places, or ask us to suggest'],
    ['We arrange',M.svc.length?andList(M.svc.map(lc)).replace(/^./,c=>c.toUpperCase()):'','Choose what we should arrange'],
-   ['Budget',M.budget||'Not sure yet'],['Organisation',M.org,'Not given'],['Contact',[M.name,M.contact].filter(Boolean).join(', '),'Add your name and phone or email'],['Notes',M.notes,'']];
+   ['Budget',M.budget||'Not sure yet'],['Organisation',M.org,'Not given'],['Contact',[M.name,M.contact].filter(Boolean).join(', '),'Add your name and phone, email or WeChat ID'],['Notes',M.notes,'']];
  };
  const msg=()=>`Hello Malachite Travel & Tours,\n\nPlease prepare a proposal for our event [Ref: ${ref}].\n\n`+
   brief().filter(r=>r[1]||r[0]!=='Notes').map(([k,v])=>`${k}: ${v||(k==='Where'?'Please suggest':k==='We arrange'?'To discuss':'Not given')}`).join('\n')+

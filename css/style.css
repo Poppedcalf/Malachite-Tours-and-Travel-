@@ -1141,8 +1141,8 @@ dialog[open] #mD li:nth-child(5){animation-delay:.28s}dialog[open] #mD li:nth-ch
 .btn.wa{position:relative;overflow:hidden;isolation:isolate}
 .btn.wa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
 @media(hover:hover) and (pointer:fine){.btn.wa::after{transition:transform .8s var(--ease)}.btn.wa:hover::after{transform:translateX(120%)}}
-.sum .wa-main{min-height:58px;font-size:1.05rem;margin-top:18px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
-.sum #sumFull:not([hidden]) .wa-main::after{animation:shine 6s var(--ease) 1s 3}
+.sum .em-main{min-height:58px;font-size:1.05rem;margin-top:18px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.sum #sumFull:not([hidden]) .em-main::after{animation:shine 6s var(--ease) 1s 3}
 .sact{display:grid;gap:10px;margin-top:10px}
 .sact .btn{margin-top:0}
 @media(min-width:600px) and (max-width:959px){.sact{grid-template-columns:1fr 1fr}.sact .btn{padding:.7rem 1rem}}
@@ -1282,7 +1282,8 @@ header.top.sm nav.main .ndb a:hover,header.top.sm nav.main .ndb a:focus-visible{
 /* ---------- Destinations: interactive map (1 December 2026) ---------- */
 .dmap-sec{background:var(--warm)}
 .dmap{margin-top:36px;display:grid;gap:26px}
-@media(min-width:960px){.dmap{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:44px;align-items:center}}
+@media(min-width:960px){.dmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}}
+@media(min-width:600px) and (max-width:959px){.dm-box{width:100%;max-width:560px;margin-inline:auto}}   /* Director, 4 December 2026: a bit smaller */
 .dm-box{position:relative;border:1px solid rgba(0,75,73,.12);background:#E2EAEE;overflow:hidden;border-radius:var(--r)}
 .dm-svg{display:block;width:100%;height:auto;touch-action:manipulation}
 .dm-sea{fill:#E2EAEE}
@@ -1876,3 +1877,38 @@ html:not(.js) .mtp .mtb{display:none}
  .hm-list a{min-height:44px;font-size:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){.hm-list a>span{transition:none}.js .hm.in .dm-c,.js .hm.in .dm-r,.js .hm.in .hm-l path,.js .hm.in .hm-l circle,.js .hm.in .hm-l text{animation:none}}
+
+/* ---------- WeChat (Director, 4 December 2026) ---------- */
+.btn.wc{background:#07C160;color:#06301a;font-weight:600;--wc-gap:#07C160}   /* dark text, as on the WhatsApp buttons: 6.1:1 (white would be 2.4:1) */
+.btn.wc:hover{background:#06AD56;--wc-gap:#06AD56}
+.btn.wc .ic{width:1.35em;height:1.35em}
+.cc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.wafab.wc .wf-i{background:#07C160;--wc-gap:#07C160}
+.wafab.wc .wf-i::after{border-color:#07C160}
+@media(max-width:699px){.wafab.wc{background:#07C160;--wc-gap:#07C160}.wafab.wc .wf-i{background:transparent}}
+.wcd{max-width:540px}
+.wcd .mh{align-items:center}
+.wc-hd{display:flex;align-items:center;gap:14px}
+.wc-bd{display:grid;place-items:center;width:50px;height:50px;flex:none;border-radius:50%;background:#07C160;color:#fff;--wc-gap:#07C160}
+.wc-bd .ic{width:30px;height:30px}
+.wcd .mh p{color:rgba(255,255,255,.82)}
+.wcd span[lang="zh-CN"][translate]{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",var(--sans)}
+.wc-add{display:grid;gap:18px;align-items:center;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid rgba(0,75,73,.15)}
+.wc-add:has(.wc-qr:not([hidden])){grid-template-columns:150px minmax(0,1fr)}
+.wc-qr{width:150px;height:150px;padding:6px;background:#fff;border:1px solid rgba(0,75,73,.15)}
+.wc-how{font-size:.95rem}
+.wcd .wc-how span[lang][translate],.wcd .wc-lead span[lang][translate]{display:block;margin-top:3px;color:rgba(26,26,26,.68)}   /* beats the inline rule for translate="no" spans */
+.wc-idl{margin-top:12px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.wc-id{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px}
+.wc-id b{font:600 1.3rem var(--sans);color:var(--mal);letter-spacing:.02em}
+.wc-id .btn{min-height:40px;padding:.4rem 1rem}
+.wc-add .btn.wc{margin-top:14px}
+.wcd .form{background:none;padding:0;border:0;box-shadow:none}
+.wc-f{display:grid;gap:12px}
+.wc-f .err{margin-top:0;min-height:0}
+.wc-lead{font-size:.98rem}
+.wc-lead b{font-weight:600;color:var(--mal)}
+.wc-f .btn.gold{justify-self:start}
+.wc-f .fine{font-size:.8rem;color:rgba(26,26,26,.62)}
+.wcd .mf .btn{min-height:44px;padding:.5rem 1.1rem}
+@media(max-width:519px){.wc-add:has(.wc-qr:not([hidden])){grid-template-columns:1fr;justify-items:center;text-align:center}.wc-id{justify-content:center}.wc-f .btn.gold{justify-self:stretch}}
