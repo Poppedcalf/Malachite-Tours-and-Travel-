@@ -536,3 +536,11 @@ Checked every page for speed, search engines, link previews, links and accessibi
 - Still to confirm (docs/MISSING-INFO.md): the award's exact title, event name and year. The logo reads "Sanganai Hlanganani Tourism Expo", while the card says "Sanganai World Tourism Expo"; the card keeps the approved wording until Malachite says otherwise.
 - Checked: seven widths from a 320 px phone to a 1920 px screen. The logo loads and keeps its shape, the two cards stay level, and nothing scrolls sideways. Accessibility check: no issues. Site check: no missing files, broken images, sideways scrolling or script errors.
 - To edit: the "aw" block in _src/pages/credentials.html; the styles follow the ZTA logo styles in css/style.css (`.awlw`).
+
+## Filming: a sharper Victoria Falls tile (5 December 2026)
+- The user: the Victoria Falls tile in the Filming page's photo row ("Africa's Best Kept Filming Secret") looked blurry; use the Victoria Falls image in full flood. The tile now shows the falls in full flood under a blue sky (the photo that was the homepage hero for a few hours earlier today). Alt text: "Victoria Falls in full flood under a blue sky"; the caption stays "Victoria Falls".
+- Why it looked blurry: not the file size (each screen already got a large enough file) but the photo itself. At tile size the spray over the gorge turns the wide curtain of falls into a soft haze; the new photo, with blue sky, clouds and white water close up, reads clearly at that size.
+- Files: images/falls-flood-blue-sky-640/-960/-1200.jpg (54 to 162 KB), cropped to the tile's 3:2 shape (some sky and trees, the edge of the falls, a curtain of water). No 1920 size: the tile is never shown wider than about 500 px.
+- The old tile photo (falls-main-curtain) is the same photograph as the homepage hero, which has its own files (hero-falls-curtain), so its four files were removed; a copy is in _library/photos/victoria-falls-full-curtain-wide.jpg. The homepage hero is unchanged.
+- Checked: phone, tablet, laptop and a high-resolution computer screen each get a sharp enough file (1.2 to 2.3 image pixels per screen pixel); the alt text and caption are right. Accessibility check: no issues. Site check: no missing files, broken images, sideways scrolling or script errors.
+- To edit: the first figure in the "wph wph4" row of _src/pages/filming.html.
