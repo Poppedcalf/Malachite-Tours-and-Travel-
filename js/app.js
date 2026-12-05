@@ -55,6 +55,9 @@ function contactLinks(){
  const mq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to plan a meeting, incentive trip, conference or event.\n\nType of event:\nDates:\nNumber of people:\nPreferred destination:\n\nPlease advise on what is possible.`;
  $$('[data-wa="mice"]').forEach(a=>a.href=wa(mq));
  $$('[data-em="mice"]').forEach(a=>a.href=mail('MICE enquiry ['+ref+']',mq,'bookings'));
+ const wq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to ask about a website.\n\nMy business:\nPages I think I need:\nI have a domain name (yes, no or not sure):\n\nPlease tell me the next step and the price.`;
+ $$('[data-wa="web"]').forEach(a=>a.href=wa(wq));
+ $$('[data-em="web"]').forEach(a=>a.href=mail('Web design enquiry ['+ref+']',wq));
  const fq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to discuss support for a film or video production.\n\nType of production:\nLocations in mind:\nDates:\nCrew size:\n\nPlease advise on what is possible.`;
  $$('[data-wa="film"]').forEach(a=>a.href=wa(fq));
  $$('[data-em="film"]').forEach(a=>a.href=mail('Filming enquiry ['+ref+']',fq,'filming'));

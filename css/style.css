@@ -2065,3 +2065,14 @@ html:not(.js) .mtp .mtb{display:none}
 /* Filming page, five location tiles (trial, 5 December 2026): all five in one row from 1000px; on tablets (700 to 999px) three tiles over two wider ones. Remove with the .wph5 class. */
 @media(min-width:700px){.wph.wph5{grid-template-columns:repeat(6,1fr)}.wph5 figure{grid-column:span 2}.wph5 figure:nth-child(n+4){grid-column:span 3}}
 @media(min-width:1000px){.wph.wph5{grid-template-columns:repeat(5,1fr)}.wph5 figure,.wph5 figure:nth-child(n+4){grid-column:auto}}
+/* Web Design package (Packages page, 5 December 2026) */
+.wd{border-top:2px solid var(--gold)}
+.wd-g{display:grid;gap:16px;margin-top:28px}
+.wd-c{background:#fff;border:1px solid rgba(13,92,88,.18);border-radius:6px;padding:24px 22px}
+.wd-f{border-color:var(--gold);box-shadow:0 6px 24px rgba(13,92,88,.12)}
+.wd-c h3{margin:0 0 8px;font-size:1.5rem;color:var(--mal)}
+.wd-p{margin:0 0 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.wd-p b{font:600 2rem/1 var(--serif);color:var(--gold2)}.wd-p span{color:rgba(26,26,26,.72);font-size:.95rem}
+.wd-c ul{margin:0;padding-left:1.1em}.wd-c li{margin:4px 0}
+.wd-n{margin:18px 0 0;max-width:760px;color:rgba(26,26,26,.82)}
+.wd .acts{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+@media(min-width:800px){.wd-g{grid-template-columns:repeat(3,1fr)}}
