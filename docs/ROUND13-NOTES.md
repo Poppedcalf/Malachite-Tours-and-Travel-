@@ -584,3 +584,8 @@ Checked every page for speed, search engines, link previews, links and accessibi
 - Hero line: the title is now in quotation marks ("The Grand Tour: One for the Road") and "support" is "supported" (the homepage Filming section got the same two changes, plus "World of Wonder", at the user's request).
 - Under "Zimbabwe: Africa's Best Kept Filming Secret": "From a world wonder" is now "From a World of Wonder".
 - Checked: the built filming page shows all three.
+
+## Filming page: captions and the fourth photo under "Zimbabwe: Africa's Best Kept Filming Secret" (5 December 2026)
+- Third photo caption: "Great Zimbabwe" is now "Ancient ruins". Fourth: "Golden hour" is now "Authentic culture".
+- Fourth photo: the sunset over open water (sunset-open-water) is replaced by the BaTonga woman of Binga with her gourd pipe (batonga-woman-pipe, already on the site; Zimbabwean, so it suits a Zimbabwe filming page). The sunset photo stays in images/ and is still used elsewhere if at all.
+- The tile crops to a wide strip, so the picture is positioned to keep the face in view (one rule at the end of css/style.css). Checked on a computer and a phone: the right file loads, captions read Victoria Falls, Wildlife, Ancient ruins, Authentic culture.

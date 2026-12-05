@@ -2059,3 +2059,6 @@ html:not(.js) .mtp .mtb{display:none}
   body.policy-page .pol-t,body.policy-page .pol-dep li,body.policy-page .pol-or p,body.policy-page .pol-note,body.policy-page .pol-rows li{break-inside:avoid}
   body.policy-page .pol-t thead th,body.policy-page .pol-s h2 span,body.policy-page .pol-m{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Filming page, fourth location tile (BaTonga pipe photo): keep the face in the wide, short tile */
+.wph4 figure:nth-child(4) img{object-position:50% 14%}
