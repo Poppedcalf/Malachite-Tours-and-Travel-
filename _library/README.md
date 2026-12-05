@@ -80,13 +80,13 @@ Not kept: the coastal marsh aerial (a salt marsh by the sea, not the Okavango De
 | `batonga-women-binga.jpg` | 659x380 | Filming, BaTonga card and location row (Malachite's own). Taken off until both culture-card photos (BaTonga and vaDoma) are supplied, so the cards stay balanced. |
 
 ## From the photos sent on 5 December 2026 (for the homepage hero)
-Sent as options when the Director asked for a hero photo with fuller falls. The falls under a blue sky went up first; later that day the user chose the wide view of the falls in full flood instead, which is now the hero (`images/hero-falls-curtain-*.jpg` and `images/hero-falls-curtain-tall-*.jpg`). All of them are kept here, resized to 1920 px wide, without camera data.
+Sent as options when the Director asked for a hero photo with fuller falls. The falls under a blue sky went up first; later that day the wide view of the falls in full flood replaced it for a few hours, then the blue-sky photo came back because the wide view looked blurry. The hero is `images/hero-falls-flood-*.jpg` and `images/hero-falls-flood-tall-*.jpg`. All of them are kept here, resized to 1920 px wide, without camera data.
 
 | File | Size | What it shows / note |
 |---|---|---|
-| `victoria-falls-full-curtain-wide.jpg` | 1920x1275 | In use: the homepage hero since 5 December 2026. Victoria Falls in full flood, a long row of falls seen across the gorge, dry bush in front. The same photograph was the Filming page's Victoria Falls tile (`falls-main-curtain`, from a larger original, 10350.jpg) until 5 December 2026. |
-| `victoria-falls-flood-blue-sky.jpg` | 1920x1440 | In use: the Victoria Falls tile on the Filming page since 5 December 2026 (`images/falls-flood-blue-sky-*`, cropped to 3:2). Victoria Falls in full flood under a blue sky, palm trees on the far bank. It was the homepage hero for a few hours that day, before the wide view above. |
-| `victoria-falls-through-leaves.jpg` | 1920x1280 | Victoria Falls in flow, framed by leaves and forest |
+| `victoria-falls-full-curtain-wide.jpg` | 1920x1275 | Not on the website now. Victoria Falls in full flood, a long row of falls seen across the gorge, dry bush in front. On 5 December 2026 it was the homepage hero for a few hours (it looked blurry, so the blue-sky photo came back); the same photograph was the Filming page's Victoria Falls tile (`falls-main-curtain`, from a larger original, 10350.jpg) until that day. |
+| `victoria-falls-flood-blue-sky.jpg` | 1920x1440 | In use: the homepage hero (`images/hero-falls-flood-*`), since 5 December 2026. Victoria Falls in full flood under a blue sky, palm trees on the far bank. |
+| `victoria-falls-through-leaves.jpg` | 1920x1280 | In use: the Victoria Falls tile on the Filming page (`images/falls-through-leaves-*`), since 5 December 2026. Victoria Falls in flow, framed by leaves and forest |
 | `victoria-falls-spray-evening.jpg` | 1920x1280 | Victoria Falls with heavy spray in soft evening light |
 | `victoria-falls-bridge-rainbow.jpg` | 1920x1282 | Victoria Falls Bridge over the gorge, with a rainbow over the rapids |
 | `elephant-cow-and-calf.jpg` | 1920x1700 | Elephant cow and calf walking across sand (place to confirm) |
@@ -94,4 +94,5 @@ Sent as options when the Director asked for a hero photo with fuller falls. The 
 
 ## Replaced on the website, 5 December 2026
 - Homepage hero still: the aerial photo of Victoria Falls in the dry season (Director: a good photo, but the falls look dry). The original, `images/hero-victoria-falls.jpg` (1280x1620), stays in `images/` because the structured data for search engines points to it; its web sizes (640, 960, 1200) were removed.
-- Filming page, Victoria Falls tile: the wide curtain of falls (`falls-main-curtain`; it looked blurry at tile size) was replaced by the falls under a blue sky. The same photograph is still on the site as the homepage hero, so the falls-main-curtain files were removed; a copy is kept here as `victoria-falls-full-curtain-wide.jpg`.
+- Filming page, Victoria Falls tile: the wide curtain of falls (`falls-main-curtain`; it looked blurry at tile size) was replaced by the falls framed by leaves and forest. Its files were removed; a copy is kept here as `victoria-falls-full-curtain-wide.jpg`.
+- Homepage hero: the same wide view of the falls was the hero for a few hours (files `hero-falls-curtain-*`, removed); it looked blurry, so the falls under a blue sky are back.
