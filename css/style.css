@@ -2003,7 +2003,8 @@ html:not(.js) .mtp .mtb{display:none}
 .pol-toc a:hover,.pol-toc a.on{color:var(--mal)}.pol-toc a.on{font-weight:600}
 .pol-pr{width:100%;margin-top:16px;padding:.6rem .8rem;font-size:.92rem}
 @media(max-width:999px){.pol-toc ol{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.pol{grid-template-columns:250px minmax(0,1fr);gap:64px;align-items:start}.pol-toc{position:sticky;top:110px}}
+@media(min-width:1000px){.pol{grid-template-columns:250px minmax(0,1fr);gap:64px;align-items:start}.pol-toc{position:sticky;top:110px;max-height:calc(100vh - 126px);overflow-y:auto}}
+@media(min-width:1000px) and (max-height:800px){.pol-toc{padding:16px 20px 18px}.pol-toc a{padding:4px 0}.pol-pr{margin-top:12px}}   /* short laptop windows: the whole list and the Print button stay on screen */
 .pol-doc{min-width:0;max-width:780px}
 .pol-doc a{color:var(--mal);font-weight:500;text-underline-offset:3px}
 .pol-upd{font-size:.9rem;color:rgba(26,26,26,.68)}
@@ -2030,7 +2031,6 @@ html:not(.js) .mtp .mtb{display:none}
 .pol-m{display:block;height:5px;margin-top:8px;max-width:150px;border-radius:3px;background:linear-gradient(90deg,var(--mal) var(--p),rgba(0,75,73,.14) var(--p))}
 @media(max-width:560px){.pol-t{font-size:.88rem}.pol-t th,.pol-t td{padding:10px 9px}.pol-t thead th{font-size:.68rem;letter-spacing:.06em}}
 .pol-note{margin-top:22px;padding:20px 22px;background:var(--sand);border-left:4px solid var(--mal)}
-.pol-note h3{font-size:var(--fs-h5);margin:0}
 .pol-or{display:grid;gap:10px;margin-top:14px}
 .pol-or p{margin:0;padding:16px 18px;background:#fff;border:1px solid rgba(0,75,73,.18);border-left:3px solid var(--mal);font-weight:500}
 .pol-or span{align-self:center;padding-left:18px;font:italic 500 1.15rem var(--serif);color:var(--gold2)}
