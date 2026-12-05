@@ -581,6 +581,6 @@ Checked every page for speed, search engines, link previews, links and accessibi
 - To edit: the notes are `#important-notes` in _src/pages/cancellation-policy.html. When a section is added or removed, the numbers in the headings and the contents list (which numbers itself) need checking.
 
 ## Filming page: three small wording changes (5 December 2026)
-- Hero line: the title is now in quotation marks ("The Grand Tour: One for the Road") and "support" is "supported" (the homepage Filming section keeps its own wording).
+- Hero line: the title is now in quotation marks ("The Grand Tour: One for the Road") and "support" is "supported" (the homepage Filming section got the same two changes, plus "World of Wonder", at the user's request).
 - Under "Zimbabwe: Africa's Best Kept Filming Secret": "From a world wonder" is now "From a World of Wonder".
 - Checked: the built filming page shows all three.
