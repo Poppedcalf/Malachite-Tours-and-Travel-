@@ -618,3 +618,7 @@ At the user's request ("make it a package and fit in with the others, then give 
 - **Checked** (local): new page and card on a computer, tablet, phone and a 320px phone, the filter, the menu, the homepage band and footer links (32 PASS); every page: no missing files, broken images, sideways scrolling or script errors; axe on 14 pages.
 - To remove: delete `_src/pages/web-design.html` and the `#wdpk` group in `_src/pages/packages.html`, the "Beyond travel" column in `_tools/build.py`, the homepage band and footer link, the Web Design block at the end of css/style.css and the `wd`/`wdpk`/`web` lines in js/app.js, then rebuild (or revert the commits).
 
+
+## Publishing note: retrying an old Cloudflare deployment puts the old version live (5 December 2026)
+Cloudflare Pages builds were stuck from about 12:40 to 16:50. After the stuck ones were cancelled and retried, the newest version (a57c886, the Web Design page) went live at 16:55. At 18:08 and 18:17 the older failed deployment of 0a93f84 (12:39) was retried as well; Cloudflare makes whichever deployment finishes LAST the live one, so the site went back to 0a93f84 (sunset hero, without the Web Design package). This notes-only commit makes Cloudflare build and publish the newest version again.
+For next time: retry only the NEWEST deployment, or use "Rollback" on the newest successful one in Workers & Pages > malachite-travel-and-tours > Deployments. Older failed deployments do not need retrying: every new deployment contains all earlier changes.
