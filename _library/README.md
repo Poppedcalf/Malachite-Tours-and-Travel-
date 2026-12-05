@@ -79,12 +79,13 @@ Not kept: the coastal marsh aerial (a salt marsh by the sea, not the Okavango De
 | `wild-dogs-pack.jpg` | 799x494 | About, Our Promise (Malachite's own; only 799 px wide, soft in that large square) |
 | `batonga-women-binga.jpg` | 659x380 | Filming, BaTonga card and location row (Malachite's own). Taken off until both culture-card photos (BaTonga and vaDoma) are supplied, so the cards stay balanced. |
 
-## From the photos sent on 5 December 2026 (for the homepage hero), not used
-Sent as options when the Director asked for a hero photo with fuller falls. The one chosen, Victoria Falls in full flood under a blue sky, is on the website as `images/hero-falls-flood-*.jpg` and `images/hero-falls-flood-tall-*.jpg`. These are the others, resized to 1920 px wide, without camera data.
+## From the photos sent on 5 December 2026 (for the homepage hero)
+Sent as options when the Director asked for a hero photo with fuller falls. The falls under a blue sky went up first; later that day the user chose the wide view of the falls in full flood instead, which is now the hero (`images/hero-falls-curtain-*.jpg` and `images/hero-falls-curtain-tall-*.jpg`). All of them are kept here, resized to 1920 px wide, without camera data.
 
 | File | Size | What it shows / note |
 |---|---|---|
-| `victoria-falls-full-curtain-wide.jpg` | 1920x1275 | Victoria Falls in full flood, a long row of falls seen across the gorge, dry bush in front. The other strong choice for the hero on computers. |
+| `victoria-falls-full-curtain-wide.jpg` | 1920x1275 | In use: the homepage hero since 5 December 2026. Victoria Falls in full flood, a long row of falls seen across the gorge, dry bush in front. The same photograph as `falls-main-curtain` on the Filming page (which came from a larger original, 10350.jpg). |
+| `victoria-falls-flood-blue-sky.jpg` | 1920x1440 | Victoria Falls in full flood under a blue sky, palm trees on the near bank. The homepage hero for a few hours on 5 December 2026, then replaced by the wide view above. |
 | `victoria-falls-through-leaves.jpg` | 1920x1280 | Victoria Falls in flow, framed by leaves and forest |
 | `victoria-falls-spray-evening.jpg` | 1920x1280 | Victoria Falls with heavy spray in soft evening light |
 | `victoria-falls-bridge-rainbow.jpg` | 1920x1282 | Victoria Falls Bridge over the gorge, with a rainbow over the rapids |
