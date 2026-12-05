@@ -1,6 +1,6 @@
 # Replacing photos and video
 
-Replace a file by **overwriting it with the same file name**. Alt text (what screen readers and search engines read) and captions are in the page files in `_src/pages/` and in `js/data.js`. Update them when a photo changes.
+To change a photo, save the new picture under a **new file name** and change the page (or `js/data.js`) to use it. Do not save a different picture over an existing file name: browsers and Cloudflare keep images for 30 days (see `_headers`), so people who have already visited would keep seeing the old picture for up to a month (this happened with Champion's portrait, December 2026). Saving the same picture again, for example re-compressed, is fine. Alt text (what screen readers and search engines read) and captions are in the page files in `_src/pages/` and in `js/data.js`. Update them when a photo changes.
 
 ## Hero (top of the homepage)
 
