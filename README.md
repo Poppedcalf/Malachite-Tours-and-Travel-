@@ -4,7 +4,7 @@ Static multi-page website. Live (Cloudflare Pages): https://malachite-travel-and
 Original GitHub Pages copy: https://poppedcalf.github.io/Malachite-Tours-and-Travel-/ (also hosts the desktop hero video).
 
 ## Pages
-`index.html` (Home), `destinations.html`, `packages.html`, `social-responsibility.html`, `about.html`, `plan.html` (Plan Your Trip and contact), `credentials.html`, `journal.html`, `404.html`. `trips.html` redirects to `packages.html`.
+`index.html` (Home), `destinations.html`, `packages.html`, `social-responsibility.html`, `about.html`, `plan.html` (Plan Your Trip and contact), `credentials.html`, `cancellation-policy.html` (Cancellation & Refund Policy, linked in the footer), `journal.html`, `404.html`. `trips.html` redirects to `packages.html`.
 
 ## Folders
 - `css/style.css`: all styling (brand colours and fonts are variables at the top)

@@ -28,6 +28,11 @@ const CONFIG={
   // text in the page source (spam harvesters read the source). Without JavaScript every email link goes to info@.
   // cc: optional list of addresses copied on every email (for example the old Gmail address while the new mailboxes are tested).
   mail:{domain:'malachitetours.com',info:'info',bookings:'bookings',filming:'filming',cc:[]},
+  // CANCELLATION & REFUND POLICY (5 December 2026): the page the planners' tick box links to, and the date of the version on it.
+  // The message a visitor sends from Plan Your Trip or the MICE planner ends with "I have read and agree to your Cancellation & Refund
+  // Policy (last updated <date>): <link>", so Malachite has the agreement in writing. When the policy changes, update the date here
+  // and on the page (_src/pages/cancellation-policy.html).
+  policy:{page:'cancellation-policy.html',date:'5 December 2026'},
   showPrices:false,          // planner estimates stay hidden
   showPublishedPrices:false, // all packages are quoted on request; the PRICE table below is kept for reference only and is not shown
   refPrefix:'LE-MK-',

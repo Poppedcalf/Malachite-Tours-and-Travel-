@@ -80,6 +80,9 @@ jsonld: agency
         <div class="tot"><div><span>Indicative per adult</span><p class="big" id="pp"></p></div><div><span>Indicative group total</span><p class="big" id="tot"></p></div></div>
         <p class="disc" id="disc"></p>
         <p class="ref">Quote reference <b id="refTxt"></b></p>
+        <!-- Cancellation & Refund Policy (5 December 2026): must be ticked before the request can be sent; the message then says so (app.js, agreeGate) -->
+        <label class="opt agr"><input type="checkbox" id="agr" aria-required="true" autocomplete="off" aria-describedby="agrE"><span><b>I have read and agree to the <a href="cancellation-policy.html" target="_blank" rel="noopener">Cancellation &amp; Refund Policy</a></b>Opens in a new tab, so your trip details stay here.</span></label>
+        <p class="err agr-e" id="agrE" role="alert"></p>
         <a class="btn gold em-main" id="em"><svg class="ic"><use href="#i-mail"/></svg>Email proposal request</a>
         <div class="sact"><a class="btn line" id="wa" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Send inquiry on WhatsApp</a>
         <button type="button" class="btn line" id="cp"><svg class="ic"><use href="#i-copy"/></svg><span>Copy summary</span></button></div><p class="fine" id="cpS" role="status" aria-live="polite"></p>

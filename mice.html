@@ -12,7 +12,7 @@
 <link rel="preload" as="image" href="images/boardroom-chairs-1200.jpg" imagesrcset="images/boardroom-chairs-640.jpg 640w, images/boardroom-chairs-960.jpg 960w, images/boardroom-chairs-1200.jpg 1200w, images/boardroom-chairs-1920.jpg 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=b45295b9">
+<link rel="stylesheet" href="css/style.css?v=8f0b62c1">
 <script src="js/boot.js?v=a866d4f2"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://malachite-travel-and-tours.pages.dev/"},{"@type":"ListItem","position":2,"name":"MICE Travel in Zimbabwe & Africa","item":"https://malachite-travel-and-tours.pages.dev/mice"}]}</script>
 </head>
@@ -121,6 +121,9 @@
         <div class="mb-meter"><span aria-hidden="true"><i id="mbBar"></i></span><p id="mbMeter" aria-live="polite"></p></div>
       </div>
       <div class="mb-acts">
+        <!-- Cancellation & Refund Policy (5 December 2026): must be ticked before the brief can be emailed, sent or copied; "Save as PDF" stays free. -->
+        <label class="opt agr"><input type="checkbox" id="magr" aria-required="true" autocomplete="off" aria-describedby="magrE"><span><b>I have read and agree to the <a href="cancellation-policy.html" target="_blank" rel="noopener">Cancellation &amp; Refund Policy</a></b>Opens in a new tab, so your brief stays here.</span></label>
+        <p class="err agr-e" id="magrE" role="alert"></p>
         <!-- Email first and the main button, WhatsApp second (Director, 4 December 2026, as on Plan Your Trip) -->
         <a class="btn gold mb-main" id="mbEm" href="mailto:info@malachitetours.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Email the brief</a>
         <a class="btn line" id="mbWa" href="https://wa.me/263775515400" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</a>
@@ -154,6 +157,8 @@
     <div><h2>Destinations</h2><ul><li><a href="destinations.html#zimbabwe">Zimbabwe</a></li><li><a href="destinations.html#south-africa">South Africa</a></li><li><a href="destinations.html#botswana">Botswana</a></li><li><a href="destinations.html#tanzania">Tanzania</a></li><li><a href="destinations.html#kenya">Kenya</a></li><li><a href="destinations.html#uganda">Uganda</a></li></ul></div>
     <div><h2>Contact</h2><ul class="sel"><li>Offices in Kariba, Harare and Victoria Falls, Zimbabwe</li><li><a href="tel:+263775515400">+263 775 515 400</a> (mobile and WhatsApp)</li><li><a href="tel:+263612145623">+263 61 214 5623</a></li><li><a href="mailto:info@malachitetours.com?subject=WeChat%20contact%20request" data-wc>WeChat <span lang="zh-CN" translate="no">微信</span></a></li><li><a href="mailto:info@malachitetours.com">info@malachitetours.com</a></li><li><a href="https://www.facebook.com/malachitetours/" target="_blank" rel="noopener">Facebook: @malachitetours</a></li></ul></div>
   </div>
+  <!-- Policies (5 December 2026): the Cancellation & Refund Policy; Terms and a privacy notice can join it here -->
+  <p class="fpol"><a href="cancellation-policy.html">Cancellation &amp; Refund Policy</a></p>
   <p class="att">Engineered by Local Edge | High-Performance Digital Solutions for African Tourism</p>
 </footer>
 
@@ -179,7 +184,7 @@
 <div class="mf"><p>Prefer WhatsApp?</p><a class="btn ghost" data-wa="general" href="https://wa.me/263775515400" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Chat on WhatsApp</a></div></dialog>
 <dialog id="lb" aria-label="Photo viewer"><img id="lbI" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.style.visibility='hidden'"><div class="lbf"><button class="x" id="lbP" aria-label="Previous photo"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-next"/></svg></button><p id="lbC" aria-live="polite"></p><button class="x" id="lbN" aria-label="Next photo"><svg class="ic"><use href="#i-next"/></svg></button><button class="x" id="lbX" aria-label="Close photo"><svg class="ic"><use href="#i-x"/></svg></button></div></dialog>
 
-<script src="js/data.js?v=1683107b"></script>
-<script src="js/app.js?v=769c67c5"></script>
+<script src="js/data.js?v=944e945c"></script>
+<script src="js/app.js?v=b2dd8707"></script>
 </body>
 </html>

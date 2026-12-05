@@ -176,6 +176,24 @@ document.addEventListener('click',e=>{
  if(e.target.closest('a[href^="https://wa.me"],a[href^="mailto:"]'))sent=true;   // next change after a send gets a fresh reference
 });
 
+/* ---------- Cancellation & Refund Policy (5 December 2026): Plan Your Trip and the MICE planner send nothing until the visitor ticks
+   "I have read and agree to the Cancellation & Refund Policy". Until then the send buttons are dimmed and point at the tick box (so a
+   long press or a middle click cannot open the prepared message either); a click explains what to do and moves to the box. Once it is
+   ticked, the message ends with the agreement line, so Malachite has the agreement in writing. ---------- */
+const agreeLine=()=>`I have read and agree to your Cancellation & Refund Policy (last updated ${CONFIG.policy.date}): ${new URL(CONFIG.policy.page,location.href).href}`;
+function agreeGate(box,err,wrap,sel,refresh){   // returns gate(): call it after the buttons' links are (re)built
+ const lab=box.closest('.agr');
+ wrap.addEventListener('click',e=>{const b=e.target.closest(sel);if(!b||box.checked)return;
+  e.preventDefault();e.stopPropagation();   // capture phase: the button's own handler and the "sent" marker never run
+  err.textContent='Please tick the box to confirm you have read and agree to the Cancellation & Refund Policy.';
+  lab.classList.remove('need');void lab.offsetWidth;lab.classList.add('need');
+  const r=lab.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-10)lab.scrollIntoView({block:'center'});
+  box.focus({preventScroll:true})},true);
+ box.addEventListener('change',()=>{if(box.checked){err.textContent='';lab.classList.remove('need')}refresh()});
+ return()=>{const ok=box.checked;wrap.querySelectorAll(sel).forEach(b=>{
+  if(ok)b.removeAttribute('aria-disabled');else{b.setAttribute('aria-disabled','true');if(b.tagName==='A')b.href='#'+box.id}})};
+}
+
 /* ---------- quote builder (plan.html). Prices stay hidden unless CONFIG.showPrices is true ---------- */
 let renderOpts=()=>{},touch=()=>{};
 if(hasPlanner){
@@ -217,9 +235,10 @@ if(hasPlanner){
    'My plans',`Preferred dates or month: ${i.dates||'Not specified'}${i.flex?' (flexible)':''}`,`Approximate budget: ${i.budget||'Not specified'}`,`Special requests: ${i.notes||'None'}`,`Name: ${i.name||'Not given'}`,`Contact: ${i.contact||'Reply to this message'}`,''];
   const tail=q?['Provisional estimate (demonstration only)',...q.lines.map(l=>`- ${l.k}: ${l.txt} = ${money(l.amt)}`),`Per adult: about ${money(q.perAdult)}`,`Group total: about ${money(q.total)}`,'','I understand this estimate is provisional. Final pricing, availability and inclusions are to be confirmed by Malachite. Thank you.']
    :[pr?'I understand the starting rate on the website is not a confirmed quote. Please send me a proposal with pricing and availability for my dates. Thank you.':'I understand that no price has been quoted on the website. Please send me a proposal with pricing and availability. Thank you.'];
-  return head.concat(tail).join('\n');
+  return head.concat(tail,$('#agr').checked?['',agreeLine()]:[]).join('\n');
  }
  let lastMsg='';
+ const gateP=agreeGate($('#agr'),$('#agrE'),$('#sumFull'),'#em,#wa,#cp',()=>update());
  function steps(s){const f=n=>$(`#steps [data-s="${n}"]`);const i=s.info;f(1).classList.toggle('done',!!s.p);f(2).classList.toggle('done',!!s.p&&!!s.stay);f(3).classList.toggle('done',!s.err.length);f(4).classList.toggle('done',s.ex.length>0||s.dn.length>0);f(5).classList.toggle('done',!!(i.dates||i.name||i.contact||i.notes||i.budget));if(s.dn.length)$('#donBox').open=true}
  function update(){
   const s=read();steps(s);$('#err').textContent=s.err.join(' ');
@@ -239,7 +258,7 @@ if(hasPlanner){
   let m,q=null;
   if(noPrice){m=msgOf(s,null)}
   else{q=quote(s);$('#bk').innerHTML=q.lines.map(l=>`<div><span>${l.k}<small>${l.txt}</small></span><b>${money(l.amt)}</b></div>`).join('');$('#pp').textContent=money(q.perAdult);$('#tot').textContent=money(q.total);$('#disc').textContent=CONFIG.disclaimer;m=msgOf(s,q)}
-  $('#wa').href=wa(m);$('#em').href=mail('Itinerary request ['+ref+']: '+s.p.title,m);lastMsg=m;
+  $('#wa').href=wa(m);$('#em').href=mail('Itinerary request ['+ref+']: '+s.p.title,m);lastMsg=m;gateP();
  }
  touch=()=>{if(sent)newRef();update()};
  $('#cp').onclick=async()=>{const st=$('#cpS');try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(lastMsg);else{const t=document.createElement('textarea');t.value=lastMsg;t.setAttribute('readonly','');t.style.cssText='position:fixed;left:-999px';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw 0}st.textContent='Summary copied. Paste it into WhatsApp, an email or a message to Malachite.';sent=true;const cb=$('#cp');cb.classList.add('ok');cb.innerHTML='<svg class="ic"><use href="#i-check"/></svg><span>Copied</span>';clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.classList.remove('ok');cb.innerHTML='<svg class="ic"><use href="#i-copy"/></svg><span>Copy summary</span>'},2600)}catch(_){st.textContent='Copying is not available here. Please use the WhatsApp or email buttons instead.'}};
@@ -336,6 +355,15 @@ if('IntersectionObserver'in window){
   m.forEach((a,id)=>{const el=document.getElementById(id);if(el)so.observe(el)})
   addEventListener('scroll',()=>{if(scrollY<240)sn.forEach(a=>a.classList.remove('on'))},{passive:true})}
 }
+
+/* Cancellation & Refund Policy page: "Print or save as PDF" (the print style keeps just the policy), and the contents list highlights
+   the section being read: the last one whose top has passed a third of the way down the screen (so a jump to a short section lights it) */
+document.addEventListener('click',e=>{if(e.target.closest('[data-print]'))window.print()});
+{const tl=$$('.pol-toc a');if(tl.length){const secs=tl.map(a=>document.getElementById(a.getAttribute('href').slice(1)));let tk=0;
+ const spy=()=>{tk=0;const y=innerHeight/3;let i=-1;secs.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<=y)i=k});
+  if(i>-1&&secs[secs.length-1].getBoundingClientRect().bottom<0)i=-1;   // past the policy: nothing highlighted
+  tl.forEach((a,k)=>a.classList.toggle('on',k===i))};
+ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);spy()}}
 
 /* ---------- motion: reading progress bar, hero parallax and fade, slow drift on destination photo bands ---------- */
 {const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,sp=document.createElement('div');
@@ -779,7 +807,7 @@ if(mf){
  };
  const msg=()=>`Hello Malachite Travel & Tours,\n\nPlease prepare a proposal for our event [Ref: ${ref}].\n\n`+
   brief().filter(r=>r[1]||r[0]!=='Notes').map(([k,v])=>`${k}: ${v||(k==='Where'?'Please suggest':k==='We arrange'?'To discuss':'Not given')}`).join('\n')+
-  `\n\nI understand that nothing is booked until you send a proposal and we confirm it together.`;
+  `\n\nI understand that nothing is booked until you send a proposal and we confirm it together.`+($('#magr').checked?'\n\n'+agreeLine():'');
  const meter=()=>{
   const need=[[M.type,'the event type'],[M.dates,'your dates'],[M.where.length,'where'],[M.svc.length,'what we should arrange'],[M.name,'your name'],[M.contact,'a phone number or email']];
   const miss=need.filter(n=>!n[0]).map(n=>n[1]),pct=Math.round((need.length+1-miss.length)/(need.length+1)*100);
@@ -793,9 +821,10 @@ if(mf){
   $('#mbDl').innerHTML=rows.map(([k,v,ph])=>`<div><dt>${k}</dt><dd class="${v?'':'ph'}${!quiet&&prev[k]!==undefined&&prev[k]!==v?' fl':''}">${esc(v||ph)}</dd></div>`).join('');
   prev=Object.fromEntries(rows.map(r=>[r[0],r[1]]));
   meter();
-  const m=msg();$('#mbWa').href=wa(m);$('#mbEm').href=mail(`Event proposal request [${ref}]: ${M.type||'Event'}, ${M.guests} guests`,m,'bookings');
+  const m=msg();$('#mbWa').href=wa(m);$('#mbEm').href=mail(`Event proposal request [${ref}]: ${M.type||'Event'}, ${M.guests} guests`,m,'bookings');gateM();
   try{sessionStorage.setItem('malMICE',JSON.stringify(M))}catch(_){}
  };
+ const gateM=agreeGate($('#magr'),$('#magrE'),$('.mb-acts'),'#mbEm,#mbWa,#mbCp',()=>upd(true));   // "Save as PDF" stays free
  mf.addEventListener('click',e=>{
   const b=e.target.closest('[data-v]');
   if(b){const one=b.parentElement.dataset.one,many=b.parentElement.dataset.many;
@@ -836,6 +865,11 @@ if(mf){
  /* quick starts: the four photo tiles above, and links such as mice.html?type=incentive#event-planner */
  document.addEventListener('click',e=>{const t=e.target.closest('[data-mtgo]');if(!t)return;e.preventDefault();M.type=t.dataset.mtgo;sync();upd();$('#event-planner').scrollIntoView()});
  const tq=(params.get('type')||'').replace(/[^a-z]/g,''),tb=tq&&$(`.mt-o[data-k="${tq}"]`);if(tb)M.type=tb.dataset.v;
+ /* wide screens: the brief follows the form down the page. When it is taller than the screen (laptops; it grew with the policy tick box,
+    5 December 2026) it sticks by its bottom edge instead, so the tick box and the send buttons stay on screen */
+ {const mb=$('#mBrief'),fit=()=>{mb.style.top='';if(getComputedStyle(mb).position!=='sticky')return;
+   const t=parseFloat(getComputedStyle(mb).top)||0,room=innerHeight-mb.offsetHeight-16;if(room<t)mb.style.top=room+'px'};
+  if('ResizeObserver'in window)new ResizeObserver(fit).observe(mb);addEventListener('resize',fit);fit()}
  sync();upd(true);
 }
 /* ---------- Languages: the site is written in English. Other languages use Google's automatic translation, which is loaded only

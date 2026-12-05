@@ -1970,3 +1970,92 @@ html:not(.js) .mtp .mtb{display:none}
 .xp .xpb{padding-top:calc(48px + .86rem*1.7)}
 .xp:has(.xp-now) .xpb{padding-top:calc(65px + .86rem*1.7 + .76rem*1.5)}
 @media(prefers-reduced-motion:reduce){.xt-pk .ic,.wtg-pk a.wtg-pkl .ic{transition:none}}
+
+/* ---------- Cancellation & Refund Policy (5 December 2026): the page, the footer link, the note on Filming,
+   and the tick box on Plan Your Trip and the MICE event planner (dark green panels) ---------- */
+.fpol{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;border-top:1px solid rgba(255,255,255,.12);padding:12px 20px 0;font-size:.88rem}
+.fpol a{display:inline-block;padding:6px 0;text-decoration:none;color:rgba(255,255,255,.85)}.fpol a:hover{color:var(--gold)}
+.fpol+.att{border-top:0;padding-top:6px}
+.fct-pol{margin-top:16px;font-size:.88rem;color:rgba(26,26,26,.72)}
+.fct-pol a{color:var(--mal);font-weight:500;text-underline-offset:3px}
+.agr{margin-top:16px;padding:14px 16px;min-height:0;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.42);color:#fff}
+.agr b{color:#fff;font-weight:600;line-height:1.4;margin-bottom:2px}
+.agr span{color:rgba(255,255,255,.76);font-size:.86rem}
+.agr a{color:#F3DA85;text-underline-offset:3px;text-decoration-thickness:1px}.agr a:hover{color:#fff}
+.agr input{accent-color:var(--gold)}
+.agr:has(input:checked){border-color:#F3DA85;box-shadow:inset 0 0 0 1px #F3DA85;background:rgba(255,255,255,.1)}
+.agr.need{border-color:#FFB9A8;box-shadow:inset 0 0 0 1px #FFB9A8,0 0 0 3px rgba(255,185,168,.28);animation:agrNudge .45s var(--ease)}
+@keyframes agrNudge{20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
+.agr-e{margin:0;min-height:0;color:#FFD3C8;font-weight:500}
+.agr-e:not(:empty){margin-top:8px}
+.sum .btn[aria-disabled],.mb-acts .btn[aria-disabled]{opacity:.5;box-shadow:none}
+.sum #sumFull .em-main[aria-disabled]::after{animation:none}   /* the shine on the email button starts once the box is ticked */
+.mb-acts .agr{margin-top:0}
+/* the page */
+.pol-po{display:none}
+.pol{display:grid;gap:30px}
+.pol-toc{background:var(--sand);padding:20px 22px 22px;border-top:3px solid var(--gold)}
+.pol-toc-t{font:600 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.pol-toc ol{list-style:none;margin:0;padding:0;counter-reset:pt;display:grid;column-gap:20px}
+.pol-toc li{counter-increment:pt}
+.pol-toc a{display:flex;gap:10px;padding:6px 0;text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1.35}
+.pol-toc a::before{content:counter(pt);min-width:1.5em;color:var(--gold2);font-weight:600;font-variant-numeric:tabular-nums}
+.pol-toc a:hover,.pol-toc a.on{color:var(--mal)}.pol-toc a.on{font-weight:600}
+.pol-pr{width:100%;margin-top:16px;padding:.6rem .8rem;font-size:.92rem}
+@media(max-width:999px){.pol-toc ol{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.pol{grid-template-columns:250px minmax(0,1fr);gap:64px;align-items:start}.pol-toc{position:sticky;top:110px}}
+.pol-doc{min-width:0;max-width:780px}
+.pol-doc a{color:var(--mal);font-weight:500;text-underline-offset:3px}
+.pol-upd{font-size:.9rem;color:rgba(26,26,26,.68)}
+.pol-s{padding:32px 0;border-top:1px solid rgba(0,75,73,.14)}
+.pol-s:first-of-type{border-top:0;padding-top:16px}
+.pol-s h2{display:flex;align-items:flex-start;gap:14px;font-size:var(--fs-h4);line-height:1.2;margin-bottom:14px}
+.pol-s h2 span{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-top:-2px;border-radius:50%;background:var(--mal);color:#fff;font:600 .95rem var(--sans);letter-spacing:0}
+.pol-s p+p,.pol-s p+ul,.pol-s ul+p,.pol-s div+p{margin-top:14px}
+.pol-s ul:not([class]),.pol-note ul{margin:12px 0 0;padding-left:1.25em}
+.pol-s ul:not([class]) li+li,.pol-note li+li{margin-top:8px}
+.pol-s ul:not([class]) li::marker,.pol-note li::marker{color:var(--gold)}
+.pol-key{padding:12px 16px;border-left:3px solid var(--gold);background:var(--sand);font-weight:500}
+.pol-warn{margin-top:16px;padding:14px 18px;border-left:4px solid var(--gold);background:#FFF3E6}
+.pol-warn strong{color:var(--gold2)}
+.pol-dep{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.pol-dep li{padding:16px 18px;background:#fff;border:1px solid rgba(0,75,73,.14);border-top:3px solid var(--mal)}
+.pol-dep b{display:block;color:var(--mal);font-weight:600;margin-bottom:4px}
+@media(min-width:620px){.pol-dep{grid-template-columns:1fr 1fr}}
+.pol-t{width:100%;border-collapse:collapse;margin-top:16px;font-size:.96rem;background:#fff}
+.pol-t th,.pol-t td{padding:12px 16px;text-align:start;vertical-align:top;border-bottom:1px solid rgba(0,75,73,.14)}
+.pol-t thead th{background:var(--mal);color:#fff;font:600 .78rem var(--sans);letter-spacing:.1em;text-transform:uppercase;vertical-align:bottom}
+.pol-t tbody th{font-weight:600;color:var(--mal)}
+.pol-t tbody tr:nth-child(even){background:#FAF8F3}
+.pol-m{display:block;height:5px;margin-top:8px;max-width:150px;border-radius:3px;background:linear-gradient(90deg,var(--mal) var(--p),rgba(0,75,73,.14) var(--p))}
+@media(max-width:560px){.pol-t{font-size:.88rem}.pol-t th,.pol-t td{padding:10px 9px}.pol-t thead th{font-size:.68rem;letter-spacing:.06em}}
+.pol-note{margin-top:22px;padding:20px 22px;background:var(--sand);border-left:4px solid var(--mal)}
+.pol-note h3{font-size:var(--fs-h5);margin:0}
+.pol-or{display:grid;gap:10px;margin-top:14px}
+.pol-or p{margin:0;padding:16px 18px;background:#fff;border:1px solid rgba(0,75,73,.18);border-left:3px solid var(--mal);font-weight:500}
+.pol-or span{align-self:center;padding-left:18px;font:italic 500 1.15rem var(--serif);color:var(--gold2)}
+@media(min-width:700px){.pol-or{grid-template-columns:1fr auto 1fr;gap:16px}.pol-or span{padding:0}}
+.pol-rows{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid rgba(0,75,73,.14)}
+.pol-rows li{display:grid;gap:2px 24px;padding:12px 0;border-bottom:1px solid rgba(0,75,73,.14)}
+.pol-rows b{color:var(--mal);font-weight:600}
+@media(min-width:640px){.pol-rows li{grid-template-columns:minmax(0,16em) minmax(0,1fr)}}
+.pol-chips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pol-chips li{padding:6px 14px;border:1px solid rgba(0,75,73,.28);border-radius:999px;background:#fff;color:var(--mal);font-size:.92rem;font-weight:500}
+.pol-end{margin-top:8px;padding-top:24px;border-top:1px solid rgba(0,75,73,.14);color:rgba(26,26,26,.75)}
+/* "Print or save as PDF": just the policy, with Malachite's name and contacts at the top */
+@media print{
+  body.policy-page header.top,body.policy-page footer,body.policy-page aside,body.policy-page .fin,body.policy-page .sprog,body.policy-page #cookie,body.policy-page .pol-end,body.policy-page .phero .crumb{display:none!important}
+  body.policy-page{background:#fff;color:#000}
+  body.policy-page .phero{display:block;min-height:0;padding:0;background:none;color:#000}
+  body.policy-page .phero::before{display:none}
+  body.policy-page .phero .wrap{padding:0 20px 6pt}
+  body.policy-page .pol-po{display:block;animation:none;opacity:1;max-width:none;margin:0 0 12pt;padding-bottom:8pt;border-bottom:1.5pt solid #F28C28;font-size:9.5pt;color:#333}
+  body.policy-page .phero h1{font-size:24pt;color:#004B49;text-shadow:none;animation:none}
+  body.policy-page .phero p:not(.pol-po){margin-top:6pt;font-size:11pt;color:#333;animation:none}
+  body.policy-page .pol-sec{padding:12pt 0 0}
+  body.policy-page .pol{display:block}
+  body.policy-page .pol-s{padding:12pt 0}
+  body.policy-page .pol-s h2{font-size:14pt;break-after:avoid}
+  body.policy-page .pol-t,body.policy-page .pol-dep li,body.policy-page .pol-or p,body.policy-page .pol-note,body.policy-page .pol-rows li{break-inside:avoid}
+  body.policy-page .pol-t thead th,body.policy-page .pol-s h2 span,body.policy-page .pol-m{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
