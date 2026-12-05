@@ -2065,8 +2065,26 @@ html:not(.js) .mtp .mtb{display:none}
 /* Filming page, five location tiles (trial, 5 December 2026): all five in one row from 1000px; on tablets (700 to 999px) three tiles over two wider ones. Remove with the .wph5 class. */
 @media(min-width:700px){.wph.wph5{grid-template-columns:repeat(6,1fr)}.wph5 figure{grid-column:span 2}.wph5 figure:nth-child(n+4){grid-column:span 3}}
 @media(min-width:1000px){.wph.wph5{grid-template-columns:repeat(5,1fr)}.wph5 figure,.wph5 figure:nth-child(n+4){grid-column:auto}}
-/* Web Design package (Packages page and homepage band, 5 December 2026) */
-.wd{border-top:2px solid var(--gold)}
+/* ---------- Web Design (5 December 2026): its own page (web-design.html), the package card on the Packages page and the homepage band ---------- */
+/* page hero: dark, with real screenshots of this website in a computer frame and a phone frame */
+.wdh{color:#fff;background:radial-gradient(90% 80% at 85% 25%,rgba(13,92,88,.6),rgba(13,92,88,0) 70%),var(--deep);padding:calc(var(--hdr) + 24px) 0 clamp(48px,6vw,84px);overflow:hidden}
+.wdh-g{display:grid;gap:44px;align-items:center}
+.wdh .crumb{font-size:.88rem;letter-spacing:.04em;margin:0 0 18px;color:rgba(255,255,255,.8)}
+.wdh .crumb a{text-decoration:none;border-bottom:1px solid rgba(242,140,40,.8)}
+.wdh-k{margin:0 0 10px;font:600 .8rem/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.wdh h1{color:#fff;font-size:var(--fs-h1);line-height:1;animation:up 1s var(--ease) both}
+.wdh-l{margin-top:20px;max-width:52ch;font-size:clamp(1.05rem,1.6vw,1.22rem);color:rgba(255,255,255,.9)}
+.wdh .fha{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.wdh-w{margin-top:18px;font-size:.92rem;color:rgba(255,255,255,.72)}
+.wdh-f{position:relative;padding:0 7% 34px 0}
+.wdh-pc{border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 28px 60px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.14)}
+.wdh-bar{height:24px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#ECE8DF}
+.wdh-bar i{width:9px;height:9px;border-radius:50%;background:#C9C3B6}
+.wdh-pc img,.wdh-ph img{display:block;width:100%;height:auto}
+.wdh-ph{position:absolute;right:0;bottom:0;width:24%;max-width:160px;border:5px solid #0B1615;border-radius:18px;overflow:hidden;box-shadow:0 22px 44px rgba(0,0,0,.45);background:#0B1615}
+@media(min-width:1000px){.wdh-g{grid-template-columns:1fr 1.1fr;gap:60px}}
+/* the four packages */
+.wd-alt{background:var(--sand)}
 .wd-g{display:grid;gap:16px;margin-top:28px}
 .wd-c{position:relative;background:#fff;border:1px solid rgba(13,92,88,.18);border-radius:6px;padding:26px 22px}
 .wd-f{border-color:var(--gold);box-shadow:0 6px 24px rgba(13,92,88,.14)}
@@ -2077,13 +2095,13 @@ html:not(.js) .mtp .mtb{display:none}
 .wd-m div{display:flex;justify-content:space-between;gap:12px;font-size:.92rem}.wd-m dt{color:rgba(26,26,26,.72)}.wd-m dd{margin:0;font-weight:600;color:var(--mal);text-align:end}
 .wd-c ul{margin:0;padding-left:1.1em}.wd-c li{margin:5px 0}
 .wd-n{margin:20px 0 0;max-width:760px;color:rgba(26,26,26,.82)}
-.wd-b{margin-top:40px}.wd-b h3{margin:0 0 14px;font-size:1.5rem;color:var(--mal)}.wd-b .wd-n{margin-top:12px}
-.wd-t{margin:0;padding:0;list-style:none;display:grid;gap:8px 28px}.wd-t li{position:relative;padding-left:26px}.wd-t li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
-.wd-x li::before{display:none}.wd-x li{padding-left:0}
+/* in every package, promises, how it works, extras */
+.wd-t{margin:0;padding:0;list-style:none;display:grid;gap:10px 28px}.wd-t li{position:relative;padding-left:26px}.wd-t li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:6px;border-left:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(-45deg)}
 .wd-pr{display:grid;gap:14px}.wd-pr div{background:#fff;border-left:3px solid var(--gold);padding:14px 16px;border-radius:0 4px 4px 0}.wd-pr b{display:block;color:var(--mal);margin-bottom:2px}.wd-pr p{margin:0;font-size:.97rem}
-.wd-s{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:wds}.wd-s li{counter-increment:wds;position:relative;padding-left:48px}.wd-s li::before{content:counter(wds);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--mal);color:#fff;font:600 1rem/34px var(--sans);text-align:center}.wd-s b{display:block;color:var(--mal)}.wd-s span{font-size:.97rem}
-.wd .acts{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
-.wd-jump{margin-top:10px}.wd-jump a{color:var(--gold2);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.wdb{background:var(--mal);color:#fff;padding:44px 0}.wdb .wrap{display:grid;gap:20px;align-items:center}.wdb h2{margin:0 0 8px;color:#fff}.wdb p{margin:0;max-width:640px;color:rgba(255,255,255,.88)}.wdb .wtg-eye{color:var(--gold);margin-bottom:6px}
-@media(min-width:700px){.wd-g{grid-template-columns:repeat(2,1fr)}.wd-t{grid-template-columns:repeat(2,1fr)}.wd-x{grid-template-columns:repeat(2,1fr)}.wd-pr{grid-template-columns:repeat(2,1fr)}.wd-s{grid-template-columns:repeat(4,1fr)}.wdb .wrap{grid-template-columns:1fr auto;gap:40px}}
-@media(min-width:1180px){.wd-g{grid-template-columns:repeat(4,1fr)}.wd-pr{grid-template-columns:repeat(3,1fr)}}
+.wd-s{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:wds}.wd-s li{counter-increment:wds;position:relative;padding-left:48px}.wd-s li::before{content:counter(wds);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--mal);color:#fff;font:600 1rem/34px var(--sans);text-align:center}.wd-s b{display:block;color:var(--mal)}.wd-s span{font-size:.97rem}
+.wd-x{margin:0;padding:0;list-style:none;display:grid;gap:14px}.wd-x li{background:#fff;border:1px solid rgba(13,92,88,.16);border-radius:6px;padding:16px 18px}.wd-x b{display:block;color:var(--mal)}.wd-x span{display:block;margin-top:4px;font-size:.95rem;color:rgba(26,26,26,.8)}
+/* the dark band: homepage (#build-website) and the end of the Web Design page */
+.wdb{background:var(--mal);color:#fff;padding:44px 0}.wdb .wrap{display:grid;gap:20px;align-items:center}.wdb h2{margin:0 0 8px;color:#fff}.wdb p{margin:0;max-width:640px;color:rgba(255,255,255,.88)}.wdb .wtg-eye{color:#F3DA85;margin-bottom:6px}
+.wdb .acts{display:flex;gap:12px;flex-wrap:wrap}.wd-end{padding:64px 0}
+@media(min-width:700px){.wd-g,.wd-t,.wd-pr,.wd-x{grid-template-columns:repeat(2,1fr)}.wd-s{grid-template-columns:repeat(4,1fr)}.wdb .wrap{grid-template-columns:1fr auto;gap:40px}}
+@media(min-width:1180px){.wd-g,.wd-x{grid-template-columns:repeat(4,1fr)}.wd-pr{grid-template-columns:repeat(3,1fr)}}

@@ -38,7 +38,8 @@ NAV_MENUS = {
                                  ('packages.html?filter=Kenya#journeys', 'Kenya', 'Kenya'),
                                  ('packages.html?filter=Uganda#journeys', 'Uganda', 'Uganda')]),
                  ('Special trips', [('packages.html#pk-hb', 'Lake Kariba Houseboats', None), ('packages.html#pk-st', 'Educational Tours', None),
-                                    ('packages.html#pk-sj', 'Sentimental Trips', None), ('packages.html#tailor', 'Tailor-Made Trips', None)])],
+                                    ('packages.html#pk-sj', 'Sentimental Trips', None), ('packages.html#tailor', 'Tailor-Made Trips', None)]),
+                 ('Beyond travel', [('web-design.html', 'Web Design', None)])],   # 5 December 2026: the first package beyond travel, on its own page
     'filming': [(None, [('filming.html#film-why', 'Why Film in Zimbabwe', None), ('filming.html#film-work', 'Our Work on Screen', None),
                         ('filming.html#film-contact', 'Our Services', None), ('filming.html#film-checklist', 'Clearance Checklist', None),
                         ('filming.html#film-enquire', 'Production Contact', None)])],

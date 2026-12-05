@@ -27,3 +27,12 @@ See `ASSET-INVENTORY.md` for what each current photo is and where it is used.
 
 ## Galleries
 Galleries are lists in `js/data.js` (`GAL`): `[file name without .jpg, description, caption]`. The homepage gallery should have 12 photos (photos 1 and 6 show large, 4 and 10 wide). Destination galleries use 3 or 6 photos.
+
+## Web Design page (screenshots of this website)
+| What | File | Notes |
+|---|---|---|
+| Computer screenshot (page hero and the package card on Packages) | `images/webdesign-our-work-home-640/960/1200.jpg` | The homepage at 1440x900, taken 5 December 2026 (with the sunset hero still). |
+| Phone screenshot (page hero) | `images/webdesign-our-work-filming-phone.jpg` | The Filming page on a 390px phone, 480 px wide. |
+
+They are real screenshots of this site, used as "our work". If the site changes a lot (for example the homepage hero), take new ones and save them under new file names.
+

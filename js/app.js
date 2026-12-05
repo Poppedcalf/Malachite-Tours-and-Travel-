@@ -58,6 +58,7 @@ function contactLinks(){
  const wq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to ask about a website.\n\nMy business:\nPages I think I need:\nI have a domain name (yes, no or not sure):\n\nPlease tell me the next step and the price.`;
  $$('[data-wa="web"]').forEach(a=>a.href=wa(wq));
  $$('[data-em="web"]').forEach(a=>a.href=mail('Web design enquiry ['+ref+']',wq));
+ if(document.body.classList.contains('wd-page')){const f=$('#wafab');if(f)f.href=wa(wq)}   /* Web Design page: the floating WhatsApp button asks about a website */
  const fq=`Hello Malachite Travel & Tours, I found you on your website [Ref: ${ref}] and would like to discuss support for a film or video production.\n\nType of production:\nLocations in mind:\nDates:\nCrew size:\n\nPlease advise on what is possible.`;
  $$('[data-wa="film"]').forEach(a=>a.href=wa(fq));
  $$('[data-em="film"]').forEach(a=>a.href=mail('Filming enquiry ['+ref+']',fq,'filming'));
@@ -110,6 +111,7 @@ if(hasJourneys){
  const rows=()=>{const L=PK.filter(p=>(cur==='All'||p.cat===cur)&&inX(p)),A=L,H=[];   /* all packages in one list, in the order of PK (houseboats sit with Zimbabwe) */
   $('#pks').innerHTML=A.map(card).join('');$('#pkhT').hidden=!A.length;$('#pks').hidden=!A.length;
   $('#pkh').innerHTML=H.map(card).join('');pcFit();
+  const wd=$('#wdpk');if(wd)wd.hidden=!(cur==='All'&&curX==='all');   /* the Web Design card shows with All packages only */
   const pcs=$$('#pks .pc');pcs.forEach((c,i)=>{c.classList.add('rv');c.style.setProperty('--d',(i%3)*.08+'s')});watchRv(pcs);$('#charters').hidden=!H.length;$('#pkNone').hidden=!!L.length;
   const c=$('#pkcount');if(c){const xt=curX==='all'?'':' for '+xs.find(x=>x.id===curX).t.toLowerCase();c.textContent=!L.length?'':cur==='All'?(H.length?'Showing packages and Lake Kariba houseboat charters':'Showing packages')+xt+'.':(cur==='Kariba Houseboats'?'Showing Lake Kariba houseboat charters':'Showing packages in '+catName(cur))+xt+'.';if(curX!=='all'){const a=document.createElement('button');a.type='button';a.className='lnk dk pkall';a.textContent='Show all packages';c.append(' ',a)}}};
  const show=()=>{tabs();xtabs();rows()};
