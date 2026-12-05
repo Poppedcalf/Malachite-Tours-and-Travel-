@@ -2062,3 +2062,5 @@ html:not(.js) .mtp .mtb{display:none}
 
 /* Filming page, fourth location tile (BaTonga pipe photo): keep the face in the wide, short tile */
 .wph4 figure:nth-child(4) img{object-position:50% 14%}
+/* Filming page, five location tiles (trial, 5 December 2026): from 700px a 6-column grid, three tiles on the first row and two wider ones below. Remove with the .wph5 class. */
+@media(min-width:700px){.wph.wph5{grid-template-columns:repeat(6,1fr)}.wph5 figure{grid-column:span 2}.wph5 figure:nth-child(n+4){grid-column:span 3}}
