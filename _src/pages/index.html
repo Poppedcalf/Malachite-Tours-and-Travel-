@@ -20,10 +20,9 @@ jsonld: agency
        video        -> data-src below (videos/hero.mp4, silent loop, ideally 10-15 s)
        phone video  -> data-src-mobile below (videos/hero-phone-hq.mp4: the same footage as hero.mp4, cropped to a tall 608x1080 frame for phones, near-lossless) -->
   <div class="hmedia">
-    <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcset="images/hero-falls-flood-tall-640.jpg 640w, images/hero-falls-flood-tall-960.jpg 960w" sizes="(max-aspect-ratio: 16/25) 64vh, 100vw" width="960" height="1500">
-      <img src="images/hero-falls-flood-1200.jpg" srcset="images/hero-falls-flood-640.jpg 640w, images/hero-falls-flood-960.jpg 960w, images/hero-falls-flood-1200.jpg 1200w, images/hero-falls-flood-1920.jpg 1920w" sizes="(max-aspect-ratio: 4/3) 134vh, 100vw" alt="Victoria Falls in full flood under a blue sky" width="1920" height="1440" fetchpriority="high" onerror="imgFail(this)">
-    </picture>
+    <!-- TRIAL (5 December 2026): the sunset falls photo as the hero still (images/hero-falls-sunset-*, wide only; phones crop it with object-fit).
+         To undo: revert the commit (the previous blue-sky picture, with its tall phone crop, comes back). -->
+    <img src="images/hero-falls-sunset-1200.jpg" srcset="images/hero-falls-sunset-640.jpg 640w, images/hero-falls-sunset-960.jpg 960w, images/hero-falls-sunset-1200.jpg 1200w, images/hero-falls-sunset-1920.jpg 1920w" sizes="(max-aspect-ratio: 4/3) 182vh, 100vw" alt="Victoria Falls at sunset, framed by trees, with golden mist over the water" width="1920" height="1053" fetchpriority="high" onerror="imgFail(this)">
     <video class="hv" id="hv" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" data-src="https://poppedcalf.github.io/Malachite-Tours-and-Travel-/videos/hero.mp4" data-src-mobile="videos/hero-phone-hq.mp4"></video>
   </div>
   <button class="hvt" id="hvt" type="button" aria-label="Pause background video" hidden><svg class="ic"><use href="#i-pause"/></svg></button>
