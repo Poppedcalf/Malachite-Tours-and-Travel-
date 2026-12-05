@@ -3,18 +3,26 @@ out: index.html
 nav: home
 title: Zimbabwe Safari &amp; Tour Packages | Malachite Travel &amp; Tours
 description: Tailor-made safaris, tours and Lake Kariba houseboat charters across Zimbabwe, South Africa, Botswana, Tanzania, Kenya and Uganda, from a team based in Zimbabwe.
-preload: images/hero-victoria-falls-1200.jpg
-preloadsizes: (max-aspect-ratio: 79/100) 79vh, 100vw
+preload: images/hero-falls-flood-tall-960.jpg ;; images/hero-falls-flood-1200.jpg
+preloadsizes: (max-aspect-ratio: 16/25) 64vh, 100vw ;; (max-aspect-ratio: 4/3) 134vh, 100vw
+preloadmedia: (max-aspect-ratio: 4/5) ;; (min-aspect-ratio: 801/1000)
 preloadboost: no
 jsonld: agency
 ---
 <section class="hero" id="top" aria-labelledby="h1">
   <!-- HERO MEDIA (easy to replace, see docs/ASSETS.md):
-       still image  -> images/hero-victoria-falls-640/-960/-1200.jpg  (shown first, and if video is off or blocked; the original hero-victoria-falls.jpg stays for old links)
+       still image  -> images/hero-falls-flood-640/-960/-1200/-1920.jpg (computers) and hero-falls-flood-tall-640/-960.jpg (phones and
+                       portrait tablets, the <source>): shown first, and if video is off or blocked. Changed 5 December 2026 (Director:
+                       the aerial photo, hero-victoria-falls, showed the falls in the dry season). The preloads in the page header list
+                       the same two files with the same screen conditions; keep them in step. The original hero-victoria-falls.jpg stays
+                       for old links and the structured data.
        video        -> data-src below (videos/hero.mp4, silent loop, ideally 10-15 s)
        phone video  -> data-src-mobile below (videos/hero-phone-hq.mp4: the same footage as hero.mp4, cropped to a tall 608x1080 frame for phones, near-lossless) -->
   <div class="hmedia">
-    <img src="images/hero-victoria-falls-1200.jpg" srcset="images/hero-victoria-falls-640.jpg 640w, images/hero-victoria-falls-960.jpg 960w, images/hero-victoria-falls-1200.jpg 1200w" sizes="(max-aspect-ratio: 79/100) 79vh, 100vw" alt="Aerial view of Victoria Falls and the Zambezi gorge" width="1200" height="1519" fetchpriority="high" onerror="imgFail(this)">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="images/hero-falls-flood-tall-640.jpg 640w, images/hero-falls-flood-tall-960.jpg 960w" sizes="(max-aspect-ratio: 16/25) 64vh, 100vw" width="960" height="1500">
+      <img src="images/hero-falls-flood-1200.jpg" srcset="images/hero-falls-flood-640.jpg 640w, images/hero-falls-flood-960.jpg 960w, images/hero-falls-flood-1200.jpg 1200w, images/hero-falls-flood-1920.jpg 1920w" sizes="(max-aspect-ratio: 4/3) 134vh, 100vw" alt="Victoria Falls in full flood under a blue sky" width="1920" height="1440" fetchpriority="high" onerror="imgFail(this)">
+    </picture>
     <video class="hv" id="hv" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" data-src="https://poppedcalf.github.io/Malachite-Tours-and-Travel-/videos/hero.mp4" data-src-mobile="videos/hero-phone-hq.mp4"></video>
   </div>
   <button class="hvt" id="hvt" type="button" aria-label="Pause background video" hidden><svg class="ic"><use href="#i-pause"/></svg></button>
